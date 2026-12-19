@@ -293,6 +293,7 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .kq .sep{border-left:2px solid var(--hair)}
 </style>
 <section id="v-ket-qua-don" hidden>
+  <p class="note" id="kq-owner" style="background:var(--okb);color:var(--ok)"></p>
   <div class="kqh" id="kq-cards"></div>
   <div class="card sec"><h2>ĐƠN BẢO HÀNH 1025 – KẾT QUẢ XỬ LÝ <small id="kq-bh-sub"></small></h2>
     <div class="scroll" style="margin-top:10px"><table class="vt kq" id="kq-bh"></table></div>
@@ -551,11 +552,17 @@ function work(){const P=period(),K=kpis('KHO',P),nv=D.nv.map(x=>x[0]),kn=c=>kpis
     task(!er.length&&tnK.s==='dat','Xử lý lỗi tay nghề, xử lý dứt điểm 1 lần',`${nf(er.length)} lỗi tay nghề có sản phẩm trong kỳ · tay nghề kho ${fv(tnK)} – đi cùng thợ kiểm tra lại máy của khách, tìm nguyên nhân, ghi bài học cho cả nhóm.`,er.map(x=>({c:x.c,t:x.r[1].slice(0,28)}))),
     task(!tgHi.length,'Kèm thợ có thời gian xử lý cao',`TG xử lý TB kho ${fv(K.tgxl)} phút (KPI ${esc(K.tgxl.t)}) – xem đơn dài của từng thợ, chỉ cách chẩn đoán nhanh, chuẩn bị linh kiện trước khi đến nhà.`,tgHi),
     (()=>{if(!D.kq)return '';const hi=nv.map(c=>({c,b:bhStat(kqSum('bh',c,P))})).filter(x=>x.b.t&&(x.b.ch>T.CH_MAX||x.b.dm>T.DM_MAX)).map(x=>({c:x.c,t:'CH '+pc(x.b.ch)+' · ĐM '+pc(x.b.dm)}));
-      const Bk=bhStat(kqSum('bh','KHO',P));return task(!hi.length,'Rà đơn chuyển hãng, đổi mới',Bk.t?`Kho: bảo hành xong ${pc(Bk.bhx,1)} (KPI ≥ ${pc(T.BHX_DAT)}) · chuyển hãng ${pc(Bk.ch,1)} (≤ ${pc(T.CH_MAX)}) · đổi mới ${pc(Bk.dm,1)} (≤ ${pc(T.DM_MAX)}) – kiểm tra từng đơn chuyển hãng/đổi mới xem sửa tại nhà được không (mục 7).`:'Chưa có data kết quả bảo hành (report 319) cho kỳ này.',hi)})(),
-    task(!dai.length,'Hỗ trợ đơn quá 4 giờ',`${nf(K._z[7])} đơn quá ${nf(T.TGXL_MAX)} phút (chờ linh kiện, mang máy về) – hỗ trợ kỹ thuật từ xa, xin linh kiện sớm.`,dai)]],
+      const Bk=bhStat(kqSum('bh','KHO',P));return task(Bk.t>0&&!hi.length&&Bk.bhx>=T.BHX_DAT,'Rà đơn chuyển hãng, đổi mới',Bk.t?`Kho: bảo hành xong ${pc(Bk.bhx,1)} (KPI ≥ ${pc(T.BHX_DAT)}) · chuyển hãng ${pc(Bk.ch,1)} (≤ ${pc(T.CH_MAX)}) · đổi mới ${pc(Bk.dm,1)} (≤ ${pc(T.DM_MAX)}) – kiểm tra từng đơn chuyển hãng/đổi mới xem sửa tại nhà được không (mục 7).`:'Chưa có data kết quả bảo hành (report 319) cho kỳ này.',hi)})(),
+    task(!dai.length,'Hỗ trợ đơn quá 4 giờ',`${nf(K._z[7])} đơn quá ${nf(T.TGXL_MAX)} phút (chờ linh kiện, mang máy về) – hỗ trợ kỹ thuật từ xa, xin linh kiện sớm.`,dai),
+    (()=>{if(!D.kq)return '';const v=kqSum('sc','KHO',P),s2=scStat(v);
+      const ds=nv.map(c=>({c,w:kqSum('sc',c,P)})).filter(x=>x.w[4]||x.w[5]).map(x=>({c:x.c,t:(x.w[5]?x.w[5]+' đang xử lý':'')+(x.w[4]&&x.w[5]?' · ':'')+(x.w[4]?x.w[4]+' hủy':'')}));
+      return task(!v[4]&&!v[5],'Chốt đơn SCDV đang xử lý, kiểm tra đơn hủy',s2.tong?`SCDV kho ${nf(s2.tong)} đơn · ${nf(v[5])} đang xử lý · ${nf(v[4])} hủy (${pc(s2.huy||0,1)}) – gọi thợ chốt đơn đang xử lý (chờ linh kiện thì báo ngày về cho khách), đơn hủy phải đúng lý do (mục 7).`:'Chưa có đơn SCDV trong kỳ.',ds)})()]],
    ['HẰNG TUẦN',[
     task(!np,'Huấn luyện sản phẩm',np?`${np} lượt nhân viên × sản phẩm cần huấn luyện (bảng bên dưới) – mỗi tuần 1 buổi theo nhóm hàng, người kèm là thợ làm nhanh nhất sản phẩm đó.`:'Chưa có nhân viên nào cần huấn luyện theo số liệu kỳ này.',tr.map(x=>({c:x.c,t:x.items.length+' SP'}))),
-    task(K.hinh.s==='dat','Hướng dẫn quy trình chụp hình đến nhà',`Chụp hình sai ${fv(K.hinh)} – nhắc lại: chụp ngay khi tới nhà khách, không chụp lúc đã làm xong.`,C.slice(0,5))]],
+    task(K.hinh.s==='dat','Hướng dẫn quy trình chụp hình đến nhà',`Chụp hình sai ${fv(K.hinh)} – nhắc lại: chụp ngay khi tới nhà khách, không chụp lúc đã làm xong.`,C.slice(0,5)),
+    (()=>{if(!D.kq)return '';const v=kqSum('sc','KHO',P),s2=scStat(v);if(!s2.tong)return '';const kt=s2.p(0)||0;
+      const hi=nv.map(c=>({c,s:scStat(kqSum('sc',c,P))})).filter(x=>x.s.kh>=5&&(x.s.p(0)||0)>kt+0.1).map(x=>({c:x.c,t:'chỉ kiểm tra '+pc(x.s.p(0))+' / kho '+pc(kt)}));
+      return task(!hi.length,'Rà kết quả sửa chữa SCDV từng thợ',`Kho: kiểm tra – không thay LK ${pc(kt,1)} · chỉnh sửa ${pc(s2.p(1)||0,1)} · thay LK ${pc(s2.p(2)||0,1)} · sửa bo ${pc(s2.p(3)||0,1)} – thợ có tỉ lệ chỉ kiểm tra cao hơn kho từ 10 điểm %: cùng thợ xem lại cách chẩn đoán, tư vấn sửa chữa cho khách (mục 7).`,hi)})()]],
    ['HẰNG THÁNG',[
     task(tnK.s==='dat','Đánh giá tay nghề, cập nhật bảng huấn luyện',`Tay nghề kho ${fv(tnK)} (KPI ${esc(tnK.t)}) · lỗi KSKH ${nf(K._s.LOI)} · lỗi XLDĐ1L ${nf(K._s.XLD)} – chấm tay nghề từng thợ, đề xuất nâng bậc / đào tạo lại.`,null)]]];
   const box=(p,role,arr,ttl)=>{const all=arr.flatMap(x=>x[1]),ok=all.filter(h=>h.includes('ck dat')).length;
@@ -619,7 +626,8 @@ const kqSum=(src,c,P)=>{const n=src==='bh'?5:7,o=Array(n).fill(0),M=(D.kq||{})[s
 function kqRows(P){const nv=D.nv.map(x=>x[0]);return ['KHO',...nv.sort((a,b)=>{const ta=kqSum('bh',a,P),tb=kqSum('bh',b,P);return (tb[0]+tb[1]+tb[2])-(ta[0]+ta[1]+ta[2])})]}
 function bhStat(v){const t=v[0]+v[1]+v[2];return {t,bhx:t?v[0]/t:null,dm:t?v[1]/t:null,ch:t?v[2]/t:null}}
 function scStat(v){const tong=v[0]+v[1]+v[2]+v[3]+v[4]+v[5],kh=tong-v[4];return {tong,kh,p:i=>kh?v[i]/kh:null,huy:tong?v[4]/tong:null}}
-function ketQua(){const P=period();if(!D.kq){$('#kq-cards').innerHTML='<p class="empty">File theo dõi chưa có kết quả từng đơn.</p>';return}
+function ketQua(){const P=period();{const t=D.meta.ql.find(x=>/Trưởng ca/i.test(x[2]))||D.meta.ql[1];$('#kq-owner').textContent=`Mục này là công việc của Trưởng ca tay nghề ${t?t[1]+' ('+t[0]+')':''} – rà từng đơn chuyển hãng, đổi mới, đơn SCDV đang xử lý / hủy; việc cụ thể hằng ngày, hằng tuần ở mục 5.`}
+  if(!D.kq){$('#kq-cards').innerHTML='<p class="empty">File theo dõi chưa có kết quả từng đơn.</p>';return}
   const K=kqSum('bh','KHO',P),B=bhStat(K),Sv=kqSum('sc','KHO',P),SC=scStat(Sv);
   const st=(v,ok)=>v==null?'na':ok?'dat':'do';
   const card=(l,v,t,s,sub)=>`<div class="k"><span class="l">${l}</span><span class="v" style="color:${col(s)}">${v}</span><span class="t">${t}</span>${sub?`<span class="t">${sub}</span>`:''}</div>`;
