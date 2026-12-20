@@ -122,9 +122,10 @@ main{max-width:1440px;margin:0 auto;padding:16px max(16px,2vw) 40px}
     <button class="tab" role="tab" data-t="the-nv"><i>3</i>THẺ NHÂN VIÊN</button>
     <button class="tab" role="tab" data-t="chi-tiet"><i>4</i>CHI TIẾT NHÂN VIÊN</button>
     <button class="tab" role="tab" data-t="ket-qua-don"><i>5</i>KẾT QUẢ ĐƠN</button>
-    <button class="tab" role="tab" data-t="vuot-troi"><i>6</i>VƯỢT TRỘI</button>
-    <button class="tab" role="tab" data-t="cong-viec"><i>7</i>CÔNG VIỆC QLDV & TC</button>
-    <button class="tab" role="tab" data-t="cach-tinh"><i>8</i>CÁCH TÍNH</button>
+    <button class="tab" role="tab" data-t="luu-video"><i>6</i>LƯU VIDEO</button>
+    <button class="tab" role="tab" data-t="vuot-troi"><i>7</i>VƯỢT TRỘI</button>
+    <button class="tab" role="tab" data-t="cong-viec"><i>8</i>CÔNG VIỆC QLDV & TC</button>
+    <button class="tab" role="tab" data-t="cach-tinh"><i>9</i>CÁCH TÍNH</button>
   </nav>
   <div class="pbar">
     <label>XEM THEO</label>
@@ -188,7 +189,7 @@ table{border-collapse:separate;border-spacing:0;width:100%}
     <h2>BẢNG CHỈ SỐ TỪNG NHÂN VIÊN <small id="mx-sub">bấm vào tên để xem chi tiết từng người</small>
       <span class="tools"><span class="seg" id="sort"><button data-s="dat" aria-pressed="true">Theo số KPI đạt</button><button data-s="dt">Theo doanh thu</button><button data-s="ten">Theo tên</button></span></span></h2>
     <div class="scroll" style="margin-top:12px"><table class="mx" id="mx"></table></div>
-    <div class="leg"><span class="pill dat">✓ ĐẠT</span><span class="pill gan">SẮP ĐẠT</span><span class="pill do">CHƯA ĐẠT</span><span class="pill na">CHƯA CÓ SỐ</span><span>Ngưỡng theo sheet THAM SỐ của file theo dõi · % dưới các chỉ số số lượng, doanh thu = % dự kiến đạt (so với target × tiến độ kỳ)</span></div>
+    <div class="leg"><span class="pill dat">✓ ĐẠT</span><span class="pill gan">SẮP ĐẠT</span><span class="pill do">CHƯA ĐẠT</span><span class="pill na">CHƯA CÓ SỐ</span><span>Ngưỡng theo sheet THAM SỐ của file theo dõi · % cạnh các chỉ số số lượng, doanh thu = % dự kiến đạt (so với target × tiến độ kỳ)</span></div>
   </div>
 </section>
 
@@ -368,6 +369,33 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 </section>
 
 <style>
+.vd-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:2px 0 12px}
+.vbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--sky);background:light-dark(#EAF6FD,#12324A);color:var(--navy);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.vbtn:hover{background:var(--sky);color:#fff}
+.vbtn.big{padding:8px 16px;font-size:13.5px}
+.vbtn svg{width:15px;height:15px;flex:none}
+.vd td{vertical-align:middle}
+.vd td.sp{text-align:left;white-space:normal;min-width:200px;max-width:280px;font-weight:600}
+.vd td.tx{text-align:left;white-space:normal;min-width:150px;max-width:240px;font-weight:600}
+.vd td.tx.nil{color:var(--mut);font-weight:500;font-style:italic}
+.vd .nvid{font-variant-numeric:tabular-nums;font-size:11.5px;color:var(--mut);display:block}
+.vd .cnt0{color:var(--bad);font-weight:800}
+.vd .cntok{color:var(--ok);font-weight:800}
+.vd tr.nov td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
+.vdnv{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.vdnv span{border:1px solid var(--hair);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;background:var(--card)}
+.vdnv span b{color:var(--navy)}
+</style>
+<section id="v-luu-video" hidden>
+  <p class="note" id="vd-owner" style="background:var(--okb);color:var(--ok)"></p>
+  <div class="kqh" id="vd-cards"></div>
+  <div class="card sec"><h2>JOB ĐỔI MỚI – LƯU VIDEO KIỂM TRA LỖI <small id="vd-sub"></small></h2>
+    <div class="vd-top"><div class="vdnv" id="vd-nv"></div><span id="vd-goc"></span></div>
+    <div class="scroll"><table class="vt kq vd" id="vd-tb"></table></div>
+    <p class="foot" id="vd-note"></p></div>
+</section>
+
+<style>
 .def th{background:var(--th);color:#fff;font-size:12px;padding:8px;text-align:left}
 .def td{font-size:13px;padding:8px;border-bottom:1px solid var(--hair);vertical-align:top}
 .def td:first-child{font-weight:800;color:var(--navy);white-space:nowrap}
@@ -533,6 +561,14 @@ table{border-collapse:separate;border-spacing:0;width:100%}
   .mx td{padding:2px 3px;font-size:12px}.mx td:first-child{min-width:188px}
   .mx thead tr.mxk th{min-width:52px;font-size:10px;padding:4px 3px}.mx thead tr.mxk th small{font-size:8.5px}
 }
+</style>
+<style>
+/* bảng tổng quan: vẫn vừa 1 khung khi Chrome đặt cỡ chữ tối thiểu 13 px (máy anh Linh) — % nằm cạnh số, dòng 1 hàng */
+#mx td{padding:1px 4px;line-height:1.1}
+#mx td small{display:inline;margin-left:3px;font-size:11px;line-height:1;opacity:.75}
+#mx .av.sm{width:20px;height:20px}
+#mx thead tr.mxk th{padding:3px 3px;line-height:1.14}
+#mx thead tr.mxk th small{margin-top:1px}
 </style>
 <p id="pfoot"></p>
 </main>
@@ -776,6 +812,8 @@ function work(){const P=period(),K=kpis('KHO',P),nv=D.nv.map(x=>x[0]),kn=c=>kpis
     task(!tgHi.length,'Kèm thợ có thời gian xử lý cao',`TG xử lý TB kho ${fv(K.tgxl)} phút (KPI ${esc(K.tgxl.t)}) – xem đơn dài của từng thợ, chỉ cách chẩn đoán nhanh, chuẩn bị linh kiện trước khi đến nhà.`,tgHi),
     (()=>{if(!D.kq)return '';const hi=nv.map(c=>({c,b:bhStat(kqSum('bh',c,P))})).filter(x=>x.b.t&&(x.b.ch>T.CH_MAX||x.b.dm>T.DM_MAX)).map(x=>({c:x.c,t:'CH '+pc(x.b.ch)+' · ĐM '+pc(x.b.dm)}));
       const Bk=bhStat(kqSum('bh','KHO',P));return task(Bk.t>0&&!hi.length&&Bk.bhx>=T.BHX_DAT,'Rà đơn chuyển hãng, đổi mới',Bk.t?`Kho: bảo hành xong ${pc(Bk.bhx,1)} (KPI ≥ ${pc(T.BHX_DAT)}) · chuyển hãng ${pc(Bk.ch,1)} (≤ ${pc(T.CH_MAX)}) · đổi mới ${pc(Bk.dm,1)} (≤ ${pc(T.DM_MAX)}) – kiểm tra từng đơn chuyển hãng/đổi mới xem sửa tại nhà được không (mục 5).`:'Chưa có data kết quả bảo hành (report 319) cho kỳ này.',hi)})(),
+    (()=>{const rs=D.video?vdRows(P):[];if(!rs.length)return '';const thieu=rs.filter(r=>!(r[7]>0)||!r[8]||!r[9]);
+      return task(!thieu.length,'Lưu video job đổi mới',`${nf(rs.length)} job đổi mới · ${nf(rs.filter(r=>r[7]>0).length)} có video · ${nf(rs.filter(r=>r[9]).length)} đã kiểm tra – mỗi job tải video kiểm tra lỗi vào đúng thư mục Drive, ghi nguyên nhân lỗi và người kiểm tra (mục 6).`,thieu.map(r=>({c:r[3],t:[r[7]>0?'':'thiếu video',r[8]?'':'thiếu nguyên nhân',r[9]?'':'chưa kiểm tra'].filter(Boolean).join(' · ')})))})(),
     task(!dai.length,'Hỗ trợ đơn quá 4 giờ',`${nf(K._z[7])} đơn quá ${nf(T.TGXL_MAX)} phút (chờ linh kiện, mang máy về) – hỗ trợ kỹ thuật từ xa, xin linh kiện sớm.`,dai),
     (()=>{if(!D.kq)return '';const v=kqSum('sc','KHO',P),s2=scStat(v);
       const ds=nv.map(c=>({c,w:kqSum('sc',c,P)})).filter(x=>x.w[4]||x.w[5]).map(x=>({c:x.c,t:(x.w[5]?x.w[5]+' đang xử lý':'')+(x.w[4]&&x.w[5]?' · ':'')+(x.w[4]?x.w[4]+' hủy':'')}));
@@ -853,7 +891,7 @@ const kqSum=(src,c,P)=>{const n=src==='bh'?5:7,o=Array(n).fill(0),M=(D.kq||{})[s
 function kqRows(P){const nv=D.nv.map(x=>x[0]);return ['KHO',...nv.sort((a,b)=>{const ta=kqSum('bh',a,P),tb=kqSum('bh',b,P);return (tb[0]+tb[1]+tb[2])-(ta[0]+ta[1]+ta[2])})]}
 function bhStat(v){const t=v[0]+v[1]+v[2];return {t,bhx:t?v[0]/t:null,dm:t?v[1]/t:null,ch:t?v[2]/t:null}}
 function scStat(v){const tong=v[0]+v[1]+v[2]+v[3]+v[4]+v[5],kh=tong-v[4];return {tong,kh,p:i=>kh?v[i]/kh:null,huy:tong?v[4]/tong:null}}
-function ketQua(){const P=period();{const t=D.meta.ql.find(x=>/Trưởng ca/i.test(x[2]))||D.meta.ql[1];$('#kq-owner').textContent=`Mục này là công việc của Trưởng ca tay nghề ${t?t[1]+' ('+t[0]+')':''} – rà từng đơn chuyển hãng, đổi mới, đơn SCDV đang xử lý / hủy; việc cụ thể hằng ngày, hằng tuần ở mục 7.`}
+function ketQua(){const P=period();{const t=D.meta.ql.find(x=>/Trưởng ca/i.test(x[2]))||D.meta.ql[1];$('#kq-owner').textContent=`Mục này là công việc của Trưởng ca tay nghề ${t?t[1]+' ('+t[0]+')':''} – rà từng đơn chuyển hãng, đổi mới, đơn SCDV đang xử lý / hủy; việc cụ thể hằng ngày, hằng tuần ở mục 8.`}
   if(!D.kq){$('#kq-cards').innerHTML='<p class="empty">File theo dõi chưa có kết quả từng đơn.</p>';return}
   const K=kqSum('bh','KHO',P),B=bhStat(K),Sv=kqSum('sc','KHO',P),SC=scStat(Sv);
   const st=(v,ok)=>v==null?'na':ok?'dat':'do';
@@ -871,14 +909,37 @@ function ketQua(){const P=period();{const t=D.meta.ql.find(x=>/Trưởng ca/i.te
   $('#kq-bh').innerHTML=!coBH?'':`<thead><tr><th>#</th><th>Nhân viên</th><th>Tổng có kết quả</th><th>Bảo hành xong<br>≥ ${pc(T.BHX_DAT)}</th><th>Đổi mới<br>≤ ${pc(T.DM_MAX)}</th><th>Chuyển hãng<br>≤ ${pc(T.CH_MAX)}</th><th>Trả máy</th><th>Chưa có kết quả</th></tr></thead><tbody>${rows.map((c,i)=>{const v=kqSum('bh',c,P),b=bhStat(v);
     return `<tr ${go(c)}><td>${c==='KHO'?'':i}</td><td><b>${esc(nm2(c))}</b><small>${c==='KHO'?'33273':esc(c)}</small></td><td class="n">${nf(b.t)}</td>${pctCell(v[0],b.bhx,b.t?st(b.bhx,b.bhx>=T.BHX_DAT):'na')}${pctCell(v[1],b.dm,b.t?st(b.dm,b.dm<=T.DM_MAX):'na')}${pctCell(v[2],b.ch,b.t?st(b.ch,b.ch<=T.CH_MAX):'na')}<td>${nf(v[3])}</td><td>${nf(v[4])}</td></tr>`}).join('')}</tbody>`;
   $('#kq-bh-note').textContent=coBH?'Tỷ lệ = số đơn ÷ tổng đơn có kết quả (Bảo hành xong + Đổi máy mới + Chuyển hãng xử lý + Chuyển hãng tại siêu thị); Trả máy và đơn chưa có kết quả không tính vào tổng – giống báo cáo chi tiết BHSC Đà Nẵng. Nguồn: report 319 (loại 1025, kho 33273), cột Bước xử lý.'
-    :`Chưa có data kết quả bảo hành (report 319) cho ${P.lab.toLowerCase()} – đổ report 319 loại 1025 kho 33273 vào thư mục DATA/12 rồi cập nhật lại.`;
+    :`Chưa có data kết quả bảo hành (report 319) cho ${P.lab.toLowerCase()}. Từ 01/12/2026 report 319 chuyển về Phòng Tối Ưu Vận Hành phân quyền lại – cần xin quyền kho 33273 qua 63638 - Thà, có quyền thì đổ report 319 loại 1025 kho 33273 vào thư mục DATA rồi cập nhật lại. Danh sách job đổi mới (lấy từ 4167 máy đã hoàn tất) xem ở mục 6 Lưu video.`;
   $('#kq-sc-sub').textContent=P.lab+' · từng vận đơn SCDV';
   $('#kq-sc').innerHTML=!SC.tong?'':`<thead><tr><th>#</th><th>Nhân viên</th><th>Tổng đơn</th><th>Kiểm tra – không thay LK<br>1126</th><th>Chỉnh sửa<br>1194</th><th>Thay LK<br>1195</th><th>Sửa bo<br>1196 + 1197</th><th>Hủy đơn</th><th>Đang xử lý</th><th>Doanh thu</th></tr></thead><tbody>${['KHO',...D.nv.map(x=>x[0]).sort((a,b)=>scStat(kqSum('sc',b,P)).tong-scStat(kqSum('sc',a,P)).tong)].map((c,i)=>{const v=kqSum('sc',c,P),s=scStat(v);
     return `<tr ${go(c)}><td>${c==='KHO'?'':i}</td><td><b>${esc(nm2(c))}</b><small>${c==='KHO'?'33273':esc(c)}</small></td><td class="n">${nf(s.tong)}</td>${pctCell(v[0],s.p(0))}${pctCell(v[1],s.p(1))}${pctCell(v[2],s.p(2))}${pctCell(v[3],s.p(3))}${pctCell(v[4],s.huy,v[4]?'do':'')}${pctCell(v[5],s.p(5))}<td>${nf(v[6]/1e6,1)} tr</td></tr>`}).join('')}</tbody>`;
   $('#kq-sc-note').textContent=(SC.tong?'':`Chưa có đơn SCDV trong ${P.lab.toLowerCase()} (3268). `)+'Mỗi vận đơn SCDV là 1 đơn (thợ của kho, kể cả đơn điều phối qua kho Tận Tâm, + đơn chưa gán thợ của kho). Kiểm tra – không thay LK = vận đơn 1126 hoàn tất · Chỉnh sửa = 1194 (không thay linh kiện) · Thay LK = 1195 · Sửa bo = 1196 + 1197. Tỷ lệ từng loại và đang xử lý = số đơn ÷ đơn không hủy; tỷ lệ hủy = đơn hủy ÷ tổng đơn. Doanh thu = tổng tiền đơn hoàn tất. Nguồn: 3268.'}
+// ---- LƯU VIDEO: job đổi mới (4167) + thư mục Drive từng job + nguyên nhân lỗi, người kiểm tra (sheet LƯU VIDEO)
+const ICF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+function vdRows(P){const V=D.video;return V?V.rows.filter(r=>r[0]>=P.a&&r[0]<=P.b):[]}
+function luuVideo(){const P=period(),V=D.video,rs=vdRows(P);
+  {const t=D.meta.ql.find(x=>/Trưởng ca/i.test(x[2]))||D.meta.ql[1],q=D.meta.ql.find(x=>/QLDV/i.test(x[2]))||D.meta.ql[0];
+   $('#vd-owner').textContent=`Mỗi job đổi mới phải có video kiểm tra lỗi tại nhà khách – Trưởng ca tay nghề ${t?t[1]:''} và QLDV ${q?q[1]:''} bấm "Mở thư mục" để tải video lên Drive, rồi ghi nguyên nhân lỗi và người kiểm tra ở sheet LƯU VIDEO trong file theo dõi.`}
+  if(!V){$('#vd-cards').innerHTML='<p class="empty">File theo dõi chưa có sheet LƯU VIDEO – đổ data 4167 (máy đã hoàn tất) rồi cập nhật lại.</p>';$('#vd-tb').innerHTML='';$('#vd-nv').innerHTML='';$('#vd-goc').innerHTML='';$('#vd-note').textContent='';return}
+  const n=rs.length,co=rs.filter(r=>r[7]>0).length,kt=rs.filter(r=>r[9]).length,nn=rs.filter(r=>r[8]).length;
+  const card=(l,v,t,s)=>`<div class="k k-${s}"><span class="l">${l}</span><span class="v" style="color:${col(s)}">${v}</span><span class="t">${t}</span></div>`;
+  $('#vd-cards').innerHTML=card('JOB ĐỔI MỚI',nf(n),P.lab,'na')
+   +card('ĐÃ CÓ VIDEO',n?pc(co/n):'–',`${nf(co)} / ${nf(n)} job`,!n?'na':co===n?'dat':co?'gan':'do')
+   +card('CHƯA CÓ VIDEO',nf(n-co),'job cần tải video',!n?'na':n-co?'do':'dat')
+   +card('CÓ NGUYÊN NHÂN LỖI',n?pc(nn/n):'–',`${nf(nn)} / ${nf(n)} job`,!n?'na':nn===n?'dat':nn?'gan':'do')
+   +card('ĐÃ KIỂM TRA VIDEO',n?pc(kt/n):'–',`${nf(kt)} / ${nf(n)} job`,!n?'na':kt===n?'dat':kt?'gan':'do');
+  $('#vd-sub').textContent=P.lab+' · theo ngày hoàn tất jobcard';
+  $('#vd-goc').innerHTML=V.goc?`<a class="vbtn big" href="${esc(V.goc)}" target="_blank" rel="noopener">${ICF}Mở thư mục LƯU VIDEO trên Drive</a>`:'';
+  const by={};rs.forEach(r=>{(by[r[3]]=by[r[3]]||[0,0])[0]++;if(r[7]>0)by[r[3]][1]++});
+  $('#vd-nv').innerHTML=Object.entries(by).sort((a,b)=>b[1][0]-a[1][0]).map(([c,v])=>`<span>${esc(nm(c)||c)}: <b>${v[0]}</b> job · ${v[1]} có video</span>`).join('');
+  const dd=x=>ddmm(x),tx=v=>v?`<td class="tx">${esc(v)}</td>`:'<td class="tx nil">chưa nhập</td>';
+  $('#vd-tb').innerHTML=!n?'':`<thead><tr><th>#</th><th>Ngày hoàn tất</th><th>Nhân viên</th><th>Mã jobcard · vận đơn</th><th>Loại</th><th>Sản phẩm</th><th>Video</th><th>Nguyên nhân lỗi</th><th>Người kiểm tra</th><th>Ghi chú</th></tr></thead><tbody>${rs.slice().sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1])).map((r,i)=>{const has=r[7]>0;
+    return `<tr class="${has?'':'nov'}"><td>${i+1}</td><td>${dd(r[0])}</td><td><b>${esc(nm(r[3])||r[3])}</b><small>${esc(r[3])}</small></td><td><b style="font-size:12px">${esc(r[1])}</b><span class="nvid">${esc(r[2])}</span></td><td>${esc(r[4]==='Bảo hành hãng'?'BH tại nhà':r[4]==='Đổi trả tại nhà'?'1 đổi 1':r[4])}</td><td class="sp">${esc(r[5])}</td>
+      <td>${r[6]?`<a class="vbtn" href="${esc(r[6])}" target="_blank" rel="noopener">${ICF}Mở thư mục</a>`:'<span class="cnt0">chưa có thư mục</span>'}<span class="nvid ${has?'cntok':r[7]===0?'cnt0':''}">${r[7]==null?'chưa đếm':has?r[7]+' video':'chưa có video'}</span></td>${tx(r[8])}${tx(r[9])}${r[10]?`<td class="tx">${esc(r[10])}</td>`:'<td></td>'}</tr>`}).join('')}</tbody>`;
+  $('#vd-note').textContent=(n?'':`Không có job đổi mới trong ${P.lab.toLowerCase()}. `)+'Job đổi mới = jobcard có Hướng xử lý "Đổi máy mới" trong report 4167 (máy đã hoàn tất), nhân viên thao tác vận đơn là thợ kho Cẩm Lệ, tính theo ngày hoàn tất – gồm BH tại nhà (Bảo hành hãng) và 1 đổi 1 (Đổi trả tại nhà); job đổi mới chưa hoàn tất sẽ có khi hoàn tất. Mỗi job 1 thư mục Drive riêng; số video Claude đếm mỗi lần cập nhật. Nguyên nhân lỗi, người kiểm tra, ghi chú: QLDV / Trưởng ca nhập ở sheet LƯU VIDEO (3 cột vàng) trong file theo dõi.'}
 function defs(){const K=kpis('KHO',period());$('#def tbody').innerHTML=KP.map(p=>`<tr><td>${esc(p.n)}</td><td>${esc(K[p.k].t)}</td><td>${esc(p.how.replace('{TC}',pc(T.SPV_TCTC)).replace('{DH}',nf(T.SPV_DHCHUAN)))}</td><td>${esc(p.src)}</td></tr>`).join('');$('#stamp').textContent='Lần đổ data: '+(D.meta.stamp||'–')}
-function renderAll(){header();overview();cards();detail();rank();work();lich();vuotTroi();ketQua();defs();requestAnimationFrame(()=>{fitTitle();barH();fitTables()});try{localStorage.setItem('kpicl_s',JSON.stringify(S))}catch(e){}}
-const VIEWS=['tong-quan','xep-hang','the-nv','chi-tiet','ket-qua-don','vuot-troi','cong-viec','cach-tinh'];
+function renderAll(){header();overview();cards();detail();rank();work();lich();vuotTroi();ketQua();luuVideo();defs();requestAnimationFrame(()=>{fitTitle();barH();fitTables()});try{localStorage.setItem('kpicl_s',JSON.stringify(S))}catch(e){}}
+const VIEWS=['tong-quan','xep-hang','the-nv','chi-tiet','ket-qua-don','luu-video','vuot-troi','cong-viec','cach-tinh'];
 function route(){let h=location.hash.slice(1);if(h.startsWith('nv-')){const c=h.slice(3);if(D&&D.nv.some(x=>x[0]===c)){cur=c;detail()}h='chi-tiet'}if(!VIEWS.includes(h))h='tong-quan';
   VIEWS.forEach(v=>$('#v-'+v).hidden=v!==h);document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===h));if(h==='chi-tiet')requestAnimationFrame(drawChart);requestAnimationFrame(fitTables)}
 const openNV=c=>{cur=c;location.hash='nv-'+c;detail();route();scrollTo(0,0)};
@@ -955,7 +1016,7 @@ function Book(){
 const perFile=P=>{const x=dOf(P.b),pad=v=>String(v).padStart(2,'0');
   if(P.p==='ngay')return `Ngày ${pad(x.d)}-${pad(x.m)}-${Y}`;if(P.p==='tuan')return `Tuần ${P.w} tháng ${P.m}-${Y}`;if(P.p==='thang')return `Tháng ${P.m}-${Y}`;
   const c=dOf(CH);return `Lũy kế ${Y} đến ${pad(c.d)}-${pad(c.m)}`};
-const VNAME={'tong-quan':'Tổng quan','the-nv':'Thẻ nhân viên','chi-tiet':'Chi tiết nhân viên','xep-hang':'Xếp hạng','cong-viec':'Công việc QLDV và Trưởng ca','vuot-troi':'Vượt Trội','ket-qua-don':'Kết quả đơn BH và SCDV','cach-tinh':'Cách tính'};
+const VNAME={'tong-quan':'Tổng quan','the-nv':'Thẻ nhân viên','chi-tiet':'Chi tiết nhân viên','xep-hang':'Xếp hạng','cong-viec':'Công việc QLDV và Trưởng ca','vuot-troi':'Vượt Trội','ket-qua-don':'Kết quả đơn BH và SCDV','luu-video':'Lưu video job đổi mới','cach-tinh':'Cách tính'};
 const XF={s2:'0.00',p1:'0.0%',p0:'0%',n1:'0.0',n2:'0.00',n0:'#,##0'};
 const XS={dat:['E3EDF9','1F5FAD'],gan:['FEF4E0','8A5A00'],do:['FBEAEA','A82C2C'],na:['F1F4F8','64748B']};
 const xSerial=n=>(Date.UTC(Y,0,n)-Date.UTC(1899,11,30))/864e5;
@@ -1035,6 +1096,14 @@ function buildBook(){const P=period(),B=Book(),now=new Date(),pad=v=>String(v).p
      rows.push([{v:c==='KHO'?'':i,s:sC},...who(c),{v:s2.tong,s:{f:'#,##0',h:'center',b:1}},...pv(v[0],s2.p(0)),...pv(v[1],s2.p(1)),...pv(v[2],s2.p(2)),...pv(v[3],s2.p(3)),...pv(v[4],s2.huy,v[4]?'do':null),...pv(v[5],s2.p(5)),{v:v[6]/1e6,s:{f:'#,##0.0',h:'center'}}])});
    rows.push([{v:'Tỷ lệ từng loại và đang xử lý = số đơn ÷ đơn không hủy; tỷ lệ hủy = đơn hủy ÷ tổng đơn; doanh thu = tổng tiền đơn hoàn tất.',s:{i:1,c:'5B6B78',bd:0}}]);
    B.add({name:'KẾT QUẢ ĐƠN',rows,cols:[5,10,26,11,13,9,11,9,11,9,13,9,10,9,11,9,13],merges:m,freeze:{c:3},head:4,ht:{5:30}})}
+  // 5b. LƯU VIDEO job đổi mới
+  if(D.video){const rs=vdRows(P).slice().sort((a,b)=>a[0]-b[0]),rows=[],m=top(rows,'LƯU VIDEO – JOB ĐỔI MỚI',11);
+   rows.push(['#','Ngày hoàn tất','Mã NV','Họ tên','Mã jobcard','Mã vận đơn','Loại','Sản phẩm','Số video','Nguyên nhân lỗi','Người kiểm tra','Ghi chú','Thư mục video (Drive)'].map(v=>({v,s:sH})));
+   if(!rs.length)rows.push([{v:`Không có job đổi mới trong ${P.lab.toLowerCase()}.`,s:{b:1,c:'A82C2C',bd:0}}]);
+   rs.forEach((r,i)=>rows.push([{v:i+1,s:sC},{v:ddmm(r[0])+'/'+Y,s:sC},{v:r[3],s:sT},{v:nm(r[3]),s:sTB},{v:r[1],s:sT},{v:r[2],s:sT},{v:r[4],s:sT},{v:r[5],s:sTw},
+     {v:r[7]==null?'–':r[7],s:r[7]>0?st('dat'):st('do')},{v:r[8]||'',s:sTw},{v:r[9]||'',s:sT},{v:r[10]||'',s:sTw},{v:r[6]||'',s:sT}]));
+   if(D.video.goc)rows.push([],[{v:'Thư mục gốc: '+D.video.goc,s:{i:1,c:'5B6B78',bd:0}}]);
+   B.add({name:'LƯU VIDEO',rows,cols:[5,12,9,22,22,17,15,36,9,30,18,20,60],merges:m,freeze:{c:4},head:4,ht:{5:30}})}
   // 6. CÔNG VIỆC QLDV & TRƯỞNG CA + huấn luyện
   {const rows=[],m=top(rows,'CÔNG VIỆC QLDV VÀ TRƯỞNG CA TAY NGHỀ',7);rows.push(['Người phụ trách','Nhịp','Việc','Theo số liệu','Nội dung (số liệu kỳ này)','Nhân viên liên quan','Đã tích hoàn thành (trên máy xuất file)'].map(v=>({v,s:sH})));
    document.querySelectorAll('#cv .role').forEach(sec=>{const who=sec.querySelector('header b').textContent;let nh='';
@@ -1063,7 +1132,7 @@ function buildBook(){const P=period(),B=Book(),now=new Date(),pad=v=>String(v).p
    KP.forEach(p=>rows.push([{v:p.n,s:{b:1,w:1,v:'top'}},{v:K[p.k].t,s:sTw},{v:p.how.replace('{TC}',pc(T.SPV_TCTC)).replace('{DH}',nf(T.SPV_DHCHUAN)),s:sTw},{v:p.src,s:sTw}]));
    rows.push([],[{v:'Lần đổ data: '+(D.meta.stamp||'–'),s:sSub}],[{v:'File không có lương thưởng, chi phí nhân sự của từng người. Số liệu lấy từ file "Cẩm Lệ 33273 - THEO DÕI KPI CHẤT LƯỢNG VÀ DOANH THU".',s:sSub}]);
    B.add({name:'CÁCH TÍNH',rows,cols:[28,26,100,30],merges:m,freeze:{r:5},head:5})}
-  const ORD=['TỔNG QUAN','TỪNG NHÂN VIÊN','CHI TIẾT KPI','KẾT QUẢ ĐƠN','VƯỢT TRỘI NHÂN VIÊN','VƯỢT TRỘI QLDV - TC','CÔNG VIỆC QLDV - TC','LỊCH LÀM VIỆC','DANH SÁCH ĐƠN','CÁCH TÍNH'];
+  const ORD=['TỔNG QUAN','TỪNG NHÂN VIÊN','CHI TIẾT KPI','KẾT QUẢ ĐƠN','LƯU VIDEO','VƯỢT TRỘI NHÂN VIÊN','VƯỢT TRỘI QLDV - TC','CÔNG VIỆC QLDV - TC','LỊCH LÀM VIỆC','DANH SÁCH ĐƠN','CÁCH TÍNH'];
   const oi=n=>{const i=ORD.indexOf(n);return i<0?99:i};B.sheets.sort((a,b)=>oi(a.name)-oi(b.name));
   return {B,P,name:`KPI Cẩm Lệ 33273 - ${perFile(P)}.xlsx`}}
 // lưu file: trong khung Claude dùng quyền tải file của trang, ngoài Claude tải thẳng
