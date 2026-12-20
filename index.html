@@ -61,8 +61,8 @@ button,input,select{font:inherit;color:inherit}
   #pfoot{display:block;margin-top:12px;font-size:10px;color:#555}
 }
 /* thẻ mục dạng giọt nước: nổi, bóng, có vệt sáng phía trên */
-.tabs{display:flex;gap:4px;padding:10px max(10px,1.1vw) 12px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--hair)}
-.tab{position:relative;flex:none;border:1px solid light-dark(rgba(46,159,214,.28),rgba(143,198,234,.22));border-radius:999px;padding:4px 10px 4px 4px;
+.tabs{display:flex;gap:3px;padding:10px max(10px,1.1vw) 12px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--hair)}
+.tab{position:relative;flex:none;border:1px solid light-dark(rgba(46,159,214,.28),rgba(143,198,234,.22));border-radius:999px;padding:4px 9px 4px 4px;
   font-size:12.5px;font-weight:750;color:var(--navy);cursor:pointer;white-space:nowrap;display:inline-flex;gap:5px;align-items:center;isolation:isolate;
   background:radial-gradient(120% 150% at 28% 0%,light-dark(rgba(255,255,255,.95),rgba(255,255,255,.10)) 0%,transparent 55%),
              linear-gradient(180deg,light-dark(#F5FBFE,#1D3549),light-dark(#D3EAF8,#132738));
@@ -95,6 +95,8 @@ button,input,select{font:inherit;color:inherit}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
 main{max-width:1440px;margin:0 auto;padding:16px max(16px,2vw) 40px}
 .note{font-size:13px;color:var(--wa);background:var(--wab);border-radius:10px;padding:8px 12px;margin-bottom:12px}
+.note.thieu{color:var(--bad);background:var(--badb);border:1px solid light-dark(rgba(208,59,59,.25),rgba(255,120,120,.25))}
+.note.thieu ul{margin:4px 0 0 18px;padding:0}.note.thieu li{margin:1px 0}
 .card{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:16px}
 .sec{margin-top:16px}
 .sec h2,.card h2{font-size:15px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -139,6 +141,7 @@ main{max-width:1440px;margin:0 auto;padding:16px max(16px,2vw) 40px}
 </header>
 <main>
 <p class="note" id="note" hidden></p>
+<div class="note thieu" id="thieu" hidden></div>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:linear-gradient(110deg,#174264,#2E9FD6 70%,#F2994A);color:#fff;border-radius:18px;padding:20px 22px}
@@ -723,7 +726,8 @@ function header(){const P=period();
   $('#pd').innerHTML=S.p!=='ngay'?'':Array.from({length:dim(S.m)},(_,i)=>i+1).map(d=>{const n=doyOf(S.m,d);return `<button data-d="${d}" class="${hasD(n)?'has':''}" aria-pressed="${d===S.d}" ${n>CH?'disabled':''}>${d}</button>`}).join('');
   const nQL=D.meta.ql.filter(x=>/QLDV|quản lý/i.test(x[2]||'')).length,nTC=D.meta.ql.filter(x=>/trưởng ca/i.test(x[2]||'')).length;
   $('#sub').textContent=`Nhân sự hiện tại: QLDV ${nQL} · Trưởng Ca Tay Nghề ${nTC} · Nhân viên ${D.nv.length} NS`;
-  if(D.meta.note){$('#note').hidden=false;$('#note').textContent=D.meta.note}}
+  if(D.meta.note){$('#note').hidden=false;$('#note').textContent=D.meta.note}
+  const th=D.meta.thieu||[];$('#thieu').hidden=!th.length;$('#thieu').innerHTML=th.length?`<b>⚠ DATA CÒN THIẾU – số các ngày này chưa đủ, không ước tính:</b><ul>${th.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
 function overview(){const P=period(),K=kpis('KHO',P),nv=D.nv.map(x=>x[0]),kn=c=>kpis(c,P);
   const full=nv.filter(c=>nHas(kn(c))>0&&nOk(kn(c))===nHas(kn(c))).length;
   const miss=KP.map(p=>({p,n:nv.filter(c=>['gan','do'].includes(kn(c)[p.k].s)).length})).sort((a,b)=>b.n-a.n);
@@ -1002,7 +1006,7 @@ function luuVideo(){const P=period(),V=D.video,rs=vdRows(P);
     return `<tr class="${has?'':'nov'}"><td>${i+1}</td><td>${dd(r[0])}</td><td><b>${esc(nm(r[3])||r[3])}</b><small>${esc(r[3])}</small></td><td><b style="font-size:12px">${esc(r[1])}</b><span class="nvid">${esc(r[2])}</span></td><td>${esc(r[4]==='Bảo hành hãng'?'BH tại nhà':r[4]==='Đổi trả tại nhà'?'1 đổi 1':r[4])}</td><td class="sp">${esc(r[5])}</td>
       <td>${r[6]?`<a class="vbtn" href="${esc(r[6])}" target="_blank" rel="noopener">${ICF}Mở thư mục</a>`:V.goc?`<a class="vbtn" style="border-color:var(--bad);color:var(--bad)" href="${esc(V.goc)}" target="_blank" rel="noopener">${ICF}Tải video lên</a>`:'<span class="cnt0">chưa có thư mục</span>'}<span class="nvid ${has?'cntok':r[11]>0?'':'cnt0'}">${has?r[7]+' video'+(r[11]?' · '+r[11]+' hình':''):r[11]>0?r[11]+' hình · chưa có video':'chưa có video'}</span></td>${tx(r[8])}${tx(r[9])}${r[10]?`<td class="tx">${esc(r[10])}</td>`:'<td></td>'}</tr>`}).join('')}</tbody>`;
   $('#vd-note').textContent=(n?'':`Không có job đổi mới trong ${P.lab.toLowerCase()}. `)+'Job đổi mới tại nhà = jobcard có Nội dung hoàn tất "Đổi máy" trong report 4167 (máy đã hoàn tất), nhân viên thao tác vận đơn là thợ kho Cẩm Lệ, tính theo ngày hoàn tất; cộng thêm job đã có thư mục video mà 4167 không ghi Đổi máy (ghi chú). Job đổi mới chưa hoàn tất sẽ có khi hoàn tất. Video lấy từ thư mục "1 .ĐỔI MỚI SẢN PHẨM BẢO HÀNH TẠI NHÀ" trên Drive anh Linh – thư mục tên có mã jobcard; số video, hình Claude đếm mỗi lần cập nhật. Nguyên nhân lỗi = chữ sau mã jobcard ở tên thư mục, người cập nhật = người tải video lên; sửa được ở sheet LƯU VIDEO (cột vàng) trong file theo dõi.'}
-function defs(){const K=kpis('KHO',period());$('#def tbody').innerHTML=KP.map(p=>`<tr><td>${esc(p.n)}</td><td>${esc(K[p.k].t)}</td><td>${esc(p.how.replace('{TC}',pc(T.SPV_TCTC)).replace('{DH}',nf(T.SPV_DHCHUAN)))}</td><td>${esc(p.src)}</td></tr>`).join('');$('#stamp').textContent='Lần đổ data: '+(D.meta.stamp||'–')}
+function defs(){const K=kpis('KHO',period());$('#def tbody').innerHTML=KP.map(p=>`<tr><td>${esc(p.n)}</td><td>${esc(K[p.k].t)}</td><td>${esc(p.how.replace('{TC}',pc(T.SPV_TCTC)).replace('{DH}',nf(T.SPV_DHCHUAN)))}</td><td>${esc(p.src)}</td></tr>`).join('');$('#stamp').textContent='Lần đổ data: '+(D.meta.stamp||'–').split(' · ⚠ THIẾU DATA:')[0]}
 function renderAll(){header();overview();cards();detail();rank();work();lich();vuotTroi();ketQua();doanhThuGoi();luuVideo();defs();requestAnimationFrame(()=>{fitTitle();barH();fitTables()});try{localStorage.setItem('kpicl_s',JSON.stringify(S))}catch(e){}}
 const VIEWS=['tong-quan','xep-hang','the-nv','chi-tiet','ket-qua-don','doanh-thu-goi','luu-video','vuot-troi','cong-viec','cach-tinh'];
 function route(){let h=location.hash.slice(1);if(h.startsWith('nv-')){const c=h.slice(3);if(D&&D.nv.some(x=>x[0]===c)){cur=c;detail()}h='chi-tiet'}if(!VIEWS.includes(h))h='tong-quan';
@@ -1090,7 +1094,7 @@ function buildBook(){const P=period(),B=Book(),now=new Date(),pad=v=>String(v).p
   const sTit={b:1,sz:14,c:'0B3D91',bd:0},sSub={sz:10,c:'5B6B78',bd:0},sH={b:1,c:'FFFFFF',bg:'0B3D91',h:'center',w:1},sSec={b:1,sz:11,c:'0B3D91',bd:0};
   const sT={},sTw={w:1,v:'top'},sTB={b:1},sKho={b:1,bg:'DDEAF6'},sC={h:'center'};
   const st=(s,o)=>Object.assign({bg:XS[s][0],c:XS[s][1],b:1,h:'center'},o||{});
-  const top=(rows,title,w)=>{rows.push([{v:title,s:sTit}],[{v:`${P.lab} · số đến ${ddmm(CH)}/${Y}`,s:sSub}],[{v:`Kho Cẩm Lệ 33273 · BH tại nhà · xuất từ web lúc ${stamp}`+(D.meta.note?' · '+D.meta.note:''),s:sSub}],[]);return ['A1:'+colL(w-1)+'1','A2:'+colL(w-1)+'2','A3:'+colL(w-1)+'3']};
+  const top=(rows,title,w)=>{rows.push([{v:title,s:sTit}],[{v:`${P.lab} · số đến ${ddmm(CH)}/${Y}`,s:sSub}],[{v:`Kho Cẩm Lệ 33273 · BH tại nhà · xuất từ web lúc ${stamp}`+(D.meta.note?' · '+D.meta.note:'')+((D.meta.thieu||[]).length?' · ⚠ DATA CÒN THIẾU: '+D.meta.thieu.join(' | '):''),s:sSub}],[]);return ['A1:'+colL(w-1)+'1','A2:'+colL(w-1)+'2','A3:'+colL(w-1)+'3']};
   const nv=D.nv.map(x=>x[0]),kn=c=>kpis(c,P),K=kn('KHO');
   const kv=o=>o&&o.v!=null?{v:o.v,s:st(o.s,{f:XF[o.f]||'#,##0'})}:{v:'–',s:st('na')};
   const dkv=o=>o&&o.dk!=null?{v:o.dk,s:st(o.s,{f:'0%'})}:{v:'',s:sT};
