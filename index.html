@@ -209,6 +209,10 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .mini div{border-radius:12px;padding:8px;font-size:12px;font-weight:700}
 .mini div b{display:block;font-size:17px;font-weight:800}
 .chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.dons{display:grid;grid-template-columns:1.25fr repeat(5,minmax(0,1fr));gap:4px;background:var(--sunk);border-radius:12px;padding:6px}
+.dons div{text-align:center;font-size:10.5px;font-weight:700;color:var(--mut);line-height:1.2;padding:3px 0}
+.dons div b{display:block;font-size:15px;font-weight:800;color:var(--ink2)}
+.dons .tot{background:var(--card);border-radius:9px;color:var(--navy)}.dons .tot b{color:var(--navy);font-size:17px}
 .go{border:1px solid var(--hair);background:var(--card);border-radius:10px;min-height:40px;font-weight:700;color:var(--navy);cursor:pointer}
 .go:hover{background:var(--skyl)}
 </style>
@@ -345,7 +349,7 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 </style>
 <section id="v-vuot-troi" hidden>
   <div class="vth"><div><h2 id="vt-h">…</h2><p id="vt-p"></p></div><div class="big" id="vt-big"></div></div>
-  <div class="card sec"><h2>NHÂN VIÊN – 3 TIÊU CHÍ (6 ĐIỂM) <small id="vt-sub"></small></h2>
+  <div class="card sec"><h2>NHÂN VIÊN – 6 TIÊU CHÍ (10 ĐIỂM) <small id="vt-sub"></small></h2>
     <div class="scroll" style="margin-top:10px"><table class="vt" id="vt-nv"></table></div>
     <p class="foot" id="vt-note"></p></div>
   <div class="card sec"><h2>QLDV & TRƯỞNG CA – 8 TIÊU CHÍ CHI NHÁNH (20 ĐIỂM) <small id="tn-sub"></small></h2>
@@ -360,10 +364,17 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .kq td small{font-weight:700}
 .kq tr.kho td{background:var(--sunk)}
 .kq .sep{border-left:2px solid var(--hair)}
+.jcds{margin-top:12px}.jcds summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:13.5px;padding:6px 0}
+.jcds td.m3{background:#FFF2CC}.jcds td.m6{background:#F8CBAD}
 </style>
 <section id="v-ket-qua-don" hidden>
   <p class="note" id="kq-owner" style="background:var(--okb);color:var(--ok)"></p>
   <div class="kqh" id="kq-cards"></div>
+  <div class="card sec"><h2>JOBCARD 1 ĐỔI 1 + BHMR – THỜI GIAN XỬ LÝ & PHÂN LOẠI <small id="kq-jc-sub"></small></h2>
+    <div class="kqh" id="kq-jc-cards" style="margin-top:10px"></div>
+    <div class="scroll" style="margin-top:12px"><table class="vt kq" id="kq-jc"></table></div>
+    <details class="jcds" id="kq-jc-dsw"><summary id="kq-jc-dss">Từng jobcard</summary><div class="scroll"><table class="lt stack" id="kq-jc-ds"></table></div></details>
+    <p class="foot" id="kq-jc-note"></p></div>
   <div class="card sec"><h2>ĐƠN BẢO HÀNH 1025 – KẾT QUẢ XỬ LÝ <small id="kq-bh-sub"></small></h2>
     <div class="scroll" style="margin-top:10px"><table class="vt kq" id="kq-bh"></table></div>
     <p class="foot" id="kq-bh-note"></p></div>
@@ -406,7 +417,8 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .vbtn.big{padding:8px 16px;font-size:13.5px;white-space:normal;text-align:left;max-width:100%}
 .vbtn svg{width:15px;height:15px;flex:none}
 .vd td{vertical-align:middle}
-.vd td.sp{text-align:left;white-space:normal;min-width:200px;max-width:280px;font-weight:600}
+.vd td.sp{text-align:left;white-space:normal;min-width:160px;max-width:240px;font-weight:600}
+.vd td.imei{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;word-break:break-all;min-width:96px;max-width:120px}
 .vd td.tx{text-align:left;white-space:normal;min-width:150px;max-width:240px;font-weight:600}
 .vd td.tx.nil{color:var(--mut);font-weight:500;font-style:italic}
 .vd .nvid{font-variant-numeric:tabular-nums;font-size:11.5px;color:var(--mut);display:block}
@@ -631,7 +643,7 @@ const KP=[
  {k:'ck',n:'Cam kết xử lý gói + SCDV',s:'Cam kết',up:1,how:'Jobcard 1 Đổi 1, BHMR, SCDV xong đúng hạn ÷ jobcard xong',src:'BC chất lượng 1 Đổi 1 – BHMR · 3268'},
  {k:'sct',n:'Tạo đơn SCDV',s:'SCDV tạo',up:1,how:'Jobcard SCDV 1126 có Người tạo = mã nhân viên · KPI 15 đơn / tháng',src:'3268'},
  {k:'gtv',n:'Tư vấn gói BHMR + 1 Đổi 1',s:'Gói TV',up:1,how:'Gói có mã nhân viên ở người tạo / NV bán + gói QLDV ghi nhận · KPI 15 gói / tháng',src:'2034 · 4255'},
- {k:'slb',n:'Số lượng đơn bảo hành',s:'Đơn BH',up:1,how:'Đơn 1025 hoàn tất so với target của từng người (file kế hoạch)',src:'4074 · MỤC TIÊU'},
+ {k:'slb',n:'Sản lượng đơn bảo hành (tổng full)',s:'Đơn BH',up:1,how:'Tổng FULL các đơn nhân viên đi (anh Thu chốt 20/12/2026) = đơn BH tại nhà 1025 + đơn SCDV + đơn 1 Đổi 1 (1184) + đơn BHMR (1094) + đơn BH ủy quyền (nhập tay) – không tính đơn SCDV nhân viên tự tạo và gói tư vấn – so với target của từng người (file kế hoạch)',src:'4074 · 3268 · NHẬP LIỆU · MỤC TIÊU'},
  {k:'sls',n:'Số lượng đơn SCDV',s:'Đơn SCDV',up:1,how:'Vận đơn SCDV giao thành công, không hủy, so với target',src:'3268 · MỤC TIÊU'},
  {k:'dt',n:'Doanh thu (triệu đồng)',s:'Doanh thu',up:1,how:'Bên trong + BH ủy quyền + gói 1 Đổi 1 (45%), BHMR (100%) siêu thị bán – kho Cẩm Lệ giao (mục 6) + sửa chữa dịch vụ, so với target',src:'4260 · DOANH THU GÓI (4252/4255 · 2034 · 3977) · 3268'}];
 const ST={dat:'✓ ĐẠT',gan:'SẮP ĐẠT',do:'CHƯA ĐẠT',na:'CHƯA CÓ SỐ'};
@@ -674,7 +686,7 @@ function kpis(c,P){
   if(P.p==='luyke'){const arr=[];for(let m=1;m<=P.cm;m++){const mp=mPer(m);let v=saoOf(sumRaw(c,mp.a,mp.b),dhq(m));if(kho&&D.pcl[m-1]!=null)v=D.pcl[m-1];if(v!=null)arr.push(v)}sao=arr.length?arr.reduce((a,b)=>a+b,0)/arr.length:null}
   else{sao=saoOf(s,dhq(P.m));if(kho&&P.p==='thang'&&D.pcl[P.m-1]!=null)sao=D.pcl[P.m-1]}
   const [sd,so]=kho?[T.SAO_KHO_DAT,T.SAO_KHO_DO]:[T.SAO_NV_DAT,T.SAO_NV_DO];
-  put('sao',sao,sao==null?'na':sao>=sd?'dat':sao>=so?'gan':'do','≥ '+nf(sd,1)+' sao',`${nf(dg)} khách đánh giá · trừ than phiền ${nf(tpd,1)} điểm · ${nf(s.TRES)} đơn trễ tính sao`+(P.p==='luyke'?' · lũy kế = bình quân sao các tháng':''),'s2');
+  put('sao',sao,sao==null?'na':sao>=sd?'dat':sao>=so?'gan':'do','≥ '+nf(sd,2)+' sao',`${nf(dg)} khách đánh giá · trừ than phiền ${nf(tpd,1)} điểm · ${nf(s.TRES)} đơn trễ tính sao`+(P.p==='luyke'?' · lũy kế = bình quân sao các tháng':''),'s2');
   const [tcd,tco]=kho?[T.TC_KHO_DAT,T.TC_KHO_DO]:[T.TC_NV_DAT,T.TC_NV_DO],tc=s.NOTI?dg/s.NOTI:null;
   put('tc',tc,tc==null?'na':tc>=tcd?'dat':tc>=tco?'gan':'do',`≥ ${pc(tcd)} (tối thiểu ${pc(tco)})`,`${nf(dg)} / ${nf(s.NOTI)} notifi · còn ${nf(Math.max(0,s.NOTI-dg))} khách chưa đánh giá`,'p1');
   const dh=s.DON?Math.max(0,1-s.TRE/s.DON):null;
@@ -733,7 +745,7 @@ function overview(){const P=period(),K=kpis('KHO',P),nv=D.nv.map(x=>x[0]),kn=c=>
   const miss=KP.map(p=>({p,n:nv.filter(c=>['gan','do'].includes(kn(c)[p.k].s)).length})).sort((a,b)=>b.n-a.n);
   const lc1=t=>t.charAt(0).toLowerCase()+t.slice(1);
   $('#h-find').textContent=`${P.lab}: ${full}/${nv.length} nhân viên đạt đủ KPI`+(miss[0].n?` · chưa đạt nhiều nhất là ${lc1(miss[0].p.n)} (${miss[0].n}/${nv.length} người)`+(miss[1].n?` và ${lc1(miss[1].p.n)} (${miss[1].n}/${nv.length})`:''):'');
-  $('#h-sub').textContent=`Kho đạt ${nOk(K)}/${nHas(K)} chỉ số có số · doanh thu ${nf(K.dt.v,1)} tr / target ${nf(K.dt.tm,1)} tr (${K.dt.dk==null?'–':pc(K.dt.dk)} dự kiến) · ${nf(K._don)} đơn`;
+  $('#h-sub').textContent=`Kho đạt ${nOk(K)}/${nHas(K)} chỉ số có số · doanh thu ${nf(K.dt.v,1)} tr / target ${nf(K.dt.tm,1)} tr (${K.dt.dk==null?'–':pc(K.dt.dk)} dự kiến) · ${nf(K._s.SLBH)} đơn (tổng full)`;
   $('#h-n').textContent=`${full}/${nv.length}`;$('#h-ring').style.setProperty('--p',nv.length?full/nv.length*100:0);
   $('#kc').innerHTML=['sao','tc','dh','hinh','tgxl','ck','slb','dt'].map(key=>{const p=KP.find(x=>x.k===key),o=K[key];let w=0;
     if(o.v!=null){if(o.dk!=null)w=Math.min(100,o.dk*100);else if(key==='sao')w=o.v/5*100;else if(key==='tgxl')w=Math.min(100,T.TGXL_DAT/o.v*100);else w=Math.min(100,o.v*100)}
@@ -752,10 +764,14 @@ function matrix(){const P=period();let nv=D.nv.map(x=>x[0]);const kn=c=>kpis(c,P
   $('#mx').innerHTML=`<thead><tr class="mxg"><th rowspan="2" class="hnv">Nhân viên</th><th rowspan="2" class="hok">KPI đạt</th>${grp.map(x=>`<th colspan="${x.n}" class="g${x.g} gs">${MXG[x.g][0]}</th>`).join('')}</tr><tr class="mxk">${KP.map((p,i)=>`<th class="g${gOf(p.k)}${gs(p,i)}"><span>${esc(p.n)}</span><small>KPI ${esc(k0[p.k].t)}</small></th>`).join('')}</tr></thead><tbody>${row('KHO',kpis('KHO',P),'Tổng kho Cẩm Lệ','kho')}${nv.map(c=>row(c,kn(c),nm(c),'')).join('')}</tbody>`;
   $('#mx-sub').textContent=P.lab+' · KPI ghi dưới tên cột là mức của 1 nhân viên · bấm vào tên để xem chi tiết từng người';
   document.querySelectorAll('#sort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sortBy))}
+// đơn nhân viên đi theo loại (anh Thu 20/12/2026): TỔNG ĐƠN = tất cả đơn NV đi, không tính đơn SCDV tự tạo, gói tư vấn
+const DON_LOAI=[['SL1025','BH 1025'],['SLSC','SCDV'],['SL1D1','1 Đổi 1'],['SLBM','BHMR'],['SLUQ','BHUQ']];
+const donStrip=s=>`<div class="dons"><div class="tot"><b>${nf(s.SLBH)}</b>TỔNG ĐƠN</div>${DON_LOAI.map(([k,l])=>`<div><b>${nf(s[k]||0)}</b>${l}</div>`).join('')}</div>`;
 function cards(){const P=period();
   $('#cards').innerHTML=D.nv.map(([c,t])=>{const k=kpis(c,P),key=['sao','tc','hinh','tgxl','ck','dt'],bad=KP.filter(p=>!key.includes(p.k)&&['gan','do'].includes(k[p.k].s));
     return `<article class="nc"><div class="hd"><span class="av">${esc(ini(t))}</span><div><b>${esc(t)}</b><span>${esc(c)} · Nhân viên BH tại nhà</span></div><div class="sc"><b>${nOk(k)}</b>/${nHas(k)}<br>KPI đạt</div></div>
     <div class="mini">${key.map(x=>{const p=KP.find(y=>y.k===x),o=k[x];return `<div class="${o.s}">${esc(p.s)}<b>${fv(o)}</b></div>`}).join('')}</div>
+    ${donStrip(k._s)}
     <div class="chips">${bad.length?'<span style="font-size:12px;color:var(--mut);font-weight:700">Chưa đạt thêm:</span>'+bad.map(p=>`<span class="pill ${k[p.k].s}">${esc(p.s)} ${fv(k[p.k])}</span>`).join(''):'<span class="pill dat">✓ Các chỉ số còn lại đều đạt</span>'}</div>
     ${(v=>v?`<div class="vtline">${esc(vtLab(v))} ${vtPill(v)}</div>`:'')(vtNV(c))}
     <button class="go" data-c="${esc(c)}">Xem chi tiết ${esc(t.split(' ').pop())} →</button></article>`}).join('')}
@@ -765,7 +781,7 @@ function detail(){const P=period();if(!cur||!D.nv.some(x=>x[0]===cur))cur=D.nv[0
   const q=($('#q').value||'').toLowerCase();
   $('#nl').innerHTML=D.nv.filter(([c,t])=>!q||c.includes(q)||t.toLowerCase().includes(q)).map(([c,t])=>{const k=kpis(c,P);return `<li><button data-c="${esc(c)}" aria-current="${c===cur}"><span class="av">${esc(ini(t))}</span><span><b>${esc(t)}</b><span>${esc(c)}</span></span><em>${nOk(k)}/${nHas(k)}</em></button></li>`}).join('');
   const k=kpis(cur,P),t=nm(cur),i=D.nv.findIndex(x=>x[0]===cur),pv=D.nv[(i-1+D.nv.length)%D.nv.length],nx=D.nv[(i+1)%D.nv.length];
-  $('#ph').innerHTML=`<span class="av">${esc(ini(t))}</span><div><h2>${esc(t)}</h2><p>${esc(cur)} · Nhân viên BH tại nhà · ${esc(P.lab)} · đạt ${nOk(k)}/${nHas(k)} KPI · ${nf(k._don)} đơn${(v=>v?' · '+esc(vtLab(v))+(v.k==='vt'?' · VƯỢT TRỘI':''):'')(vtNV(cur))}</p></div><nav><button data-c="${esc(pv[0])}">‹ ${esc(pv[1])}</button><button data-c="${esc(nx[0])}">${esc(nx[1])} ›</button></nav>`;
+  $('#ph').innerHTML=`<span class="av">${esc(ini(t))}</span><div><h2>${esc(t)}</h2><p>${esc(cur)} · Nhân viên BH tại nhà · ${esc(P.lab)} · đạt ${nOk(k)}/${nHas(k)} KPI · ${nf(k._s.SLBH)} đơn (tổng full)${(v=>v?' · '+esc(vtLab(v))+(v.k==='vt'?' · VƯỢT TRỘI':''):'')(vtNV(cur))}</p></div><nav><button data-c="${esc(pv[0])}">‹ ${esc(pv[1])}</button><button data-c="${esc(nx[0])}">${esc(nx[1])} ›</button></nav>`;
   $('#tiles').innerHTML=KP.map(p=>{const o=k[p.k];return `<div class="ti s-${o.s}"><span class="l">${esc(p.n.toUpperCase())}</span><span class="v" style="color:${col(o.s)}">${fv(o)}</span><span class="t">KPI ${esc(o.t)}</span><span class="d">${esc(o.d)}</span><span><span class="pill ${o.s}">${ST[o.s]}</span></span></div>`}).join('');
   const G=['Bên trong','BH ủy quyền','Gói 1Đ1 + BHMR','Sửa chữa DV'],pa=k.dt.parts,tp=k.dt.tparts,tdx=P.p==='luyke'?(k.dt.tm?((k.dt.v/(k.dt.dk||1e-9))/k.dt.tm):0):P.td;
   $('#dt-sub').textContent=`thực hiện / target ${P.lab.toLowerCase()}`;
@@ -829,8 +845,8 @@ function work(){const P=period(),K=kpis('KHO',P),nv=D.nv.map(x=>x[0]),kn=c=>kpis
     task(!weak.length,'Họp nhân viên chưa đạt',weak.length?`${weak.length} nhân viên có từ 5 chỉ số chưa đạt trở lên – họp riêng, mở PHIẾU NHÂN VIÊN từng người, chốt việc cần làm trong tuần.`:'Không có nhân viên nào chưa đạt từ 5 chỉ số trở lên.',weak),
     task(K.dt.s==='dat','Doanh thu và số lượng đơn',`Kho doanh thu ${fv(K.dt)} tr / ${esc(K.dt.t)} (${K.dt.dk==null?'–':pc(K.dt.dk)} dự kiến) · đơn BH ${fv(K.slb)} / ${esc(K.slb.t)} – báo cáo Trưởng phòng, nhắc người dưới 90% dự kiến.`,dtLow),
     (()=>{const t=D.vt&&D.vt.nv.thang[P.m];if(!t)return '';const r=D.nv.map(([c])=>({c,r:t.rows[c]})).filter(x=>x.r[0]);
-      const g4=r.filter(x=>x.r[4]===4).map(x=>({c:x.c,t:x.r[1]>0?'góp ý':x.r[3]>0?'XLDĐ1L':'tiếp cận'})),n6=r.filter(x=>x.r[4]===6).length;
-      return task(!g4.length,'Theo dõi Vượt Trội tháng '+P.m,`${n6} nhân viên đủ 6/6 điểm, ${D.vt.nv.quota} suất · ${g4.length} người còn thiếu 1 tiêu chí – nhắc ngay để kịp trong tháng (xem mục 8 VƯỢT TRỘI).`,g4)})(),
+      const F=D.vt.nv.full||6,g4=r.filter(x=>!['vt','cho'].includes(x.r[6])&&x.r[4]>=F-2).map(x=>({c:x.c,t:'thiếu '+vtMiss(x.r,t).join(', ')})),n6=r.filter(x=>x.r[4]===F||x.r[6]==='cho').length;
+      return task(!g4.length,'Theo dõi Vượt Trội tháng '+P.m,`${n6} nhân viên đủ điểm (${F}/${F}, hoặc 9/9 chờ bảng lương), ${D.vt.nv.quota} suất · ${g4.length} người còn thiếu 1–2 điểm – nhắc ngay để kịp trong tháng (xem mục 8 VƯỢT TRỘI).`,g4)})(),
     task(!tcLow.length,'Tiếp cận từng người',tcLow.length?`${tcLow.length} nhân viên dưới ${pc(T.TC_NV_DAT)} – kiểm tra cách nhờ khách đánh giá, gửi lại notifi.`:'Tất cả nhân viên đạt tiếp cận.',tcLow)]],
    ['HẰNG THÁNG',[
     task(!no5.length,'Chấm điểm 5S',no5.length?`Chưa chấm điểm 5S cho ${no5.length} nhân viên (đang tạm tính ${nf(T.MAC_DINH_5S??10)} điểm) – kiểm tra xe, đồ nghề, đồng phục rồi nhập điểm thật ở sheet NHẬP THÁNG.`:'Đã chấm đủ điểm 5S.',no5.map(c=>({c,t:'chưa chấm'}))),
@@ -852,6 +868,12 @@ function work(){const P=period(),K=kpis('KHO',P),nv=D.nv.map(x=>x[0]),kn=c=>kpis
       const ds=nv.map(c=>({c,w:kqSum('sc',c,P)})).filter(x=>x.w[4]||x.w[5]).map(x=>({c:x.c,t:(x.w[5]?x.w[5]+' đang xử lý':'')+(x.w[4]&&x.w[5]?' · ':'')+(x.w[4]?x.w[4]+' hủy':'')}));
       return task(!v[4]&&!v[5],'Chốt đơn SCDV đang xử lý, kiểm tra đơn hủy',s2.tong?`SCDV kho ${nf(s2.tong)} đơn · ${nf(v[5])} đang xử lý · ${nf(v[4])} hủy (${pc(s2.huy||0,1)}) – gọi thợ chốt đơn đang xử lý (chờ linh kiện thì báo ngày về cho khách), đơn hủy phải đúng lý do (mục 5).`:'Chưa có đơn SCDV trong kỳ.',ds)})()]],
    ['HẰNG TUẦN',[
+    (()=>{if(!D.kq)return '';const kt=scStat(kqSum('sc','KHO',P)).p(0)||0;   // anh Thu 20/12/2026: Trưởng ca đi cùng NV SCDV thấp + kiểm tra 1126 nhiều
+      const kd=K.sls.dk;   // SCDV thấp = chưa đạt và % dự kiến SL SCDV thấp hơn cả kho · 1126 nhiều = tỉ lệ đơn chỉ kiểm tra cao hơn kho
+      const L=nv.map(c=>{const s2=scStat(kqSum('sc',c,P)),k=kn(c),thap=k.sls.s!=='dat'&&k.sls.s!=='na'&&k.sls.dk!=null&&(kd==null||k.sls.dk<kd-1e-9),p0=s2.p(0),nhieu=s2.kh>=3&&p0!=null&&p0>kt+1e-9;
+        return {c,thap,nhieu,p0:p0||0,n:(thap?2:0)+(nhieu?1:0),t:[thap?'SCDV '+fv(k.sls)+' đơn · '+pc(k.sls.dk)+' dự kiến (kho '+pc(kd)+')':'',nhieu?'kiểm tra 1126 '+pc(p0)+' (kho '+pc(kt)+')':''].filter(Boolean).join(' · ')}}).filter(x=>x.thap||x.nhieu).sort((a,b)=>b.n-a.n||b.p0-a.p0);
+      const ca2=L.filter(x=>x.thap&&x.nhieu).length;
+      return task(!L.length,'Đi cùng nhân viên SCDV thấp, đơn kiểm tra 1126 nhiều',L.length?`${nf(L.length)} nhân viên cần đi cùng${ca2?` (${nf(ca2)} người vừa SCDV thấp hơn kho vừa nhiều đơn chỉ kiểm tra)`:''} – mỗi tuần đi cùng ít nhất 1–2 người, ưu tiên người đứng đầu danh sách: xem thợ chẩn đoán, báo giá, tư vấn sửa chữa / thay linh kiện cho khách thay vì chỉ kiểm tra (1126 không thay linh kiện), hỏi thêm thiết bị hư trong nhà để tạo đơn SCDV. Kho: kiểm tra – không thay LK ${pc(kt,1)} số đơn SCDV không hủy (mục 5).`:'Không có nhân viên SCDV thấp hơn kho hoặc tỉ lệ đơn chỉ kiểm tra 1126 cao hơn kho trong kỳ này.',L)})(),
     task(!np,'Huấn luyện sản phẩm',np?`${np} lượt nhân viên × sản phẩm cần huấn luyện (bảng bên dưới) – mỗi tuần 1 buổi theo nhóm hàng, người kèm là thợ làm nhanh nhất sản phẩm đó.`:'Chưa có nhân viên nào cần huấn luyện theo số liệu kỳ này.',tr.map(x=>({c:x.c,t:x.items.length+' SP'}))),
     task(K.hinh.s==='dat','Hướng dẫn quy trình chụp hình đến nhà',`Chụp hình sai ${fv(K.hinh)} – nhắc lại: chụp ngay khi tới nhà khách, không chụp lúc đã làm xong.`,C.slice(0,5)),
     (()=>{if(!D.kq)return '';const v=kqSum('sc','KHO',P),s2=scStat(v);if(!s2.tong)return '';const kt=s2.p(0)||0;
@@ -867,36 +889,42 @@ function work(){const P=period(),K=kpis('KHO',P),nv=D.nv.map(x=>x[0]),kn=c=>kpis
   $('#hl-note').textContent=tr.length?'':'Kỳ này chưa có nhân viên nào cần huấn luyện sản phẩm theo số liệu (chọn Lũy kế năm hoặc Tháng để xem trên nhiều đơn hơn).'}
 // ---- VƯỢT TRỘI (chấm sẵn từ file theo dõi: tạo_data_web.py · vuot_troi.py)
 const CUP='<svg class="cup" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h12v2h3v4a4 4 0 0 1-4 4h-.5A5 5 0 0 1 13 14.9V18h4v3H7v-3h4v-3.1A5 5 0 0 1 7.5 12H7a4 4 0 0 1-4-4V4h3V2zm0 4H5v2a2 2 0 0 0 1 1.7V6zm12 0v3.7A2 2 0 0 0 19 8V6h-1z"/></svg>';
-const VTK={vt:['dat',CUP+' VƯỢT TRỘI'],het:['gan','Đủ 6/6 – hết suất 30%'],cho:['gan','Đủ 6/6 – chờ bảng lương xét suất'],chua:['do','Chưa đạt'],nghi:['na','Không đi làm / chưa có số'],thieu:['na','Chưa đủ 5 tháng']};
+const VTK={vt:['dat',CUP+' VƯỢT TRỘI'],het:['gan','Đủ 10/10 – hết suất 30%'],cho:['gan','Đủ 9/9 – chờ bảng lương chấm thu nhập'],chua:['do','Chưa đạt'],nghi:['na','Không đi làm / chưa có số'],thieu:['na','Chưa đủ 5 tháng']};
 const vtM=()=>S.p==='luyke'?null:S.m;
 function vtNV(c){if(!D.vt)return null;const m=vtM();if(m==null){const x=D.vt.nv.lk[c];return x?{lk:1,d:x[0],k:x[4],so:x[1]}:null}
   const t=D.vt.nv.thang[m];if(!t)return null;const r=t.rows[c];return r?{m,d:r[4],k:r[6],tam:t.tam}:null}
 const vtPill=v=>v?`<span class="pill ${VTK[v.k][0]}">${VTK[v.k][1]}</span>`:'';
 const vtMoc=t=>t.moc??t.tb;
-function vtTodo(r,t){const [di,kn,tc,xl,d,h,k,dg,no]=r;if(!di)return '';if(k==='vt')return 'Giữ đủ 3 tiêu chí đến hết tháng';
+const vtTcOk=(r,t)=>{const mc=vtMoc(t);return r[2]!=null&&mc!=null&&r[2]>=mc-1e-12};
+const vtDtNguong=t=>{const v=Object.values(t.rows).filter(r=>r[0]&&r[15]>0).map(r=>r[15]).sort((a,b)=>b-a);return v.length?v[Math.min(D.vt.nv.quota,v.length)-1]:null};
+function vtMiss(r,t){const m=[];if(r[1]>0)m.push('góp ý');if(!vtTcOk(r,t))m.push('tiếp cận');if(r[3]>0)m.push('XLDĐ1L');if(r[9]===0)m.push('doanh thu');if(r[10]===0)m.push('SCDV tự tạo');if(r[11]===0)m.push('thu nhập');return m}
+function vtTodo(r,t){const [di,kn,tc,xl,d,h,k,dg,no,pdt,pbk,ptn,tao,tk,hdt,dtv]=r;if(!di)return '';if(k==='vt')return 'Giữ đủ 6 tiêu chí đến hết tháng';
   const need=[];if(kn>0)need.push(`${nf(kn)} phiếu góp ý/khiếu nại – tháng này đã mất 2 điểm, giữ 0 phiếu các tháng sau`);
-  const mc=vtMoc(t);if(!(tc!=null&&mc!=null&&tc>=mc-1e-12)){const th=no?Math.max(1,Math.ceil(mc*no-dg-1e-9)):null;need.push(no?`Cần thêm khoảng ${nf(th)} khách đánh giá (đang ${nf(dg)}/${nf(no)})`:'Chưa có notifi tiếp cận')}
+  const mc=vtMoc(t);if(!vtTcOk(r,t)){const th=no?Math.max(1,Math.ceil(mc*no-dg-1e-9)):null;need.push(no?`Cần thêm khoảng ${nf(th)} khách đánh giá (đang ${nf(dg)}/${nf(no)})`:'Chưa có notifi tiếp cận')}
   if(xl>0)need.push(`${nf(xl)} lỗi xử lý dứt điểm 1 lần`);
-  return need.length?need.join(' · '):(k==='cho'?'Đủ điểm – chờ xét thu nhập':k==='het'?'Đủ điểm – thu nhập thấp hơn người được suất':'')}
+  if(pdt===0){const ng=vtDtNguong(t);need.push(`Doanh thu ${nf((dtv||0)/1e6,1)} tr (hạng ${hdt??'–'}) – vào top ${D.vt.nv.quota} kho cần thêm khoảng ${ng==null?'–':nf(Math.max(0,ng-(dtv||0))/1e6,1)} tr`)}
+  if(pbk===0)need.push(`SCDV tự tạo ${nf(tao||0)}/${nf(tk||0,1)} đơn – cần thêm ${nf(Math.max(1,Math.ceil((tk||0)-(tao||0)-1e-9)))} đơn`);
+  if(ptn===0)need.push('Thu nhập tháng ngoài top 30% kho');
+  return need.length?need.join(' · '):(k==='cho'?'Đủ 9/9 – chờ bảng lương chấm điểm thu nhập':k==='het'?'Đủ điểm – thu nhập thấp hơn người được suất':'')}
 const tnKpi=(k,t,KP_)=>({sao:'≥ '+nf(KP_.sao,2),dh:'≤ '+pc(KP_.dh,1),imei:'≥ '+pc(KP_.imei,2),xld:'≥ '+pc(KP_.xld,2),s5:'≥ '+nf(KP_.s5),g1:'≥ '+pc(KP_.g1),bm:'≥ '+pc(KP_.bm),scdv:'≥ '+(t&&t.scdv_tg?nf(t.scdv_tg/1e6,1)+' tr (target tháng)':'target tháng')}[k]);
-const vtLab=v=>!v?'':v.lk?`Vượt Trội lũy kế: ${v.d==null?'–':v.d+' điểm'} · ${v.so} tháng`:`Vượt Trội T${v.m}${v.tam?' (tạm tính)':''}: ${v.d==null?'–':v.d+'/6 điểm'}`;
+const vtLab=v=>!v?'':v.lk?`Vượt Trội lũy kế: ${v.d==null?'–':v.d+' điểm'} · ${v.so} tháng`:`Vượt Trội T${v.m}${v.tam?' (tạm tính)':''}: ${v.d==null?'–':v.d+'/'+(D.vt.nv.full||6)+' điểm'}`;
 function vuotTroi(){const V=D.vt;if(!V){$('#vt-h').textContent='File theo dõi chưa có số Vượt Trội';return}
   const nv=V.nv,m=vtM(),nn=D.nv.length,Q=nv.quota,qlN=D.meta.ql.map(x=>x[1]+' ('+x[2]+')');
   const go=c=>`data-c="${esc(c)}"`;
   if(m!=null){const t=nv.thang[m];
     $('#vt-sub').textContent=`tháng ${m}/${Y}`+(S.p!=='thang'?' · Vượt Trội xét theo tháng (đang xem tháng của kỳ đã chọn)':'');
     if(!t){$('#vt-h').textContent=`Tháng ${m}/${Y}: chưa có số để chấm Vượt Trội`;$('#vt-p').textContent='';$('#vt-big').innerHTML='';$('#vt-nv').innerHTML='';$('#vt-note').textContent='';}
-    else{const rows=D.nv.map(([c,n])=>({c,n,r:t.rows[c]})),cnt=k=>rows.filter(x=>x.r[6]===k).length,n6=rows.filter(x=>x.r[4]===6).length;
-      $('#vt-h').textContent=`Tháng ${m}/${Y}${t.tam?' (tạm tính đến '+ddmm(CH)+')':''}: ${cnt('vt')} nhân viên Vượt Trội · ${n6} người đủ 6/6 điểm · ${Q} suất (30% của ${nn} NV)`;
-      $('#vt-p').textContent=cnt('cho')?`${cnt('cho')} người đủ 6/6 nhưng nhiều hơn ${Q} suất – chờ bảng lương tháng ${m} để xét: bằng điểm thì thu nhập cao hơn được trước.`:`Tiêu chí tiếp cận: đạt khi ≥ ${pc(vtMoc(t))} (mốc chốt 19/12/2026) · trung bình tiếp cận kho tháng này ${t.tb==null?'–':pc(t.tb,1)}.`;
+    else{const rows=D.nv.map(([c,n])=>({c,n,r:t.rows[c]})),cnt=k=>rows.filter(x=>x.r[6]===k).length,FV=nv.full||6,n6=rows.filter(x=>x.r[4]===FV).length;
+      $('#vt-h').textContent=`Tháng ${m}/${Y}${t.tam?' (tạm tính đến '+ddmm(CH)+')':''}: ${cnt('vt')} nhân viên Vượt Trội · ${n6} người đủ ${FV}/${FV} điểm${t.co_luong?'':' · '+cnt('cho')+' người đủ 9/9 chờ bảng lương'} · ${Q} suất (30% của ${nn} NV)`;
+      $('#vt-p').textContent=cnt('cho')?`${cnt('cho')} người đủ 9/9 điểm các tiêu chí còn lại – chờ bảng lương tháng ${m} để chấm tiêu chí thu nhập (top 30% kho, 1 điểm) rồi xét suất.`:`Tiêu chí tiếp cận: đạt khi ≥ ${pc(vtMoc(t))} (mốc chốt 19/12/2026) · trung bình tiếp cận kho tháng này ${t.tb==null?'–':pc(t.tb,1)}.`;
       $('#vt-big').innerHTML=`<b>${cnt('vt')}/${Q}</b>suất Vượt Trội`;
       const ord={vt:0,cho:1,het:2,chua:3,nghi:4};
       rows.sort((a,b)=>(b.r[4]??-1)-(a.r[4]??-1)||ord[a.r[6]]-ord[b.r[6]]||a.n.split(' ').pop().localeCompare(b.n.split(' ').pop(),'vi'));
       const cel=(ok,txt,sub)=>`<td class="${ok==null?'na':ok?'dat':'do'}" data-l="">${txt}${sub?`<small>${sub}</small>`:''}</td>`;
-      $('#vt-nv').innerHTML=`<thead><tr><th>Hạng</th><th>Nhân viên</th><th>Không góp ý / khiếu nại</th><th>Tiếp cận ≥ ${pc(vtMoc(t))}</th><th>Không lỗi XLDĐ1L</th><th>Điểm</th><th>Kết quả</th><th>Cần làm để Vượt Trội</th></tr></thead><tbody>${rows.map(({c,n,r})=>{
-        const [di,kn,tc,xl,d,h,k,dg,no]=r;if(!di)return `<tr ${go(c)}><td>–</td><td><b>${esc(n)}</b><small>${esc(c)}</small></td><td colspan="5">${VTK.nghi[1]}</td><td></td></tr>`;
-        return `<tr ${go(c)}><td><b>${h??'–'}</b></td><td><b>${esc(n)}</b><small>${esc(c)}</small></td>${cel(kn===0,nf(kn)+' phiếu',kn===0?'2 điểm':'0 điểm')}${(ok=>cel(ok,tc==null?'–':pc(tc,1),'mốc '+pc(vtMoc(t))+' · '+(ok?'2':'0')+' điểm'))(tc!=null&&tc>=vtMoc(t)-1e-12)}${cel(xl===0,nf(xl)+' lỗi',xl===0?'2 điểm':'0 điểm')}<td class="pt">${d}/6</td><td>${vtPill({k})}</td><td class="todo">${esc(vtTodo(r,t))}</td></tr>`}).join('')}</tbody>`;
-      $('#vt-note').textContent=`Luật file Vượt Trội: mỗi tiêu chí 2 điểm · Vượt Trội tháng = đủ 6/6 điểm và trong ${Q} suất (30% sĩ số kho, làm tròn xuống); quá suất thì thu nhập tháng cao hơn được trước · tháng có bảng lương mà không có thu nhập = không đi làm, không xét · tiêu chí tiếp cận lấy mốc ${pc(vtMoc(t))} (chốt 19/12/2026, thay trung bình tiếp cận kho). Web không hiện thu nhập.`}}
+      $('#vt-nv').innerHTML=`<thead><tr><th>Hạng</th><th>Nhân viên</th><th>Không góp ý<br>/ khiếu nại</th><th>Tiếp cận<br>≥ ${pc(vtMoc(t))}</th><th>Không lỗi<br>XLDĐ1L</th><th>Doanh thu<br>top ${Q} kho</th><th>Bán kèm<br>SCDV tự tạo</th><th>Thu nhập<br>top 30% kho</th><th>Điểm</th><th>Kết quả</th><th>Cần làm để Vượt Trội</th></tr></thead><tbody>${rows.map(({c,n,r})=>{
+        const [di,kn,tc,xl,d,h,k,dg,no,pdt,pbk,ptn,tao,tk,hdt,dtv]=r;if(!di)return `<tr ${go(c)}><td>–</td><td><b>${esc(n)}</b><small>${esc(c)}</small></td><td colspan="8">${VTK.nghi[1]}</td><td></td></tr>`;
+        return `<tr ${go(c)}><td><b>${h??'–'}</b></td><td><b>${esc(n)}</b><small>${esc(c)}</small></td>${cel(kn===0,nf(kn)+' phiếu',kn===0?'2 điểm':'0 điểm')}${(ok=>cel(ok,tc==null?'–':pc(tc,1),'mốc '+pc(vtMoc(t))+' · '+(ok?'2':'0')+' điểm'))(tc!=null&&tc>=vtMoc(t)-1e-12)}${cel(xl===0,nf(xl)+' lỗi',xl===0?'2 điểm':'0 điểm')}${pdt==null?cel(null,'–',''):cel(pdt===2,nf((dtv||0)/1e6,1)+' tr','hạng '+(hdt??'–')+' · '+pdt+' điểm')}${pbk==null?cel(null,'–',''):cel(pbk===1,nf(tao||0)+' / '+nf(tk||0,1)+' đơn',pbk+' điểm')}${ptn==null?cel(null,'chờ bảng lương','chưa chấm'):cel(ptn===1,ptn?'Trong top 30%':'Ngoài top 30%',ptn+' điểm')}<td class="pt">${d}/${FV}</td><td>${vtPill({k})}</td><td class="todo">${esc(vtTodo(r,t))}</td></tr>`}).join('')}</tbody>`;
+      $('#vt-note').textContent=`Luật Vượt Trội nhân viên (anh Thu chốt 20/12/2026): không góp ý/khiếu nại 2 điểm · tiếp cận ≥ ${pc(vtMoc(t))} 2 điểm · không lỗi XLDĐ1L 2 điểm · doanh thu tháng (bên trong + BHUQ + gói + SCDV) trong top ${Q} người cao nhất kho 2 điểm · bán kèm = đơn SCDV tự tạo ≥ KPI ${nf(T.KPI_SCDV_TAO)} đơn/tháng (tháng đang chạy tính theo số ngày đã qua) 1 điểm · thu nhập tháng trong top 30% kho 1 điểm. Vượt Trội tháng = đủ 10/10 điểm và trong ${Q} suất (30% sĩ số kho, làm tròn xuống); quá suất thì thu nhập cao hơn được trước · tháng chưa có bảng lương: chưa chấm thu nhập, người đủ 9/9 = chờ bảng lương · tháng có bảng lương mà không có thu nhập = không đi làm. Web không hiện số thu nhập – chỉ hiện điểm.`}}
   else{const lk=nv.lk,ms=Object.keys(nv.thang).map(Number).sort((a,b)=>a-b);
     const rows=D.nv.map(([c,n])=>({c,n,x:lk[c]})),cnt=k=>rows.filter(r=>r.x[4]===k).length;
     $('#vt-sub').textContent=`lũy kế ${Y} · ${ms.length} tháng có số`;
@@ -904,8 +932,8 @@ function vuotTroi(){const V=D.vt;if(!V){$('#vt-h').textContent='File theo dõi c
     $('#vt-p').textContent=cnt('cho')?'Có người bằng điểm ở mốc suất cuối – chờ bảng lương để xét thu nhập lũy kế.':'Lũy kế = cộng điểm các tháng; bằng điểm thì tổng thu nhập lũy kế cao hơn được trước.';
     $('#vt-big').innerHTML=`<b>${cnt('vt')}/${Q}</b>suất lũy kế`;
     rows.sort((a,b)=>(b.x[0]??-1)-(a.x[0]??-1)||a.n.split(' ').pop().localeCompare(b.n.split(' ').pop(),'vi'));
-    $('#vt-nv').innerHTML=`<thead><tr><th>Hạng</th><th>Nhân viên</th>${ms.map(m=>`<th>T${m}</th>`).join('')}<th>Tổng điểm</th><th>Số tháng</th><th>Kết quả lũy kế</th></tr></thead><tbody>${rows.map(({c,n,x})=>`<tr ${go(c)}><td><b>${x[3]??'–'}</b></td><td><b>${esc(n)}</b><small>${esc(c)}</small></td>${ms.map(m=>{const r=nv.thang[m].rows[c];if(!r||!r[0])return '<td class="na">–</td>';const cl=r[6]==='vt'?'dat':r[4]===6?'gan':r[4]>=4?'na':'do';return `<td><span class="vmo ${cl}">${r[6]==='vt'?CUP:''}${r[4]}</span></td>`}).join('')}<td class="pt">${x[0]??'–'}</td><td>${x[1]}${x[2]?'':' <small>cần ≥ 5</small>'}</td><td>${vtPill({k:x[4]})}</td></tr>`).join('')}</tbody>`;
-    $('#vt-note').textContent=`Ô tháng: điểm tháng (có cúp = Vượt Trội tháng đó) · lũy kế phải có ít nhất 5 tháng số liệu · lấy ${Q} người tổng điểm cao nhất, bằng điểm xét tổng thu nhập lũy kế (web không hiện thu nhập).`}
+    $('#vt-nv').innerHTML=`<thead><tr><th>Hạng</th><th>Nhân viên</th>${ms.map(m=>`<th>T${m}</th>`).join('')}<th>Tổng điểm</th><th>Số tháng</th><th>Kết quả lũy kế</th></tr></thead><tbody>${rows.map(({c,n,x})=>`<tr ${go(c)}><td><b>${x[3]??'–'}</b></td><td><b>${esc(n)}</b><small>${esc(c)}</small></td>${ms.map(m=>{const r=nv.thang[m].rows[c];if(!r||!r[0])return '<td class="na">–</td>';const F_=nv.full||6,cl=r[6]==='vt'?'dat':r[4]===F_||r[6]==='cho'?'gan':r[4]>=F_-2?'na':'do';return `<td><span class="vmo ${cl}">${r[6]==='vt'?CUP:''}${r[4]}</span></td>`}).join('')}<td class="pt">${x[0]??'–'}</td><td>${x[1]}${x[2]?'':' <small>cần ≥ 5</small>'}</td><td>${vtPill({k:x[4]})}</td></tr>`).join('')}</tbody>`;
+    $('#vt-note').textContent=`Ô tháng: điểm tháng, tối đa ${nv.full||6} (có cúp = Vượt Trội tháng đó) · lũy kế phải có ít nhất 5 tháng số liệu · lấy ${Q} người tổng điểm cao nhất, bằng điểm xét tổng thu nhập lũy kế (web không hiện thu nhập).`}
   // QLDV & Trưởng ca
   const tn=V.tn,TC=tn.tieu_chi,KP_=tn.kpi;
   $('#tn-ng').innerHTML=D.meta.ql.map(x=>`<span data-ql="1">${esc(x[1])} · ${esc(x[0])} · ${esc(x[2]||'')}</span>`).join('');
@@ -924,8 +952,34 @@ const kqSum=(src,c,P)=>{const n=src==='bh'?5:7,o=Array(n).fill(0),M=(D.kq||{})[s
 function kqRows(P){const nv=D.nv.map(x=>x[0]);return ['KHO',...nv.sort((a,b)=>{const ta=kqSum('bh',a,P),tb=kqSum('bh',b,P);return (tb[0]+tb[1]+tb[2])-(ta[0]+ta[1]+ta[2])})]}
 function bhStat(v){const t=v[0]+v[1]+v[2];return {t,bhx:t?v[0]/t:null,dm:t?v[1]/t:null,ch:t?v[2]/t:null}}
 function scStat(v){const tong=v[0]+v[1]+v[2]+v[3]+v[4]+v[5],kh=tong-v[4];return {tong,kh,p:i=>kh?v[i]/kh:null,huy:tong?v[4]/tong:null}}
+// jobcard 1 Đổi 1 + BHMR (anh Thu 20/12/2026): ≤ 3 ngày ≥ 98% · 3–6 ngày ≤ 2% · > 6 ngày = 0; phân loại theo 4167 Nội dung hoàn tất
+const JC3=.98,JC36=.02,JCPL_S=['Thợ xử lý','Đổi mới','Chuyển hãng','Tận Tâm','Trả máy','Chưa có 4167'];
+const jcMoc=n=>n<=3+1e-9?0:n<=6+1e-9?1:2;
+const jcRows=(P,c)=>((D.jcg&&D.jcg.rows)||[]).filter(r=>r[0]>=P.a&&r[0]<=P.b&&(c==null||c==='KHO'||r[1]===(c==='KHAC'?'':c)));
+function jcStat(rs){const o={n:rs.length,b:[0,0,0],pl:[0,0,0,0,0,0],g:[0,0]};rs.forEach(r=>{o.b[jcMoc(r[3])]++;o.pl[r[4]]++;o.g[r[2]]++});o.p3=o.n?o.b[0]/o.n:null;o.p6=o.n?o.b[1]/o.n:null;return o}
+function ketQuaJC(P){const st=(v,ok)=>v==null?'na':ok?'dat':'do',J=jcRows(P),S_=jcStat(J),pp=x=>x==null?'–':pc(x,1);
+  const card=(l,v,t,s,sub)=>`<div class="k k-${s}"><span class="l">${l}</span><span class="v" style="color:${col(s)}">${v}</span><span class="t">${t}</span>${sub?`<span class="t">${sub}</span>`:''}</div>`;
+  $('#kq-jc-sub').textContent=P.lab+' · theo ngày đóng jobcard';
+  if(!D.jcg){$('#kq-jc-cards').innerHTML='<p class="empty">File theo dõi chưa có sheet JOBCARD 1Đ1 - BHMR – đổ BC Chất Lượng 1 Đổi 1 - BHMR + 4167 rồi cập nhật lại.</p>';['#kq-jc','#kq-jc-ds'].forEach(x=>$(x).innerHTML='');$('#kq-jc-note').textContent='';return}
+  const pl=S_.pl,pn=i=>S_.n?pl[i]/S_.n:null;
+  $('#kq-jc-cards').innerHTML=card('XONG ≤ 3 NGÀY',pp(S_.p3),'KPI ≥ '+pc(JC3),st(S_.p3,S_.p3>=JC3-1e-12),`${nf(S_.b[0])} / ${nf(S_.n)} jobcard · ${nf(S_.g[0])} 1Đ1 · ${nf(S_.g[1])} BHMR`)
+   +card('3 – 6 NGÀY',pp(S_.p6),'KPI ≤ '+pc(JC36),st(S_.p6,S_.p6<=JC36+1e-12),`${nf(S_.b[1])} jobcard`)
+   +card('QUÁ 6 NGÀY',nf(S_.b[2]),'KPI = 0 jobcard',S_.n?(S_.b[2]?'do':'dat'):'na','')
+   +card('THỢ XỬ LÝ – THAY LK / SỬA',pp(pn(0)),`${nf(pl[0])} jobcard`,'na','4167 ghi "Bảo Hành"')
+   +card('ĐỔI MỚI',pp(pn(1)),`${nf(pl[1])} jobcard`,'na','')
+   +card('CHUYỂN HÃNG',pp(S_.n?(pl[2]+pl[3])/S_.n:null),`${nf(pl[2]+pl[3])} jobcard`,'na',`${nf(pl[2])} hãng · ${nf(pl[3])} Tận Tâm`)
+   +card('TRẢ MÁY',pp(pn(4)),`${nf(pl[4])} jobcard`,'na',pl[5]?nf(pl[5])+' chưa có 4167':'');
+  const who=[...new Set(J.map(r=>r[1]))],ord=['KHO',...D.nv.map(x=>x[0]).filter(c=>who.includes(c)).sort((a,b)=>jcRows(P,b).length-jcRows(P,a).length),...(who.includes('')?['KHAC']:[])];
+  const cell=(n,p,s)=>`<td class="${s||''}"><b>${nf(n)}</b><small>${p==null?'–':pc(p,1)}</small></td>`;
+  $('#kq-jc').innerHTML=!S_.n?'':`<thead><tr><th>#</th><th>Nhân viên</th><th>Jobcard đã đóng</th><th>≤ 3 ngày<br>≥ ${pc(JC3)}</th><th>3 – 6 ngày<br>≤ ${pc(JC36)}</th><th>&gt; 6 ngày<br>= 0</th><th class="sep">Thợ xử lý<br>thay LK / sửa</th><th>Đổi mới</th><th>Chuyển hãng</th><th>Chuyển<br>Tận Tâm</th><th>Trả máy</th></tr></thead><tbody>${ord.map((c,i)=>{const s2=jcStat(jcRows(P,c)),q=j=>s2.n?s2.pl[j]/s2.n:null;
+    return `<tr ${c==='KHO'?'class="kho"':c==='KHAC'?'':`data-c="${esc(c)}"`}><td>${c==='KHO'||c==='KHAC'?'':i}</td><td><b>${c==='KHO'?'Tổng kho Cẩm Lệ':c==='KHAC'?'Chưa gán thợ':esc(nm(c))}</b><small>${c==='KHO'?'33273':c==='KHAC'?'job chuyển hãng / kho':esc(c)}</small></td><td class="n">${nf(s2.n)}<small>${nf(s2.g[0])} 1Đ1 · ${nf(s2.g[1])} BHMR</small></td>${cell(s2.b[0],s2.p3,st(s2.p3,s2.p3>=JC3-1e-12))}${cell(s2.b[1],s2.p6,st(s2.p6,s2.p6<=JC36+1e-12))}${cell(s2.b[2],s2.n?s2.b[2]/s2.n:null,s2.b[2]?'do':'dat')}${[0,1,2,3,4].map((j,x)=>cell(s2.pl[j],q(j),'',)).join('').replace('<td class="','<td class="sep ')}</tr>`}).join('')}</tbody>`;
+  const ds=J.slice().sort((a,b)=>b[3]-a[3]||a[0]-b[0]);
+  $('#kq-jc-dss').textContent=`Từng jobcard (${nf(ds.length)}) – sắp theo số ngày xử lý, lâu nhất trước`;
+  $('#kq-jc-ds').innerHTML=ds.length?`<thead><tr><th>#</th><th>Ngày đóng</th><th>Nhân viên</th><th>Mã jobcard</th><th>Loại</th><th>Model</th><th>Số ngày</th><th>Mốc</th><th>Phân loại</th><th>Nội dung hoàn tất (4167)</th></tr></thead><tbody>${ds.map((r,i)=>{const mc=jcMoc(r[3]);return `<tr><td>${i+1}</td><td>${ddmm(r[0])}</td><td>${r[1]?esc(nm(r[1]))+'<small> '+esc(r[1])+'</small>':'Chưa gán thợ'}</td><td>${esc(r[5])}</td><td>${r[2]?'BHMR':'1 Đổi 1'}</td><td>${esc(r[6])}</td><td><b>${nf(r[3],2)}</b></td><td class="${mc===1?'m3':mc===2?'m6':''}">${['≤ 3 ngày','3 – 6 ngày','> 6 ngày'][mc]}</td><td>${esc(D.jcg.pl[r[4]]||'')}</td><td>${esc(r[7]||'–')}</td></tr>`}).join('')}</tbody>`:'';
+  $('#kq-jc-note').textContent=(S_.n?'':`Không có jobcard 1 Đổi 1 / BHMR đóng trong ${P.lab.toLowerCase()}. `)+'KPI anh Thu chốt 20/12/2026: xong ≤ 3 ngày ≥ 98% · 3 – 6 ngày ≤ 2% · không để quá 6 ngày (áp cho cả 1 Đổi 1 và BHMR). Số ngày xử lý = ngày tạo → ngày đóng jobcard (BC Chất Lượng 1 Đổi 1 – BHMR, kho đại diện 33273). Phân loại theo 4167 cột Nội dung hoàn tất: Bảo Hành = thợ xử lý tại nhà (thay linh kiện hoặc sửa – data hiện chưa tách được 2 loại này), Đổi máy = đổi mới, Siêu thị tự chuyển hãng = chuyển hãng, Chuyển Tận Tâm xử lý, Trả máy. Nhân viên gán theo vận đơn 1184 / 1094 (3268) hoặc 4074; job chuyển hãng thường không gán thợ.'}
 function ketQua(){const P=period();{const t=D.meta.ql.find(x=>/Trưởng ca/i.test(x[2]))||D.meta.ql[1];$('#kq-owner').textContent=`Mục này là công việc của Trưởng ca tay nghề ${t?t[1]+' ('+t[0]+')':''} – rà từng đơn chuyển hãng, đổi mới, đơn SCDV đang xử lý / hủy; việc cụ thể hằng ngày, hằng tuần ở mục 9.`}
   if(!D.kq){$('#kq-cards').innerHTML='<p class="empty">File theo dõi chưa có kết quả từng đơn.</p>';return}
+  ketQuaJC(P);
   const K=kqSum('bh','KHO',P),B=bhStat(K),Sv=kqSum('sc','KHO',P),SC=scStat(Sv);
   const st=(v,ok)=>v==null?'na':ok?'dat':'do';
   const card=(l,v,t,s,sub)=>`<div class="k k-${s}"><span class="l">${l}</span><span class="v" style="color:${col(s)}">${v}</span><span class="t">${t}</span>${sub?`<span class="t">${sub}</span>`:''}</div>`;
@@ -1002,8 +1056,8 @@ function luuVideo(){const P=period(),V=D.video,rs=vdRows(P);
   const by={};rs.forEach(r=>{(by[r[3]]=by[r[3]]||[0,0])[0]++;if(r[7]>0)by[r[3]][1]++});
   $('#vd-nv').innerHTML=Object.entries(by).sort((a,b)=>b[1][0]-a[1][0]).map(([c,v])=>`<span>${esc(nm(c)||c)}: <b>${v[0]}</b> job · ${v[1]} có video</span>`).join('');
   const dd=x=>ddmm(x),tx=v=>v?`<td class="tx">${esc(v)}</td>`:'<td class="tx nil">chưa nhập</td>';
-  $('#vd-tb').innerHTML=!n?'':`<thead><tr><th>#</th><th>Ngày hoàn tất</th><th>Nhân viên</th><th>Mã jobcard · vận đơn</th><th>Loại</th><th>Sản phẩm</th><th>Video</th><th>Nguyên nhân lỗi</th><th>Người cập nhật</th><th>Ghi chú</th></tr></thead><tbody>${rs.slice().sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1])).map((r,i)=>{const has=r[7]>0;
-    return `<tr class="${has?'':'nov'}"><td>${i+1}</td><td>${dd(r[0])}</td><td><b>${esc(nm(r[3])||r[3])}</b><small>${esc(r[3])}</small></td><td><b style="font-size:12px">${esc(r[1])}</b><span class="nvid">${esc(r[2])}</span></td><td>${esc(r[4]==='Bảo hành hãng'?'BH tại nhà':r[4]==='Đổi trả tại nhà'?'1 đổi 1':r[4])}</td><td class="sp">${esc(r[5])}</td>
+  $('#vd-tb').innerHTML=!n?'':`<thead><tr><th>#</th><th>Ngày hoàn tất</th><th>Nhân viên</th><th>Mã jobcard · vận đơn</th><th>Loại</th><th>Sản phẩm</th><th>IMEI</th><th>Video</th><th>Nguyên nhân lỗi</th><th>Người cập nhật</th><th>Ghi chú</th></tr></thead><tbody>${rs.slice().sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1])).map((r,i)=>{const has=r[7]>0;
+    return `<tr class="${has?'':'nov'}"><td>${i+1}</td><td>${dd(r[0])}</td><td><b>${esc(nm(r[3])||r[3])}</b><small>${esc(r[3])}</small></td><td><b style="font-size:12px">${esc(r[1])}</b><span class="nvid">${esc(r[2])}</span></td><td>${esc(r[4]==='Bảo hành hãng'?'BH tại nhà':r[4]==='Đổi trả tại nhà'?'1 đổi 1':r[4])}</td><td class="sp">${esc(r[5])}</td><td class="imei">${r[12]?esc(r[12]):'<span class="cnt0">–</span>'}</td>
       <td>${r[6]?`<a class="vbtn" href="${esc(r[6])}" target="_blank" rel="noopener">${ICF}Mở thư mục</a>`:V.goc?`<a class="vbtn" style="border-color:var(--bad);color:var(--bad)" href="${esc(V.goc)}" target="_blank" rel="noopener">${ICF}Tải video lên</a>`:'<span class="cnt0">chưa có thư mục</span>'}<span class="nvid ${has?'cntok':r[11]>0?'':'cnt0'}">${has?r[7]+' video'+(r[11]?' · '+r[11]+' hình':''):r[11]>0?r[11]+' hình · chưa có video':'chưa có video'}</span></td>${tx(r[8])}${tx(r[9])}${r[10]?`<td class="tx">${esc(r[10])}</td>`:'<td></td>'}</tr>`}).join('')}</tbody>`;
   $('#vd-note').textContent=(n?'':`Không có job đổi mới trong ${P.lab.toLowerCase()}. `)+'Job đổi mới tại nhà = jobcard có Nội dung hoàn tất "Đổi máy" trong report 4167 (máy đã hoàn tất), nhân viên thao tác vận đơn là thợ kho Cẩm Lệ, tính theo ngày hoàn tất; cộng thêm job đã có thư mục video mà 4167 không ghi Đổi máy (ghi chú). Job đổi mới chưa hoàn tất sẽ có khi hoàn tất. Video lấy từ thư mục "1 .ĐỔI MỚI SẢN PHẨM BẢO HÀNH TẠI NHÀ" trên Drive anh Linh – thư mục tên có mã jobcard; số video, hình Claude đếm mỗi lần cập nhật. Nguyên nhân lỗi = chữ sau mã jobcard ở tên thư mục, người cập nhật = người tải video lên; sửa được ở sheet LƯU VIDEO (cột vàng) trong file theo dõi.'}
 function defs(){const K=kpis('KHO',period());$('#def tbody').innerHTML=KP.map(p=>`<tr><td>${esc(p.n)}</td><td>${esc(K[p.k].t)}</td><td>${esc(p.how.replace('{TC}',pc(T.SPV_TCTC)).replace('{DH}',nf(T.SPV_DHCHUAN)))}</td><td>${esc(p.src)}</td></tr>`).join('');$('#stamp').textContent='Lần đổ data: '+(D.meta.stamp||'–').split(' · ⚠ THIẾU DATA:')[0]}
@@ -1102,13 +1156,14 @@ function buildBook(){const P=period(),B=Book(),now=new Date(),pad=v=>String(v).p
   {const rows=[],m=top(rows,'TỔNG QUAN KHO – KPI TỪNG NHÂN VIÊN CẨM LỆ',8),full=nv.filter(c=>nHas(kn(c))>0&&nOk(kn(c))===nHas(kn(c))).length;
    rows.push(['#','Chỉ số','KPI (mục tiêu kho)','Thực hiện kho','% dự kiến','Trạng thái','Diễn giải','Nguồn số'].map(v=>({v,s:sH})));
    KP.forEach((p,i)=>{const o=K[p.k];rows.push([{v:i+1,s:sC},{v:p.n,s:sTB},{v:o.t,s:sT},kv(o),dkv(o),{v:ST[o.s],s:st(o.s)},{v:o.d,s:sTw},{v:p.src,s:sTw}])});
-   rows.push([],[null,{v:'Nhân viên đạt đủ KPI',s:sTB},{v:`${full} / ${nv.length} nhân viên`,s:{b:1}}],[null,{v:'Kho đạt',s:sTB},{v:`${nOk(K)} / ${nHas(K)} chỉ số có số`,s:{b:1}}],[null,{v:'Tổng đơn trong kỳ',s:sTB},{v:K._don,s:{b:1,f:'#,##0',h:'left'}}]);
+   rows.push([],[null,{v:'Nhân viên đạt đủ KPI',s:sTB},{v:`${full} / ${nv.length} nhân viên`,s:{b:1}}],[null,{v:'Kho đạt',s:sTB},{v:`${nOk(K)} / ${nHas(K)} chỉ số có số`,s:{b:1}}],[null,{v:'Tổng đơn trong kỳ (tổng full)',s:sTB},{v:K._s.SLBH,s:{b:1,f:'#,##0',h:'left'}}]);
    B.add({name:'TỔNG QUAN',rows,cols:[5,30,26,14,11,14,70,30],merges:m,freeze:{r:5},head:5,ht:{4:30}})}
   // 2. TỪNG NHÂN VIÊN
-  {const rows=[],plan=['sct','gtv','slb','sls','dt'],hd=['#','Mã NV','Họ tên','Số KPI đạt','Số KPI có số'];KP.forEach(p=>{hd.push(p.n);if(plan.includes(p.k))hd.push(p.s+' – % dự kiến')});
+  {const rows=[],plan=['sct','gtv','slb','sls','dt'],hd=['#','Mã NV','Họ tên','Số KPI đạt','Số KPI có số','TỔNG ĐƠN (full)',...DON_LOAI.map(x=>'Đơn '+x[1])];KP.forEach(p=>{hd.push(p.n);if(plan.includes(p.k))hd.push(p.s+' – % dự kiến')});
    const m=top(rows,'KPI TỪNG NHÂN VIÊN – BẢNG MÀU ĐẠT / CHƯA ĐẠT',hd.length);rows.push(hd.map(v=>({v,s:sH})));
    const ord=nv.slice().sort((a,b)=>nOk(kn(b))-nOk(kn(a))||(kn(b).dt.v-kn(a).dt.v));
    const line=(c,lab,i,kho)=>{const k=kn(c),r=[{v:i,s:kho?sKho:sC},{v:kho?'33273':c,s:kho?sKho:sT},{v:lab,s:kho?sKho:sTB},{v:nOk(k),s:kho?Object.assign({f:'#,##0',h:'center'},sKho):{f:'#,##0',h:'center',b:1}},{v:nHas(k),s:kho?Object.assign({f:'#,##0',h:'center'},sKho):{f:'#,##0',h:'center'}}];
+     [k._s.SLBH,...DON_LOAI.map(x=>k._s[x[0]]||0)].forEach((v,j)=>r.push({v,s:kho?Object.assign({f:'#,##0',h:'center'},sKho):{f:'#,##0',h:'center',b:j===0?1:0}}));
      KP.forEach(p=>{r.push(kv(k[p.k]));if(plan.includes(p.k))r.push(dkv(k[p.k]))});return r};
    rows.push(line('KHO','Tổng kho Cẩm Lệ','',1));ord.forEach((c,i)=>rows.push(line(c,nm(c),i+1,0)));
    const last=rows.length;rows.push([],[{v:'Màu ô: xanh = Đạt · vàng = Sắp đạt · đỏ = Chưa đạt · xám = Chưa có số. % dự kiến = thực hiện so với target × tiến độ kỳ.',s:{i:1,c:'5B6B78',bd:0}}]);
@@ -1119,21 +1174,24 @@ function buildBook(){const P=period(),B=Book(),now=new Date(),pad=v=>String(v).p
    B.add({name:'CHI TIẾT KPI',rows,cols:[10,26,28,26,13,11,14,80],merges:m,freeze:{r:5,c:2},filter:`A5:H${rows.length}`,head:5,ht:{4:30}})}
   // 4. VƯỢT TRỘI
   if(D.vt){const V=D.vt,mv=vtM(),rows=[];let merges,filt=null,cols;const sVT=k=>({vt:'dat',het:'gan',cho:'gan',chua:'do',nghi:'na',thieu:'na'}[k]||'na');const kqT=k=>VTK[k]?VTK[k][1].replace(CUP,'').trim():'';
-   if(mv!=null){const t=V.nv.thang[mv];merges=top(rows,`ĐÁNH GIÁ VƯỢT TRỘI THÁNG ${mv}/${Y}`+(t&&t.tam?' (tạm tính)':''),13);
+   if(mv!=null){const t=V.nv.thang[mv];merges=top(rows,`ĐÁNH GIÁ VƯỢT TRỘI THÁNG ${mv}/${Y}`+(t&&t.tam?' (tạm tính)':''),21);
      if(!t)rows.push([{v:`Tháng ${mv}/${Y} chưa có số để chấm Vượt Trội`,s:sTB}]);
-     else{rows.push(['Hạng','Mã NV','Họ tên','Góp ý / khiếu nại (phiếu)','Điểm','Tỷ lệ tiếp cận','Mốc tiếp cận','Điểm','Lỗi XLDĐ1L','Điểm','Tổng điểm (/6)','Kết quả','Cần làm để Vượt Trội'].map(v=>({v,s:sH})));
+     else{const FV=V.nv.full||6;rows.push(['Hạng','Mã NV','Họ tên','Góp ý / khiếu nại (phiếu)','Điểm','Tỷ lệ tiếp cận','Mốc tiếp cận','Điểm','Lỗi XLDĐ1L','Điểm','Doanh thu tháng (tr)','Hạng DT trong kho','Điểm','SCDV tự tạo (đơn)','KPI tự tạo kỳ','Điểm','Thu nhập top 30% kho','Điểm',`Tổng điểm (/${FV})`,'Kết quả','Cần làm để Vượt Trội'].map(v=>({v,s:sH})));
        const ord={vt:0,cho:1,het:2,chua:3,nghi:4},rr=D.nv.map(([c,n])=>({c,n,r:t.rows[c]})).filter(x=>x.r);
        rr.sort((a,b)=>(b.r[4]??-1)-(a.r[4]??-1)||ord[a.r[6]]-ord[b.r[6]]||a.n.split(' ').pop().localeCompare(b.n.split(' ').pop(),'vi'));
-       rr.forEach(({c,n,r})=>{const [di,kno,tc,xl,d,h,k]=r;if(!di){rows.push([{v:'–',s:sC},{v:c,s:sT},{v:n,s:sTB},{v:VTK.nghi[1],s:st('na',{h:'left'})},null,null,null,null,null,null,null,{v:kqT('nghi'),s:st('na')},{v:'',s:sT}]);return}
+       rr.forEach(({c,n,r})=>{const [di,kno,tc,xl,d,h,k,dg_,no_,pdt,pbk,ptn,tao,tk,hdt,dtv]=r;if(!di){rows.push([{v:'–',s:sC},{v:c,s:sT},{v:n,s:sTB},{v:VTK.nghi[1],s:st('na',{h:'left'})},null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,{v:kqT('nghi'),s:st('na')},{v:'',s:sT}]);return}
          const okT=tc!=null&&vtMoc(t)!=null&&tc>=vtMoc(t)-1e-12;
-         rows.push([{v:h??'–',s:{b:1,h:'center'}},{v:c,s:sT},{v:n,s:sTB},{v:kno,s:st(kno===0?'dat':'do',{f:'#,##0'})},{v:kno===0?2:0,s:sC},tc==null?{v:'–',s:st('na')}:{v:tc,s:st(okT?'dat':'do',{f:'0.0%'})},{v:vtMoc(t),s:{f:'0%',h:'center'}},{v:okT?2:0,s:sC},{v:xl,s:st(xl===0?'dat':'do',{f:'#,##0'})},{v:xl===0?2:0,s:sC},{v:d,s:{b:1,h:'center',f:'0'}},{v:kqT(k),s:st(sVT(k))},{v:vtTodo(r,t),s:sTw}])});
-       filt=`A5:M${rows.length}`;rows.push([],[{v:`Luật: mỗi tiêu chí 2 điểm · Vượt Trội tháng = đủ 6/6 điểm và trong ${V.nv.quota} suất (30% sĩ số kho) · tiêu chí tiếp cận đạt khi ≥ ${pc(vtMoc(t))} · bằng điểm xét thu nhập tháng (file không hiện thu nhập).`,s:{i:1,c:'5B6B78',bd:0}}])}
-     cols=[7,10,26,13,7,12,10,7,11,7,11,30,60]}
+         rows.push([{v:h??'–',s:{b:1,h:'center'}},{v:c,s:sT},{v:n,s:sTB},{v:kno,s:st(kno===0?'dat':'do',{f:'#,##0'})},{v:kno===0?2:0,s:sC},tc==null?{v:'–',s:st('na')}:{v:tc,s:st(okT?'dat':'do',{f:'0.0%'})},{v:vtMoc(t),s:{f:'0%',h:'center'}},{v:okT?2:0,s:sC},{v:xl,s:st(xl===0?'dat':'do',{f:'#,##0'})},{v:xl===0?2:0,s:sC},
+           {v:(dtv||0)/1e6,s:st(pdt===2?'dat':'do',{f:'#,##0.0'})},{v:hdt??'–',s:sC},{v:pdt??0,s:sC},{v:tao||0,s:st(pbk===1?'dat':'do',{f:'#,##0'})},{v:tk||0,s:{f:'#,##0.0',h:'center'}},{v:pbk??0,s:sC},
+           {v:ptn==null?'chờ bảng lương':ptn?'Trong top 30%':'Ngoài top 30%',s:st(ptn==null?'na':ptn?'dat':'do')},{v:ptn==null?'–':ptn,s:sC},
+           {v:d,s:{b:1,h:'center',f:'0'}},{v:kqT(k),s:st(sVT(k))},{v:vtTodo(r,t),s:sTw}])});
+       filt=`A5:U${rows.length}`;rows.push([],[{v:`Luật (anh Thu chốt 20/12/2026): góp ý/KN, tiếp cận ≥ ${pc(vtMoc(t))}, XLDĐ1L mỗi tiêu chí 2 điểm · doanh thu top ${V.nv.quota} kho 2 điểm · SCDV tự tạo ≥ KPI 1 điểm · thu nhập top 30% kho 1 điểm · Vượt Trội tháng = đủ 10/10 điểm và trong ${V.nv.quota} suất (30% sĩ số kho) · tháng chưa có bảng lương: đủ 9/9 = chờ bảng lương · file không hiện số thu nhập.`,s:{i:1,c:'5B6B78',bd:0}}])}
+     cols=[7,10,26,12,6,11,9,6,10,6,11,10,6,11,10,6,15,6,10,28,60]}
    else{const lk=V.nv.lk,ms=Object.keys(V.nv.thang).map(Number).sort((a,b)=>a-b),w=ms.length+7;merges=top(rows,`ĐÁNH GIÁ VƯỢT TRỘI LŨY KẾ ${Y}`,w);
      rows.push(['Hạng','Mã NV','Họ tên',...ms.map(x=>'T'+x),'Tổng điểm','Số tháng có số','Đủ ≥ 5 tháng','Kết quả lũy kế'].map(v=>({v,s:sH})));
      const rr=D.nv.map(([c,n])=>({c,n,x:lk[c]})).filter(r=>r.x);rr.sort((a,b)=>(b.x[0]??-1)-(a.x[0]??-1)||a.n.split(' ').pop().localeCompare(b.n.split(' ').pop(),'vi'));
-     rr.forEach(({c,n,x})=>rows.push([{v:x[3]??'–',s:{b:1,h:'center'}},{v:c,s:sT},{v:n,s:sTB},...ms.map(mm=>{const r=V.nv.thang[mm].rows[c];if(!r||!r[0])return {v:'–',s:st('na')};return {v:r[4],s:st(r[6]==='vt'?'dat':r[4]===6?'gan':r[4]>=4?'na':'do',{f:'0'})}}),{v:x[0]??'–',s:{b:1,h:'center',f:'0'}},{v:x[1],s:{h:'center',f:'0'}},{v:x[2]?'Đủ':'Chưa đủ',s:sC},{v:kqT(x[4]),s:st(sVT(x[4]))}]));
-     filt=`A5:${colL(w-1)}${rows.length}`;rows.push([],[{v:'Ô tháng: điểm tháng (xanh = Vượt Trội tháng đó, vàng = đủ 6/6 nhưng hết suất) · lũy kế = cộng điểm các tháng, cần ít nhất 5 tháng số liệu.',s:{i:1,c:'5B6B78',bd:0}}]);
+     rr.forEach(({c,n,x})=>rows.push([{v:x[3]??'–',s:{b:1,h:'center'}},{v:c,s:sT},{v:n,s:sTB},...ms.map(mm=>{const r=V.nv.thang[mm].rows[c];if(!r||!r[0])return {v:'–',s:st('na')};const F_=V.nv.full||6;return {v:r[4],s:st(r[6]==='vt'?'dat':r[4]===F_||r[6]==='cho'?'gan':r[4]>=F_-2?'na':'do',{f:'0'})}}),{v:x[0]??'–',s:{b:1,h:'center',f:'0'}},{v:x[1],s:{h:'center',f:'0'}},{v:x[2]?'Đủ':'Chưa đủ',s:sC},{v:kqT(x[4]),s:st(sVT(x[4]))}]));
+     filt=`A5:${colL(w-1)}${rows.length}`;rows.push([],[{v:`Ô tháng: điểm tháng, tối đa ${V.nv.full||6} (xanh = Vượt Trội tháng đó, vàng = đủ điểm nhưng hết suất / chờ bảng lương) · lũy kế = cộng điểm các tháng, cần ít nhất 5 tháng số liệu.`,s:{i:1,c:'5B6B78',bd:0}}]);
      cols=[7,10,26,...ms.map(()=>6),10,10,11,30]}
    // QLDV & Trưởng ca (điểm chi nhánh)
    const tn=V.tn,TC=tn.tieu_chi,KP_=tn.kpi,xf={sao:'0.00',dh:'0.00%',imei:'0.00%',xld:'0.00%',s5:'0.00',g1:'0.0%',bm:'0.0%',scdv:'#,##0.0" tr"'};
@@ -1152,7 +1210,13 @@ function buildBook(){const P=period(),B=Book(),now=new Date(),pad=v=>String(v).p
    B.add({name:'VƯỢT TRỘI QLDV - TC',rows:rows2,cols:c2,merges:m2,freeze:{r:5},head:5})}
   // 5. KẾT QUẢ ĐƠN BH & SCDV
   if(D.kq){const rows=[],m=top(rows,'KẾT QUẢ ĐƠN BẢO HÀNH VÀ ĐƠN SCDV',17),stx=(v,ok)=>v==null?'na':ok?'dat':'do',pv=(n,p,s)=>[{v:n,s:{f:'#,##0',h:'center'}},p==null?{v:'–',s:st('na')}:{v:p,s:s?st(s,{f:'0.0%'}):{f:'0.0%',h:'center'}}];
-   const who=c=>c==='KHO'?[{v:'33273',s:sKho},{v:'Tổng kho Cẩm Lệ',s:sKho}]:[{v:c,s:sT},{v:nm(c),s:sTB}];
+   const who=c=>c==='KHO'?[{v:'33273',s:sKho},{v:'Tổng kho Cẩm Lệ',s:sKho}]:[{v:c,s:sT},{v:nm(c),s:sTB}],who_=who;
+   {const J=jcRows(P);rows.push([{v:`JOBCARD 1 ĐỔI 1 + BHMR – KPI: xong ≤ 3 ngày ≥ ${pc(JC3)} · 3 – 6 ngày ≤ ${pc(JC36)} · quá 6 ngày = 0`,s:sSec}]);
+    rows.push(['#','Mã NV','Họ tên','Jobcard đã đóng','≤ 3 ngày','% ≤ 3 ngày','3 – 6 ngày','% 3 – 6 ngày','> 6 ngày','Thợ xử lý (thay LK / sửa)','Đổi mới','Chuyển hãng','Chuyển Tận Tâm','Trả máy','Chưa có 4167'].map(v=>({v,s:sH})));
+    if(!J.length)rows.push([{v:`Không có jobcard 1 Đổi 1 / BHMR đóng trong ${P.lab.toLowerCase()}.`,s:{b:1,c:'A82C2C',bd:0}}]);
+    else{const who=[...new Set(J.map(r=>r[1]))];['KHO',...nv.filter(c=>who.includes(c)),...(who.includes('')?['KHAC']:[])].forEach((c,i)=>{const s2=jcStat(jcRows(P,c));
+      rows.push([{v:c==='KHO'||c==='KHAC'?'':i,s:sC},...(c==='KHAC'?[{v:'',s:sT},{v:'Chưa gán thợ',s:sTB}]:who_(c)),{v:s2.n,s:{f:'#,##0',h:'center',b:1}},...pv(s2.b[0],s2.p3,stx(s2.p3,s2.p3>=JC3-1e-12)),...pv(s2.b[1],s2.p6,stx(s2.p6,s2.p6<=JC36+1e-12)),{v:s2.b[2],s:st(s2.b[2]?'do':'dat',{f:'#,##0'})},...s2.pl.map(v=>({v,s:{f:'#,##0',h:'center'}}))])})}
+    rows.push([{v:'Số ngày = ngày tạo → ngày đóng jobcard (BC Chất Lượng 1 Đổi 1 – BHMR) · phân loại theo 4167 Nội dung hoàn tất (Bảo Hành = thợ xử lý: thay linh kiện hoặc sửa, data chưa tách) · danh sách từng jobcard ở sheet JOBCARD 1Đ1 - BHMR của file theo dõi.',s:{i:1,c:'5B6B78',bd:0}}],[])}
    rows.push([{v:`ĐƠN BẢO HÀNH (report 319) – KPI: bảo hành xong ≥ ${pc(T.BHX_DAT)} · đổi mới ≤ ${pc(T.DM_MAX)} · chuyển hãng ≤ ${pc(T.CH_MAX)}`,s:sSec}]);
    rows.push(['#','Mã NV','Họ tên','Tổng có kết quả','Bảo hành xong','% BH xong','Đổi mới','% đổi mới','Chuyển hãng','% chuyển hãng','Trả máy','Chưa có kết quả'].map(v=>({v,s:sH})));
    const KB=kqSum('bh','KHO',P);if(!(KB[0]+KB[1]+KB[2]+KB[3]+KB[4]))rows.push([{v:`Chưa có data kết quả bảo hành (report 319) cho ${P.lab.toLowerCase()} – đổ report 319 loại 1025 kho 33273 vào thư mục DATA/12 rồi cập nhật lại.`,s:{b:1,c:'A82C2C',bd:0}}]);
@@ -1177,13 +1241,13 @@ function buildBook(){const P=period(),B=Book(),now=new Date(),pad=v=>String(v).p
    if(G.ghi)rows.push([],[{v:G.ghi,s:{i:1,c:'5B6B78',bd:0}}]);
    B.add({name:'DOANH THU GÓI',rows,cols:[5,9,36,11,16,16,11,16,18,26],merges:m,freeze:{c:3},head:5,ht:{6:30}})}
   // 5b. LƯU VIDEO job đổi mới
-  if(D.video){const rs=vdRows(P).slice().sort((a,b)=>a[0]-b[0]),rows=[],m=top(rows,'LƯU VIDEO – JOB ĐỔI MỚI',11);
-   rows.push(['#','Ngày hoàn tất','Mã NV','Họ tên','Mã jobcard','Mã vận đơn','Loại','Sản phẩm','Số video','Số hình','Nguyên nhân lỗi','Người cập nhật','Ghi chú','Thư mục video (Drive)'].map(v=>({v,s:sH})));
+  if(D.video){const rs=vdRows(P).slice().sort((a,b)=>a[0]-b[0]),rows=[],m=top(rows,'LƯU VIDEO – JOB ĐỔI MỚI',12);
+   rows.push(['#','Ngày hoàn tất','Mã NV','Họ tên','Mã jobcard','Mã vận đơn','Loại','Sản phẩm','IMEI','Số video','Số hình','Nguyên nhân lỗi','Người cập nhật','Ghi chú','Thư mục video (Drive)'].map(v=>({v,s:sH})));
    if(!rs.length)rows.push([{v:`Không có job đổi mới trong ${P.lab.toLowerCase()}.`,s:{b:1,c:'A82C2C',bd:0}}]);
-   rs.forEach((r,i)=>rows.push([{v:i+1,s:sC},{v:ddmm(r[0])+'/'+Y,s:sC},{v:r[3],s:sT},{v:nm(r[3]),s:sTB},{v:r[1],s:sT},{v:r[2],s:sT},{v:r[4],s:sT},{v:r[5],s:sTw},
+   rs.forEach((r,i)=>rows.push([{v:i+1,s:sC},{v:ddmm(r[0])+'/'+Y,s:sC},{v:r[3],s:sT},{v:nm(r[3]),s:sTB},{v:r[1],s:sT},{v:r[2],s:sT},{v:r[4],s:sT},{v:r[5],s:sTw},{v:r[12]||'',s:sT},
      {v:r[7]==null?'–':r[7],s:r[7]>0?st('dat'):st('do')},{v:r[11]||0,s:sC},{v:r[8]||'',s:sTw},{v:r[9]||'',s:sT},{v:r[10]||'',s:sTw},{v:r[6]||'',s:sT}]));
    if(D.video.goc)rows.push([],[{v:'Thư mục gốc: '+D.video.goc,s:{i:1,c:'5B6B78',bd:0}}]);
-   B.add({name:'LƯU VIDEO',rows,cols:[5,12,9,22,22,17,15,36,9,8,34,20,24,60],merges:m,freeze:{c:4},head:4,ht:{5:30}})}
+   B.add({name:'LƯU VIDEO',rows,cols:[5,12,9,22,22,17,15,36,18,9,8,34,20,24,60],merges:m,freeze:{c:4},head:4,ht:{5:30}})}
   // 6. CÔNG VIỆC QLDV & TRƯỞNG CA + huấn luyện
   {const rows=[],m=top(rows,'CÔNG VIỆC QLDV VÀ TRƯỞNG CA TAY NGHỀ',7);rows.push(['Người phụ trách','Nhịp','Việc','Theo số liệu','Nội dung (số liệu kỳ này)','Nhân viên liên quan','Đã tích hoàn thành (trên máy xuất file)'].map(v=>({v,s:sH})));
    document.querySelectorAll('#cv .role').forEach(sec=>{const who=sec.querySelector('header b').textContent;let nh='';
