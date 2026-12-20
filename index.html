@@ -372,7 +372,7 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .vd-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:2px 0 12px}
 .vbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--sky);background:light-dark(#EAF6FD,#12324A);color:var(--navy);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
 .vbtn:hover{background:var(--sky);color:#fff}
-.vbtn.big{padding:8px 16px;font-size:13.5px}
+.vbtn.big{padding:8px 16px;font-size:13.5px;white-space:normal;text-align:left;max-width:100%}
 .vbtn svg{width:15px;height:15px;flex:none}
 .vd td{vertical-align:middle}
 .vd td.sp{text-align:left;white-space:normal;min-width:200px;max-width:280px;font-weight:600}
@@ -812,8 +812,8 @@ function work(){const P=period(),K=kpis('KHO',P),nv=D.nv.map(x=>x[0]),kn=c=>kpis
     task(!tgHi.length,'Kèm thợ có thời gian xử lý cao',`TG xử lý TB kho ${fv(K.tgxl)} phút (KPI ${esc(K.tgxl.t)}) – xem đơn dài của từng thợ, chỉ cách chẩn đoán nhanh, chuẩn bị linh kiện trước khi đến nhà.`,tgHi),
     (()=>{if(!D.kq)return '';const hi=nv.map(c=>({c,b:bhStat(kqSum('bh',c,P))})).filter(x=>x.b.t&&(x.b.ch>T.CH_MAX||x.b.dm>T.DM_MAX)).map(x=>({c:x.c,t:'CH '+pc(x.b.ch)+' · ĐM '+pc(x.b.dm)}));
       const Bk=bhStat(kqSum('bh','KHO',P));return task(Bk.t>0&&!hi.length&&Bk.bhx>=T.BHX_DAT,'Rà đơn chuyển hãng, đổi mới',Bk.t?`Kho: bảo hành xong ${pc(Bk.bhx,1)} (KPI ≥ ${pc(T.BHX_DAT)}) · chuyển hãng ${pc(Bk.ch,1)} (≤ ${pc(T.CH_MAX)}) · đổi mới ${pc(Bk.dm,1)} (≤ ${pc(T.DM_MAX)}) – kiểm tra từng đơn chuyển hãng/đổi mới xem sửa tại nhà được không (mục 5).`:'Chưa có data kết quả bảo hành (report 319) cho kỳ này.',hi)})(),
-    (()=>{const rs=D.video?vdRows(P):[];if(!rs.length)return '';const thieu=rs.filter(r=>!(r[7]>0)||!r[8]||!r[9]);
-      return task(!thieu.length,'Lưu video job đổi mới',`${nf(rs.length)} job đổi mới · ${nf(rs.filter(r=>r[7]>0).length)} có video · ${nf(rs.filter(r=>r[9]).length)} đã kiểm tra – mỗi job tải video kiểm tra lỗi vào đúng thư mục Drive, ghi nguyên nhân lỗi và người kiểm tra (mục 6).`,thieu.map(r=>({c:r[3],t:[r[7]>0?'':'thiếu video',r[8]?'':'thiếu nguyên nhân',r[9]?'':'chưa kiểm tra'].filter(Boolean).join(' · ')})))})(),
+    (()=>{const rs=D.video?vdRows(P):[];if(!rs.length)return '';const thieu=rs.filter(r=>!(r[7]>0)||!r[8]);
+      return task(!thieu.length,'Lưu video job đổi mới',`${nf(rs.length)} job đổi mới · ${nf(rs.filter(r=>r[7]>0).length)} có video – job còn thiếu: tải video vào thư mục "1 .ĐỔI MỚI SẢN PHẨM BẢO HÀNH TẠI NHÀ", tên thư mục = mã jobcard + lỗi (mục 6).`,thieu.map(r=>({c:r[3],t:[r[7]>0?'':'thiếu video',r[8]?'':'thiếu nguyên nhân'].filter(Boolean).join(' · ')})))})(),
     task(!dai.length,'Hỗ trợ đơn quá 4 giờ',`${nf(K._z[7])} đơn quá ${nf(T.TGXL_MAX)} phút (chờ linh kiện, mang máy về) – hỗ trợ kỹ thuật từ xa, xin linh kiện sớm.`,dai),
     (()=>{if(!D.kq)return '';const v=kqSum('sc','KHO',P),s2=scStat(v);
       const ds=nv.map(c=>({c,w:kqSum('sc',c,P)})).filter(x=>x.w[4]||x.w[5]).map(x=>({c:x.c,t:(x.w[5]?x.w[5]+' đang xử lý':'')+(x.w[4]&&x.w[5]?' · ':'')+(x.w[4]?x.w[4]+' hủy':'')}));
@@ -919,24 +919,24 @@ const ICF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 function vdRows(P){const V=D.video;return V?V.rows.filter(r=>r[0]>=P.a&&r[0]<=P.b):[]}
 function luuVideo(){const P=period(),V=D.video,rs=vdRows(P);
   {const t=D.meta.ql.find(x=>/Trưởng ca/i.test(x[2]))||D.meta.ql[1],q=D.meta.ql.find(x=>/QLDV/i.test(x[2]))||D.meta.ql[0];
-   $('#vd-owner').textContent=`Mỗi job đổi mới phải có video kiểm tra lỗi tại nhà khách – Trưởng ca tay nghề ${t?t[1]:''} và QLDV ${q?q[1]:''} bấm "Mở thư mục" để tải video lên Drive, rồi ghi nguyên nhân lỗi và người kiểm tra ở sheet LƯU VIDEO trong file theo dõi.`}
+   $('#vd-owner').textContent=`Mỗi job đổi mới tại nhà phải có video kiểm tra lỗi – tải vào thư mục "1 .ĐỔI MỚI SẢN PHẨM BẢO HÀNH TẠI NHÀ" trên Drive anh Linh, mỗi job 1 thư mục đặt tên = mã jobcard + lỗi. Nguyên nhân lỗi và người cập nhật web tự lấy từ tên thư mục và người tải video; muốn sửa thì QLDV ${q?q[1]:''} / Trưởng ca ${t?t[1]:''} gõ ở sheet LƯU VIDEO trong file theo dõi.`}
   if(!V){$('#vd-cards').innerHTML='<p class="empty">File theo dõi chưa có sheet LƯU VIDEO – đổ data 4167 (máy đã hoàn tất) rồi cập nhật lại.</p>';$('#vd-tb').innerHTML='';$('#vd-nv').innerHTML='';$('#vd-goc').innerHTML='';$('#vd-note').textContent='';return}
-  const n=rs.length,co=rs.filter(r=>r[7]>0).length,kt=rs.filter(r=>r[9]).length,nn=rs.filter(r=>r[8]).length;
+  const n=rs.length,co=rs.filter(r=>r[7]>0).length,hi=rs.filter(r=>!(r[7]>0)&&r[11]>0).length,nn=rs.filter(r=>r[8]).length;
   const card=(l,v,t,s)=>`<div class="k k-${s}"><span class="l">${l}</span><span class="v" style="color:${col(s)}">${v}</span><span class="t">${t}</span></div>`;
   $('#vd-cards').innerHTML=card('JOB ĐỔI MỚI',nf(n),P.lab,'na')
    +card('ĐÃ CÓ VIDEO',n?pc(co/n):'–',`${nf(co)} / ${nf(n)} job`,!n?'na':co===n?'dat':co?'gan':'do')
-   +card('CHƯA CÓ VIDEO',nf(n-co),'job cần tải video',!n?'na':n-co?'do':'dat')
-   +card('CÓ NGUYÊN NHÂN LỖI',n?pc(nn/n):'–',`${nf(nn)} / ${nf(n)} job`,!n?'na':nn===n?'dat':nn?'gan':'do')
-   +card('ĐÃ KIỂM TRA VIDEO',n?pc(kt/n):'–',`${nf(kt)} / ${nf(n)} job`,!n?'na':kt===n?'dat':kt?'gan':'do');
+   +card('CHỈ CÓ HÌNH',nf(hi),'job có hình, chưa có video',!n?'na':hi?'gan':'dat')
+   +card('CHƯA CÓ VIDEO',nf(n-co-hi),'job chưa tải gì',!n?'na':n-co-hi?'do':'dat')
+   +card('CÓ NGUYÊN NHÂN LỖI',n?pc(nn/n):'–',`${nf(nn)} / ${nf(n)} job`,!n?'na':nn===n?'dat':nn?'gan':'do');
   $('#vd-sub').textContent=P.lab+' · theo ngày hoàn tất jobcard';
-  $('#vd-goc').innerHTML=V.goc?`<a class="vbtn big" href="${esc(V.goc)}" target="_blank" rel="noopener">${ICF}Mở thư mục LƯU VIDEO trên Drive</a>`:'';
+  $('#vd-goc').innerHTML=V.goc?`<a class="vbtn big" href="${esc(V.goc)}" target="_blank" rel="noopener">${ICF}Mở thư mục 1 .ĐỔI MỚI SẢN PHẨM BẢO HÀNH TẠI NHÀ</a>`:'';
   const by={};rs.forEach(r=>{(by[r[3]]=by[r[3]]||[0,0])[0]++;if(r[7]>0)by[r[3]][1]++});
   $('#vd-nv').innerHTML=Object.entries(by).sort((a,b)=>b[1][0]-a[1][0]).map(([c,v])=>`<span>${esc(nm(c)||c)}: <b>${v[0]}</b> job · ${v[1]} có video</span>`).join('');
   const dd=x=>ddmm(x),tx=v=>v?`<td class="tx">${esc(v)}</td>`:'<td class="tx nil">chưa nhập</td>';
-  $('#vd-tb').innerHTML=!n?'':`<thead><tr><th>#</th><th>Ngày hoàn tất</th><th>Nhân viên</th><th>Mã jobcard · vận đơn</th><th>Loại</th><th>Sản phẩm</th><th>Video</th><th>Nguyên nhân lỗi</th><th>Người kiểm tra</th><th>Ghi chú</th></tr></thead><tbody>${rs.slice().sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1])).map((r,i)=>{const has=r[7]>0;
+  $('#vd-tb').innerHTML=!n?'':`<thead><tr><th>#</th><th>Ngày hoàn tất</th><th>Nhân viên</th><th>Mã jobcard · vận đơn</th><th>Loại</th><th>Sản phẩm</th><th>Video</th><th>Nguyên nhân lỗi</th><th>Người cập nhật</th><th>Ghi chú</th></tr></thead><tbody>${rs.slice().sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1])).map((r,i)=>{const has=r[7]>0;
     return `<tr class="${has?'':'nov'}"><td>${i+1}</td><td>${dd(r[0])}</td><td><b>${esc(nm(r[3])||r[3])}</b><small>${esc(r[3])}</small></td><td><b style="font-size:12px">${esc(r[1])}</b><span class="nvid">${esc(r[2])}</span></td><td>${esc(r[4]==='Bảo hành hãng'?'BH tại nhà':r[4]==='Đổi trả tại nhà'?'1 đổi 1':r[4])}</td><td class="sp">${esc(r[5])}</td>
-      <td>${r[6]?`<a class="vbtn" href="${esc(r[6])}" target="_blank" rel="noopener">${ICF}Mở thư mục</a>`:'<span class="cnt0">chưa có thư mục</span>'}<span class="nvid ${has?'cntok':r[7]===0?'cnt0':''}">${r[7]==null?'chưa đếm':has?r[7]+' video':'chưa có video'}</span></td>${tx(r[8])}${tx(r[9])}${r[10]?`<td class="tx">${esc(r[10])}</td>`:'<td></td>'}</tr>`}).join('')}</tbody>`;
-  $('#vd-note').textContent=(n?'':`Không có job đổi mới trong ${P.lab.toLowerCase()}. `)+'Job đổi mới = jobcard có Hướng xử lý "Đổi máy mới" trong report 4167 (máy đã hoàn tất), nhân viên thao tác vận đơn là thợ kho Cẩm Lệ, tính theo ngày hoàn tất – gồm BH tại nhà (Bảo hành hãng) và 1 đổi 1 (Đổi trả tại nhà); job đổi mới chưa hoàn tất sẽ có khi hoàn tất. Mỗi job 1 thư mục Drive riêng; số video Claude đếm mỗi lần cập nhật. Nguyên nhân lỗi, người kiểm tra, ghi chú: QLDV / Trưởng ca nhập ở sheet LƯU VIDEO (3 cột vàng) trong file theo dõi.'}
+      <td>${r[6]?`<a class="vbtn" href="${esc(r[6])}" target="_blank" rel="noopener">${ICF}Mở thư mục</a>`:V.goc?`<a class="vbtn" style="border-color:var(--bad);color:var(--bad)" href="${esc(V.goc)}" target="_blank" rel="noopener">${ICF}Tải video lên</a>`:'<span class="cnt0">chưa có thư mục</span>'}<span class="nvid ${has?'cntok':r[11]>0?'':'cnt0'}">${has?r[7]+' video'+(r[11]?' · '+r[11]+' hình':''):r[11]>0?r[11]+' hình · chưa có video':'chưa có video'}</span></td>${tx(r[8])}${tx(r[9])}${r[10]?`<td class="tx">${esc(r[10])}</td>`:'<td></td>'}</tr>`}).join('')}</tbody>`;
+  $('#vd-note').textContent=(n?'':`Không có job đổi mới trong ${P.lab.toLowerCase()}. `)+'Job đổi mới tại nhà = jobcard có Nội dung hoàn tất "Đổi máy" trong report 4167 (máy đã hoàn tất), nhân viên thao tác vận đơn là thợ kho Cẩm Lệ, tính theo ngày hoàn tất; cộng thêm job đã có thư mục video mà 4167 không ghi Đổi máy (ghi chú). Job đổi mới chưa hoàn tất sẽ có khi hoàn tất. Video lấy từ thư mục "1 .ĐỔI MỚI SẢN PHẨM BẢO HÀNH TẠI NHÀ" trên Drive anh Linh – thư mục tên có mã jobcard; số video, hình Claude đếm mỗi lần cập nhật. Nguyên nhân lỗi = chữ sau mã jobcard ở tên thư mục, người cập nhật = người tải video lên; sửa được ở sheet LƯU VIDEO (cột vàng) trong file theo dõi.'}
 function defs(){const K=kpis('KHO',period());$('#def tbody').innerHTML=KP.map(p=>`<tr><td>${esc(p.n)}</td><td>${esc(K[p.k].t)}</td><td>${esc(p.how.replace('{TC}',pc(T.SPV_TCTC)).replace('{DH}',nf(T.SPV_DHCHUAN)))}</td><td>${esc(p.src)}</td></tr>`).join('');$('#stamp').textContent='Lần đổ data: '+(D.meta.stamp||'–')}
 function renderAll(){header();overview();cards();detail();rank();work();lich();vuotTroi();ketQua();luuVideo();defs();requestAnimationFrame(()=>{fitTitle();barH();fitTables()});try{localStorage.setItem('kpicl_s',JSON.stringify(S))}catch(e){}}
 const VIEWS=['tong-quan','xep-hang','the-nv','chi-tiet','ket-qua-don','luu-video','vuot-troi','cong-viec','cach-tinh'];
@@ -1098,12 +1098,12 @@ function buildBook(){const P=period(),B=Book(),now=new Date(),pad=v=>String(v).p
    B.add({name:'KẾT QUẢ ĐƠN',rows,cols:[5,10,26,11,13,9,11,9,11,9,13,9,10,9,11,9,13],merges:m,freeze:{c:3},head:4,ht:{5:30}})}
   // 5b. LƯU VIDEO job đổi mới
   if(D.video){const rs=vdRows(P).slice().sort((a,b)=>a[0]-b[0]),rows=[],m=top(rows,'LƯU VIDEO – JOB ĐỔI MỚI',11);
-   rows.push(['#','Ngày hoàn tất','Mã NV','Họ tên','Mã jobcard','Mã vận đơn','Loại','Sản phẩm','Số video','Nguyên nhân lỗi','Người kiểm tra','Ghi chú','Thư mục video (Drive)'].map(v=>({v,s:sH})));
+   rows.push(['#','Ngày hoàn tất','Mã NV','Họ tên','Mã jobcard','Mã vận đơn','Loại','Sản phẩm','Số video','Số hình','Nguyên nhân lỗi','Người cập nhật','Ghi chú','Thư mục video (Drive)'].map(v=>({v,s:sH})));
    if(!rs.length)rows.push([{v:`Không có job đổi mới trong ${P.lab.toLowerCase()}.`,s:{b:1,c:'A82C2C',bd:0}}]);
    rs.forEach((r,i)=>rows.push([{v:i+1,s:sC},{v:ddmm(r[0])+'/'+Y,s:sC},{v:r[3],s:sT},{v:nm(r[3]),s:sTB},{v:r[1],s:sT},{v:r[2],s:sT},{v:r[4],s:sT},{v:r[5],s:sTw},
-     {v:r[7]==null?'–':r[7],s:r[7]>0?st('dat'):st('do')},{v:r[8]||'',s:sTw},{v:r[9]||'',s:sT},{v:r[10]||'',s:sTw},{v:r[6]||'',s:sT}]));
+     {v:r[7]==null?'–':r[7],s:r[7]>0?st('dat'):st('do')},{v:r[11]||0,s:sC},{v:r[8]||'',s:sTw},{v:r[9]||'',s:sT},{v:r[10]||'',s:sTw},{v:r[6]||'',s:sT}]));
    if(D.video.goc)rows.push([],[{v:'Thư mục gốc: '+D.video.goc,s:{i:1,c:'5B6B78',bd:0}}]);
-   B.add({name:'LƯU VIDEO',rows,cols:[5,12,9,22,22,17,15,36,9,30,18,20,60],merges:m,freeze:{c:4},head:4,ht:{5:30}})}
+   B.add({name:'LƯU VIDEO',rows,cols:[5,12,9,22,22,17,15,36,9,8,34,20,24,60],merges:m,freeze:{c:4},head:4,ht:{5:30}})}
   // 6. CÔNG VIỆC QLDV & TRƯỞNG CA + huấn luyện
   {const rows=[],m=top(rows,'CÔNG VIỆC QLDV VÀ TRƯỞNG CA TAY NGHỀ',7);rows.push(['Người phụ trách','Nhịp','Việc','Theo số liệu','Nội dung (số liệu kỳ này)','Nhân viên liên quan','Đã tích hoàn thành (trên máy xuất file)'].map(v=>({v,s:sH})));
    document.querySelectorAll('#cv .role').forEach(sec=>{const who=sec.querySelector('header b').textContent;let nh='';
