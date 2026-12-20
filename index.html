@@ -118,12 +118,12 @@ main{max-width:1440px;margin:0 auto;padding:16px max(16px,2vw) 40px}
   </div>
   <nav class="tabs" role="tablist">
     <button class="tab" role="tab" data-t="tong-quan"><i>1</i>TỔNG QUAN</button>
-    <button class="tab" role="tab" data-t="the-nv"><i>2</i>THẺ NHÂN VIÊN</button>
-    <button class="tab" role="tab" data-t="chi-tiet"><i>3</i>CHI TIẾT NHÂN VIÊN</button>
-    <button class="tab" role="tab" data-t="xep-hang"><i>4</i>XẾP HẠNG</button>
-    <button class="tab" role="tab" data-t="cong-viec"><i>5</i>CÔNG VIỆC QLDV & TRƯỞNG CA</button>
+    <button class="tab" role="tab" data-t="xep-hang"><i>2</i>XẾP HẠNG</button>
+    <button class="tab" role="tab" data-t="the-nv"><i>3</i>THẺ NHÂN VIÊN</button>
+    <button class="tab" role="tab" data-t="chi-tiet"><i>4</i>CHI TIẾT NHÂN VIÊN</button>
+    <button class="tab" role="tab" data-t="ket-qua-don"><i>5</i>KẾT QUẢ ĐƠN</button>
     <button class="tab" role="tab" data-t="vuot-troi"><i>6</i>VƯỢT TRỘI</button>
-    <button class="tab" role="tab" data-t="ket-qua-don"><i>7</i>KẾT QUẢ ĐƠN BH & SCDV</button>
+    <button class="tab" role="tab" data-t="cong-viec"><i>7</i>CÔNG VIỆC QLDV & TC</button>
     <button class="tab" role="tab" data-t="cach-tinh"><i>8</i>CÁCH TÍNH</button>
   </nav>
   <div class="pbar">
@@ -302,7 +302,14 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .hl td b{display:block}
 </style>
 <section id="v-cong-viec" hidden>
+  <p class="tknote">✓ / ! cạnh từng việc là kết quả theo số liệu kỳ đang xem. Nút <b>Đánh dấu hoàn thành</b> để QLDV, Trưởng ca tự tích khi làm xong –
+    việc hằng ngày tích lại mỗi ngày, hằng tuần mỗi tuần, hằng tháng mỗi tháng; dấu tích lưu trên máy hoặc điện thoại đang dùng.</p>
   <div class="cv" id="cv"></div>
+  <div class="card sec" id="llv-card"><div class="llvh"><h2>LỊCH LÀM VIỆC NHÂN VIÊN THEO TUẦN <small id="llv-sub"></small></h2>
+      <div class="llvnav"><button class="go" type="button" id="llv-prev">‹ Tuần trước</button><button class="go" type="button" id="llv-now">Tuần này</button><button class="go" type="button" id="llv-next">Tuần sau ›</button></div></div>
+    <div class="llvleg" id="llv-leg"></div>
+    <div class="scroll" style="margin-top:10px"><table class="llv" id="llv"></table></div>
+    <p class="empty" id="llv-note"></p></div>
   <div class="card sec"><h2>NHÂN VIÊN CẦN HUẤN LUYỆN SẢN PHẨM <small id="hl-sub"></small></h2>
     <div class="scroll" style="margin-top:10px"><table class="hl stack" id="hl"></table></div>
     <p class="empty" id="hl-note"></p></div>
@@ -430,6 +437,77 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .nofx{overflow:visible!important}
 .nofx>table thead th{position:sticky;top:var(--barH,0px);z-index:4}
 .nofx>table.mx thead th:first-child{z-index:5}
+</style>
+<style>
+/* ===== bảng tổng quan: nhóm cột, tên đầy đủ, KPI dưới tên cột (anh Thu yêu cầu 20/12/2026) ===== */
+.mx thead tr.mxg th{height:28px;padding:0 6px;font-size:11px;letter-spacing:.5px;line-height:28px}
+.mx thead tr.mxg th.g0{background:#1F5FAD}.mx thead tr.mxg th.g1{background:#2E9FD6}.mx thead tr.mxg th.g2{background:#E07B39}
+.mx thead tr.mxg th.hnv,.mx thead tr.mxg th.hok{vertical-align:middle;line-height:1.2;font-size:12px}
+.mx thead tr.mxk th{white-space:normal;vertical-align:bottom;min-width:66px;max-width:104px;padding:7px 5px 6px;line-height:1.2;font-size:11.5px;border-radius:0}
+.mx thead tr.mxk th small{display:block;font-weight:600;font-size:10px;opacity:.82;margin-top:3px}
+.mx thead tr.mxk th.g0{box-shadow:inset 0 3px 0 #1F5FAD}.mx thead tr.mxk th.g1{box-shadow:inset 0 3px 0 #2E9FD6}.mx thead tr.mxk th.g2{box-shadow:inset 0 3px 0 #E07B39}
+.mx th.gs{border-left:2px solid rgba(255,255,255,.55)}
+.mx td.gs{border-left:2px solid light-dark(#C9DBEA,#2B4A66)}
+.mx thead tr.mxg th:last-child{border-top-right-radius:12px}.mx thead tr.mxk th:last-child{border-top-right-radius:0}
+.nofx>table.mx thead tr.mxk th{top:calc(var(--barH,0px) + 28px)}
+.nm{display:flex;align-items:center;gap:9px}
+.av.sm{width:30px;height:30px;font-size:12px;flex:none}.av.sm svg{width:16px;height:16px}
+.mx tbody tr:nth-child(even):not(.kho) td:first-child{background:light-dark(#F7FBFE,#162B3F)}
+.mx tbody tr:hover td{filter:brightness(.97)}
+/* ===== công việc: tích hoàn thành ===== */
+.tknote{font-size:13px;color:var(--ink2);background:var(--gbg);border:var(--gbd);box-shadow:var(--gsh);border-radius:16px;padding:10px 14px;margin-bottom:14px}
+.tkp{display:flex;flex-wrap:wrap;gap:8px;padding:10px 18px 0;margin:0}
+.tkp span{font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--sunk);border-radius:999px;padding:4px 12px}
+.tkp span.ok{color:#fff;background:linear-gradient(180deg,#4DBBEC,#1C77AE)}
+.tk{grid-template-columns:26px minmax(0,1fr) auto}
+.tkb{align-self:center;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:12.5px;font-weight:800;color:var(--navy);
+  border:var(--gbd);background:var(--gbg);box-shadow:var(--gsh);white-space:nowrap}
+.tkb .bx{width:18px;height:18px;border-radius:6px;border:2px solid light-dark(#7FB8DD,#5C8FB3);display:grid;place-items:center;font-size:12px;line-height:1}
+.tkb small{font-weight:600;opacity:.85}
+.tkb[aria-pressed=true]{color:#fff;border-color:rgba(255,255,255,.3);background:radial-gradient(120% 150% at 28% 0%,rgba(255,255,255,.5) 0%,transparent 50%),linear-gradient(180deg,#34C27A,#1E8A53);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -4px 8px rgba(10,60,30,.35),0 3px 8px rgba(30,138,83,.35)}
+.tkb[aria-pressed=true] .bx{border-color:#fff;background:#fff;color:#1E8A53}
+.tk.done .tkc{opacity:.62}.tk.done .tkc b{text-decoration:line-through;text-decoration-thickness:1.5px}
+@media(max-width:700px){.tk{grid-template-columns:26px minmax(0,1fr)}.tkb{grid-column:2;justify-self:start;margin-top:4px}}
+/* ===== lịch làm việc tuần ===== */
+.llvh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.llvnav{display:flex;gap:8px;flex-wrap:wrap}.llvnav .go{min-height:38px;padding:0 14px;font-size:13px}.llvnav .go:disabled{opacity:.45;cursor:default}
+.llvleg{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.llv{min-width:760px}
+.llv th{background:var(--th);color:#fff;font-size:12px;font-weight:800;padding:8px 6px;text-align:center;white-space:nowrap}
+.llv th small{display:block;font-size:11px;font-weight:600;opacity:.85}
+.llv th:first-child{text-align:left;border-top-left-radius:12px}.llv th:last-child{border-top-right-radius:12px}
+.llv th.cn{background:#B5473A}.llv th.now{background:linear-gradient(180deg,#4DBBEC,#1C77AE)}
+.llv td{border-bottom:1px solid var(--hair);padding:5px 6px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.llv td:first-child{text-align:left;white-space:nowrap}
+.llv td.now{background:light-dark(#EAF6FD,#173450)}
+.llv tr.mg td{border-top:2px solid light-dark(#9CC7E4,#2E5878)}
+.llv tbody tr[data-c]{cursor:pointer}
+.llv tfoot td{font-weight:800;color:var(--navy);background:var(--sunk);font-size:12.5px}
+.ca{display:inline-flex;align-items:center;gap:5px;min-width:54px;justify-content:center;padding:4px 10px;border-radius:999px;font-weight:800;font-size:12px;
+  background-image:var(--gloss);box-shadow:inset 0 -2px 4px rgba(6,40,66,.10),0 1px 3px rgba(23,66,100,.14);white-space:nowrap}
+.ca small{font-weight:600;opacity:.85}
+.ca1{background-color:light-dark(#DDEBF7,#1F3E5C);color:light-dark(#1F4E79,#BFE0FF)}
+.ca2{background-color:light-dark(#E2F0D9,#24452C);color:light-dark(#375623,#CDEBC0)}
+.ca3{background-color:light-dark(#FFE9A8,#4A3F17);color:light-dark(#7F6000,#FFE08A)}
+.ca4{background-color:light-dark(#FCE4D6,#4F2E1C);color:light-dark(#843C0C,#FFCFB3)}
+.ca5{background-color:light-dark(#E4DFEC,#3A3150);color:light-dark(#3F3151,#DCD2F5)}
+.ca6{background-color:light-dark(#D9F2F2,#1E4545);color:light-dark(#1F5F5F,#BFEDED)}
+.ca7{background-color:light-dark(#F8D7DA,#5A2328);color:light-dark(#A82C2C,#FFC2C7)}
+.ca0{color:var(--mut);font-weight:700}
+@media print{.tkb{box-shadow:none!important}.llvnav{display:none!important}}
+</style>
+<style>
+/* ===== hoàn thiện giao diện 20/12/2026 ===== */
+.kc{grid-template-columns:repeat(8,minmax(0,1fr))}
+@media(max-width:1359px){.kc{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.kc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.av{text-shadow:0 1px 2px rgba(6,40,66,.45)}
+.role header .av,.ph .av{text-shadow:none}
+.kp button{border:var(--gbd);background:var(--gbg);box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.12)),inset 0 -3px 6px light-dark(rgba(46,159,214,.14),rgba(0,0,0,.35)),0 2px 5px light-dark(rgba(23,66,100,.12),rgba(0,0,0,.4));color:var(--navy)}
+.kp button[aria-pressed=true]{color:#fff;border-color:rgba(255,255,255,.25);background:radial-gradient(120% 150% at 28% 0%,rgba(255,255,255,.55) 0%,transparent 50%),linear-gradient(180deg,#4DBBEC,#1C77AE);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -4px 8px rgba(8,46,76,.38),0 4px 10px rgba(46,159,214,.40)}
+.perb{font-size:12.5px;padding:6px 12px;white-space:nowrap}
+.sec h2,.card h2{letter-spacing:.2px}
 </style>
 <p id="pfoot"></p>
 </main>
@@ -567,14 +645,18 @@ function overview(){const P=period(),K=kpis('KHO',P),nv=D.nv.map(x=>x[0]),kn=c=>
     if(o.v!=null){if(o.dk!=null)w=Math.min(100,o.dk*100);else if(key==='sao')w=o.v/5*100;else if(key==='tgxl')w=Math.min(100,T.TGXL_DAT/o.v*100);else w=Math.min(100,o.v*100)}
     return `<div class="k k-${o.s}"><span class="l">${esc(p.n.toUpperCase())}</span><span class="v" style="color:${col(o.s)}">${fv(o)}${key==='dt'?'<small style="font-size:14px"> tr</small>':''}</span><span class="t">KPI ${esc(o.t)}</span><div class="pb"><span style="width:${w}%;background:${col(o.s)}"></span></div><div class="r"><span class="pill ${o.s}">${ST[o.s]}</span><span class="t">${o.dk!=null?pc(o.dk)+' dự kiến':''}</span></div></div>`}).join('');
   matrix()}
+const MXG=[['CHẤT LƯỢNG',['sao','tc','dh','doi','hinh','tgxl','tn','tp','s5']],['CAM KẾT & PHÁT TRIỂN',['ck','sct','gtv']],['SẢN LƯỢNG & DOANH THU',['slb','sls','dt']]];
 function matrix(){const P=period();let nv=D.nv.map(x=>x[0]);const kn=c=>kpis(c,P);
   if(sortBy==='dat')nv.sort((a,b)=>nOk(kn(b))-nOk(kn(a))||(kn(b).dt.v-kn(a).dt.v));
   if(sortBy==='dt')nv.sort((a,b)=>(kn(b).dt.dk||0)-(kn(a).dt.dk||0));
   if(sortBy==='ten')nv.sort((a,b)=>nm(a).split(' ').pop().localeCompare(nm(b).split(' ').pop(),'vi'));
-  const cell=o=>`<td class="${o.s}">${fv(o)}${o.dk!=null?`<small>${pc(o.dk)}</small>`:''}</td>`;
-  const row=(c,k,lab,cls)=>`<tr class="${cls}" data-c="${esc(c)}"><td><div class="nm"><b>${esc(lab)}</b><span>${esc(c)}</span></div></td><td><span class="cnt"><b>${nOk(k)}/${nHas(k)}</b><i><em style="width:${nHas(k)?nOk(k)/nHas(k)*100:0}%"></em></i></span></td>${KP.map(p=>cell(k[p.k])).join('')}</tr>`;
-  $('#mx').innerHTML=`<thead><tr><th>Nhân viên</th><th>KPI đạt</th>${KP.map(p=>`<th title="${esc(p.n)}">${esc(p.s)}</th>`).join('')}</tr></thead><tbody>${row('KHO',kpis('KHO',P),'Tổng kho Cẩm Lệ','kho')}${nv.map(c=>row(c,kn(c),nm(c),'')).join('')}</tbody>`;
-  $('#mx-sub').textContent=P.lab+' · bấm vào tên để xem chi tiết từng người';
+  const gOf=k=>MXG.findIndex(g=>g[1].includes(k)),gs=(p,i)=>i===0||gOf(KP[i-1].k)!==gOf(p.k)?' gs':'';
+  const cell=(o,p,i)=>`<td class="${o.s}${gs(p,i)}" title="${esc(p.n)}">${fv(o)}${o.dk!=null?`<small>${pc(o.dk)}</small>`:''}</td>`;
+  const KHOI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><path d="M8 21v-7h8v7"/></svg>';
+  const row=(c,k,lab,cls)=>`<tr class="${cls}" data-c="${esc(c)}"><td><div class="nm"><span class="av sm">${c==='KHO'?KHOI:esc(ini(lab))}</span><div><b>${esc(lab)}</b><span>${c==='KHO'?'Kho 33273 · '+nv.length+' nhân viên':esc(c)}</span></div></div></td><td><span class="cnt"><b>${nOk(k)}/${nHas(k)}</b><i><em style="width:${nHas(k)?nOk(k)/nHas(k)*100:0}%"></em></i></span></td>${KP.map((p,i)=>cell(k[p.k],p,i)).join('')}</tr>`;
+  const k0=nv.length?kn(nv[0]):kpis('KHO',P),grp=[];KP.forEach((p,i)=>{const g=gOf(p.k);if(!grp.length||grp[grp.length-1].g!==g)grp.push({g,n:1});else grp[grp.length-1].n++});
+  $('#mx').innerHTML=`<thead><tr class="mxg"><th rowspan="2" class="hnv">Nhân viên</th><th rowspan="2" class="hok">KPI đạt</th>${grp.map(x=>`<th colspan="${x.n}" class="g${x.g} gs">${MXG[x.g][0]}</th>`).join('')}</tr><tr class="mxk">${KP.map((p,i)=>`<th class="g${gOf(p.k)}${gs(p,i)}"><span>${esc(p.n)}</span><small>KPI ${esc(k0[p.k].t)}</small></th>`).join('')}</tr></thead><tbody>${row('KHO',kpis('KHO',P),'Tổng kho Cẩm Lệ','kho')}${nv.map(c=>row(c,kn(c),nm(c),'')).join('')}</tbody>`;
+  $('#mx-sub').textContent=P.lab+' · KPI ghi dưới tên cột là mức của 1 nhân viên · bấm vào tên để xem chi tiết từng người';
   document.querySelectorAll('#sort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sortBy))}
 function cards(){const P=period();
   $('#cards').innerHTML=D.nv.map(([c,t])=>{const k=kpis(c,P),key=['sao','tc','hinh','tgxl','ck','dt'],bad=KP.filter(p=>!key.includes(p.k)&&['gan','do'].includes(k[p.k].s));
@@ -635,7 +717,7 @@ function training(P){const T0=Math.max(T.TGXL_DAT,0),by={},kho={};
 function work(){const P=period(),K=kpis('KHO',P),nv=D.nv.map(x=>x[0]),kn=c=>kpis(c,P);
   const who=f=>nv.map(c=>({c,n:f(c)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n);
   const chip=arr=>arr.map(x=>`<span data-c="${esc(x.c)}">${esc(nm(x.c).split(' ').slice(-2).join(' '))} · ${esc(x.t??nf(x.n))}</span>`).join('');
-  const task=(ok,ti,txt,arr)=>`<div class="tk"><span class="ck ${ok?'dat':'do'}">${ok?'✓':'!'}</span><div><b>${esc(ti)}</b><p>${txt}</p>${arr&&arr.length?`<div class="who">${chip(arr)}</div>`:''}</div></div>`;
+  const task=(ok,ti,txt,arr)=>`<div class="tk" data-id="${tkSlug(ti)}"><span class="ck ${ok?'dat':'do'}" title="${ok?'Số liệu kỳ này đạt':'Số liệu kỳ này còn việc cần xử lý'}">${ok?'✓':'!'}</span><div class="tkc"><b>${esc(ti)}</b><p>${txt}</p>${arr&&arr.length?`<div class="who">${chip(arr)}</div>`:''}</div><button class="tkb" type="button" aria-pressed="false"><span class="bx"></span>Đánh dấu hoàn thành</button></div>`;
   const ql=D.meta.ql.find(x=>/QLDV/i.test(x[2]))||D.meta.ql[0]||['', 'QLDV',''],tc=D.meta.ql.find(x=>/Trưởng ca/i.test(x[2]))||D.meta.ql[1]||['','Trưởng ca',''];
   const A=who(c=>lsOf(c,'A',P).length),C=who(c=>kn(c)._z[4]),Bd=who(c=>kn(c)._z[1]),E=who(c=>lsOf(c,'E',P).length);
   const SC=nv.filter(c=>kn(c).sct.s!=='dat'&&kn(c).sct.s!=='na'),GV=nv.filter(c=>kn(c).gtv.s!=='dat'&&kn(c).gtv.s!=='na');
@@ -668,22 +750,22 @@ function work(){const P=period(),K=kpis('KHO',P),nv=D.nv.map(x=>x[0]),kn=c=>kpis
     task(!er.length&&tnK.s==='dat','Xử lý lỗi tay nghề, xử lý dứt điểm 1 lần',`${nf(er.length)} lỗi tay nghề có sản phẩm trong kỳ · tay nghề kho ${fv(tnK)} – đi cùng thợ kiểm tra lại máy của khách, tìm nguyên nhân, ghi bài học cho cả nhóm.`,er.map(x=>({c:x.c,t:x.r[1].slice(0,28)}))),
     task(!tgHi.length,'Kèm thợ có thời gian xử lý cao',`TG xử lý TB kho ${fv(K.tgxl)} phút (KPI ${esc(K.tgxl.t)}) – xem đơn dài của từng thợ, chỉ cách chẩn đoán nhanh, chuẩn bị linh kiện trước khi đến nhà.`,tgHi),
     (()=>{if(!D.kq)return '';const hi=nv.map(c=>({c,b:bhStat(kqSum('bh',c,P))})).filter(x=>x.b.t&&(x.b.ch>T.CH_MAX||x.b.dm>T.DM_MAX)).map(x=>({c:x.c,t:'CH '+pc(x.b.ch)+' · ĐM '+pc(x.b.dm)}));
-      const Bk=bhStat(kqSum('bh','KHO',P));return task(Bk.t>0&&!hi.length&&Bk.bhx>=T.BHX_DAT,'Rà đơn chuyển hãng, đổi mới',Bk.t?`Kho: bảo hành xong ${pc(Bk.bhx,1)} (KPI ≥ ${pc(T.BHX_DAT)}) · chuyển hãng ${pc(Bk.ch,1)} (≤ ${pc(T.CH_MAX)}) · đổi mới ${pc(Bk.dm,1)} (≤ ${pc(T.DM_MAX)}) – kiểm tra từng đơn chuyển hãng/đổi mới xem sửa tại nhà được không (mục 7).`:'Chưa có data kết quả bảo hành (report 319) cho kỳ này.',hi)})(),
+      const Bk=bhStat(kqSum('bh','KHO',P));return task(Bk.t>0&&!hi.length&&Bk.bhx>=T.BHX_DAT,'Rà đơn chuyển hãng, đổi mới',Bk.t?`Kho: bảo hành xong ${pc(Bk.bhx,1)} (KPI ≥ ${pc(T.BHX_DAT)}) · chuyển hãng ${pc(Bk.ch,1)} (≤ ${pc(T.CH_MAX)}) · đổi mới ${pc(Bk.dm,1)} (≤ ${pc(T.DM_MAX)}) – kiểm tra từng đơn chuyển hãng/đổi mới xem sửa tại nhà được không (mục 5).`:'Chưa có data kết quả bảo hành (report 319) cho kỳ này.',hi)})(),
     task(!dai.length,'Hỗ trợ đơn quá 4 giờ',`${nf(K._z[7])} đơn quá ${nf(T.TGXL_MAX)} phút (chờ linh kiện, mang máy về) – hỗ trợ kỹ thuật từ xa, xin linh kiện sớm.`,dai),
     (()=>{if(!D.kq)return '';const v=kqSum('sc','KHO',P),s2=scStat(v);
       const ds=nv.map(c=>({c,w:kqSum('sc',c,P)})).filter(x=>x.w[4]||x.w[5]).map(x=>({c:x.c,t:(x.w[5]?x.w[5]+' đang xử lý':'')+(x.w[4]&&x.w[5]?' · ':'')+(x.w[4]?x.w[4]+' hủy':'')}));
-      return task(!v[4]&&!v[5],'Chốt đơn SCDV đang xử lý, kiểm tra đơn hủy',s2.tong?`SCDV kho ${nf(s2.tong)} đơn · ${nf(v[5])} đang xử lý · ${nf(v[4])} hủy (${pc(s2.huy||0,1)}) – gọi thợ chốt đơn đang xử lý (chờ linh kiện thì báo ngày về cho khách), đơn hủy phải đúng lý do (mục 7).`:'Chưa có đơn SCDV trong kỳ.',ds)})()]],
+      return task(!v[4]&&!v[5],'Chốt đơn SCDV đang xử lý, kiểm tra đơn hủy',s2.tong?`SCDV kho ${nf(s2.tong)} đơn · ${nf(v[5])} đang xử lý · ${nf(v[4])} hủy (${pc(s2.huy||0,1)}) – gọi thợ chốt đơn đang xử lý (chờ linh kiện thì báo ngày về cho khách), đơn hủy phải đúng lý do (mục 5).`:'Chưa có đơn SCDV trong kỳ.',ds)})()]],
    ['HẰNG TUẦN',[
     task(!np,'Huấn luyện sản phẩm',np?`${np} lượt nhân viên × sản phẩm cần huấn luyện (bảng bên dưới) – mỗi tuần 1 buổi theo nhóm hàng, người kèm là thợ làm nhanh nhất sản phẩm đó.`:'Chưa có nhân viên nào cần huấn luyện theo số liệu kỳ này.',tr.map(x=>({c:x.c,t:x.items.length+' SP'}))),
     task(K.hinh.s==='dat','Hướng dẫn quy trình chụp hình đến nhà',`Chụp hình sai ${fv(K.hinh)} – nhắc lại: chụp ngay khi tới nhà khách, không chụp lúc đã làm xong.`,C.slice(0,5)),
     (()=>{if(!D.kq)return '';const v=kqSum('sc','KHO',P),s2=scStat(v);if(!s2.tong)return '';const kt=s2.p(0)||0;
       const hi=nv.map(c=>({c,s:scStat(kqSum('sc',c,P))})).filter(x=>x.s.kh>=5&&(x.s.p(0)||0)>kt+0.1).map(x=>({c:x.c,t:'chỉ kiểm tra '+pc(x.s.p(0))+' / kho '+pc(kt)}));
-      return task(!hi.length,'Rà kết quả sửa chữa SCDV từng thợ',`Kho: kiểm tra – không thay LK ${pc(kt,1)} · chỉnh sửa ${pc(s2.p(1)||0,1)} · thay LK ${pc(s2.p(2)||0,1)} · sửa bo ${pc(s2.p(3)||0,1)} – thợ có tỉ lệ chỉ kiểm tra cao hơn kho từ 10 điểm %: cùng thợ xem lại cách chẩn đoán, tư vấn sửa chữa cho khách (mục 7).`,hi)})()]],
+      return task(!hi.length,'Rà kết quả sửa chữa SCDV từng thợ',`Kho: kiểm tra – không thay LK ${pc(kt,1)} · chỉnh sửa ${pc(s2.p(1)||0,1)} · thay LK ${pc(s2.p(2)||0,1)} · sửa bo ${pc(s2.p(3)||0,1)} – thợ có tỉ lệ chỉ kiểm tra cao hơn kho từ 10 điểm %: cùng thợ xem lại cách chẩn đoán, tư vấn sửa chữa cho khách (mục 5).`,hi)})()]],
    ['HẰNG THÁNG',[
     task(tnK.s==='dat','Đánh giá tay nghề, cập nhật bảng huấn luyện',`Tay nghề kho ${fv(tnK)} (KPI ${esc(tnK.t)}) · lỗi KSKH ${nf(K._s.LOI)} · lỗi XLDĐ1L ${nf(K._s.XLD)} – chấm tay nghề từng thợ, đề xuất nâng bậc / đào tạo lại.`,null)]]];
   const box=(p,role,arr,ttl)=>{const all=arr.flatMap(x=>x[1]),ok=all.filter(h=>h.includes('ck dat')).length;
-    return `<section class="role"><header><span class="av">${esc(ini(p[1]))}</span><div><b>${esc(ttl)} – ${esc(p[1])}</b><span>${esc(p[0])} · ${esc(role)} · ${esc(P.lab)}</span></div><em><strong>${all.length-ok}</strong>việc cần xử lý</em></header><div class="fq">${arr.map(([h,ts])=>`<h3>${h}</h3>${ts.join('')}`).join('')}</div></section>`};
-  $('#cv').innerHTML=box(ql,'Quản lý dịch vụ',qlT,'QLDV')+box(tc,'Trưởng ca tay nghề',tcT,'TRƯỞNG CA TAY NGHỀ');
+    return `<section class="role"><header><span class="av">${esc(ini(p[1]))}</span><div><b>${esc(ttl)} – ${esc(p[1])}</b><span>${esc(p[0])} · ${esc(role)} · ${esc(P.lab)}</span></div><em><strong>${all.length-ok}</strong>việc cần xử lý</em></header><p class="tkp"></p><div class="fq">${arr.map(([h,ts])=>`<div class="fqg" data-f="${h.startsWith('HẰNG NGÀY')?'d':h.startsWith('HẰNG TUẦN')?'w':'m'}"><h3>${h}</h3>${ts.join('')}</div>`).join('')}</div></section>`};
+  $('#cv').innerHTML=box(ql,'Quản lý dịch vụ',qlT,'QLDV')+box(tc,'Trưởng ca tay nghề',tcT,'TRƯỞNG CA TAY NGHỀ');tkApply();
   $('#hl-sub').textContent=P.lab+' · Trưởng ca '+tc[1]+' phụ trách';
   $('#hl').innerHTML=tr.length?`<thead><tr><th>Nhân viên</th><th>Sản phẩm cần huấn luyện</th><th>Lý do (số liệu)</th><th>Người kèm</th></tr></thead><tbody>${tr.flatMap(x=>x.items.map((it,i)=>`<tr><td>${i?'':esc(nm(x.c))+'<br><span style="font-weight:600;color:var(--mut)">'+esc(x.c)+'</span>'}</td><td><b>${esc(it.sp)}</b></td><td>${esc(it.why)}</td><td>${it.mt?esc(nm(it.mt.c))+' ('+nf(it.mt.a,0)+' phút)':it.lv===2?'Trưởng ca kèm trực tiếp':'–'}</td></tr>`)).join('')}</tbody>`:'';
   $('#hl-note').textContent=tr.length?'':'Kỳ này chưa có nhân viên nào cần huấn luyện sản phẩm theo số liệu (chọn Lũy kế năm hoặc Tháng để xem trên nhiều đơn hơn).'}
@@ -746,7 +828,7 @@ const kqSum=(src,c,P)=>{const n=src==='bh'?5:7,o=Array(n).fill(0),M=(D.kq||{})[s
 function kqRows(P){const nv=D.nv.map(x=>x[0]);return ['KHO',...nv.sort((a,b)=>{const ta=kqSum('bh',a,P),tb=kqSum('bh',b,P);return (tb[0]+tb[1]+tb[2])-(ta[0]+ta[1]+ta[2])})]}
 function bhStat(v){const t=v[0]+v[1]+v[2];return {t,bhx:t?v[0]/t:null,dm:t?v[1]/t:null,ch:t?v[2]/t:null}}
 function scStat(v){const tong=v[0]+v[1]+v[2]+v[3]+v[4]+v[5],kh=tong-v[4];return {tong,kh,p:i=>kh?v[i]/kh:null,huy:tong?v[4]/tong:null}}
-function ketQua(){const P=period();{const t=D.meta.ql.find(x=>/Trưởng ca/i.test(x[2]))||D.meta.ql[1];$('#kq-owner').textContent=`Mục này là công việc của Trưởng ca tay nghề ${t?t[1]+' ('+t[0]+')':''} – rà từng đơn chuyển hãng, đổi mới, đơn SCDV đang xử lý / hủy; việc cụ thể hằng ngày, hằng tuần ở mục 5.`}
+function ketQua(){const P=period();{const t=D.meta.ql.find(x=>/Trưởng ca/i.test(x[2]))||D.meta.ql[1];$('#kq-owner').textContent=`Mục này là công việc của Trưởng ca tay nghề ${t?t[1]+' ('+t[0]+')':''} – rà từng đơn chuyển hãng, đổi mới, đơn SCDV đang xử lý / hủy; việc cụ thể hằng ngày, hằng tuần ở mục 7.`}
   if(!D.kq){$('#kq-cards').innerHTML='<p class="empty">File theo dõi chưa có kết quả từng đơn.</p>';return}
   const K=kqSum('bh','KHO',P),B=bhStat(K),Sv=kqSum('sc','KHO',P),SC=scStat(Sv);
   const st=(v,ok)=>v==null?'na':ok?'dat':'do';
@@ -770,8 +852,8 @@ function ketQua(){const P=period();{const t=D.meta.ql.find(x=>/Trưởng ca/i.te
     return `<tr ${go(c)}><td>${c==='KHO'?'':i}</td><td><b>${esc(nm2(c))}</b><small>${c==='KHO'?'33273':esc(c)}</small></td><td class="n">${nf(s.tong)}</td>${pctCell(v[0],s.p(0))}${pctCell(v[1],s.p(1))}${pctCell(v[2],s.p(2))}${pctCell(v[3],s.p(3))}${pctCell(v[4],s.huy,v[4]?'do':'')}${pctCell(v[5],s.p(5))}<td>${nf(v[6]/1e6,1)} tr</td></tr>`}).join('')}</tbody>`;
   $('#kq-sc-note').textContent=(SC.tong?'':`Chưa có đơn SCDV trong ${P.lab.toLowerCase()} (3268). `)+'Mỗi vận đơn SCDV là 1 đơn (thợ của kho, kể cả đơn điều phối qua kho Tận Tâm, + đơn chưa gán thợ của kho). Kiểm tra – không thay LK = vận đơn 1126 hoàn tất · Chỉnh sửa = 1194 (không thay linh kiện) · Thay LK = 1195 · Sửa bo = 1196 + 1197. Tỷ lệ từng loại và đang xử lý = số đơn ÷ đơn không hủy; tỷ lệ hủy = đơn hủy ÷ tổng đơn. Doanh thu = tổng tiền đơn hoàn tất. Nguồn: 3268.'}
 function defs(){const K=kpis('KHO',period());$('#def tbody').innerHTML=KP.map(p=>`<tr><td>${esc(p.n)}</td><td>${esc(K[p.k].t)}</td><td>${esc(p.how.replace('{TC}',pc(T.SPV_TCTC)).replace('{DH}',nf(T.SPV_DHCHUAN)))}</td><td>${esc(p.src)}</td></tr>`).join('');$('#stamp').textContent='Lần đổ data: '+(D.meta.stamp||'–')}
-function renderAll(){header();overview();cards();detail();rank();work();vuotTroi();ketQua();defs();requestAnimationFrame(()=>{fitTitle();barH();fitTables()});try{localStorage.setItem('kpicl_s',JSON.stringify(S))}catch(e){}}
-const VIEWS=['tong-quan','the-nv','chi-tiet','xep-hang','cong-viec','vuot-troi','ket-qua-don','cach-tinh'];
+function renderAll(){header();overview();cards();detail();rank();work();lich();vuotTroi();ketQua();defs();requestAnimationFrame(()=>{fitTitle();barH();fitTables()});try{localStorage.setItem('kpicl_s',JSON.stringify(S))}catch(e){}}
+const VIEWS=['tong-quan','xep-hang','the-nv','chi-tiet','ket-qua-don','vuot-troi','cong-viec','cach-tinh'];
 function route(){let h=location.hash.slice(1);if(h.startsWith('nv-')){const c=h.slice(3);if(D&&D.nv.some(x=>x[0]===c)){cur=c;detail()}h='chi-tiet'}if(!VIEWS.includes(h))h='tong-quan';
   VIEWS.forEach(v=>$('#v-'+v).hidden=v!==h);document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===h));if(h==='chi-tiet')requestAnimationFrame(drawChart);requestAnimationFrame(fitTables)}
 const openNV=c=>{cur=c;location.hash='nv-'+c;detail();route();scrollTo(0,0)};
@@ -929,14 +1011,23 @@ function buildBook(){const P=period(),B=Book(),now=new Date(),pad=v=>String(v).p
    rows.push([{v:'Tỷ lệ từng loại và đang xử lý = số đơn ÷ đơn không hủy; tỷ lệ hủy = đơn hủy ÷ tổng đơn; doanh thu = tổng tiền đơn hoàn tất.',s:{i:1,c:'5B6B78',bd:0}}]);
    B.add({name:'KẾT QUẢ ĐƠN',rows,cols:[5,10,26,11,13,9,11,9,11,9,13,9,10,9,11,9,13],merges:m,freeze:{c:3},head:4,ht:{5:30}})}
   // 6. CÔNG VIỆC QLDV & TRƯỞNG CA + huấn luyện
-  {const rows=[],m=top(rows,'CÔNG VIỆC QLDV VÀ TRƯỞNG CA TAY NGHỀ',6);rows.push(['Người phụ trách','Nhịp','Việc','Tình trạng','Nội dung (số liệu kỳ này)','Nhân viên liên quan'].map(v=>({v,s:sH})));
+  {const rows=[],m=top(rows,'CÔNG VIỆC QLDV VÀ TRƯỞNG CA TAY NGHỀ',7);rows.push(['Người phụ trách','Nhịp','Việc','Theo số liệu','Nội dung (số liệu kỳ này)','Nhân viên liên quan','Đã tích hoàn thành (trên máy xuất file)'].map(v=>({v,s:sH})));
    document.querySelectorAll('#cv .role').forEach(sec=>{const who=sec.querySelector('header b').textContent;let nh='';
-     sec.querySelectorAll('.fq > h3, .fq > .tk').forEach(el=>{if(el.tagName==='H3'){nh=el.textContent;return}const ok=el.querySelector('.ck').classList.contains('dat');
-       rows.push([{v:who,s:sTw},{v:nh,s:sTw},{v:el.querySelector('b').textContent,s:{b:1,w:1,v:'top'}},{v:ok?'Đạt':'Cần xử lý',s:st(ok?'dat':'do',{v:'top'})},{v:el.querySelector('p').textContent,s:sTw},{v:[...el.querySelectorAll('.who span')].map(x=>x.textContent).join('; '),s:sTw}])})});
+     sec.querySelectorAll('.fq h3, .fq .tk').forEach(el=>{if(el.tagName==='H3'){nh=el.textContent;return}const ok=el.querySelector('.ck').classList.contains('dat'),dn=el.classList.contains('done');
+       rows.push([{v:who,s:sTw},{v:nh,s:sTw},{v:el.querySelector('.tkc b').textContent,s:{b:1,w:1,v:'top'}},{v:ok?'Đạt':'Cần xử lý',s:st(ok?'dat':'do',{v:'top'})},{v:el.querySelector('.tkc p').textContent,s:sTw},{v:[...el.querySelectorAll('.who span')].map(x=>x.textContent).join('; '),s:sTw},dn?{v:el.querySelector('.tkb small')?.textContent||'Đã tích',s:st('dat',{v:'top'})}:{v:'',s:sT}])})});
    const f1=rows.length,tr=training(P);rows.push([],[{v:'NHÂN VIÊN CẦN HUẤN LUYỆN SẢN PHẨM',s:sSec}],['Mã NV','Họ tên','Sản phẩm','Lý do (số liệu)','Người kèm'].map(v=>({v,s:sH})));
    if(!tr.length)rows.push([{v:'Kỳ này chưa có nhân viên nào cần huấn luyện sản phẩm theo số liệu.',s:sT}]);
    tr.forEach(x=>x.items.forEach(it=>rows.push([{v:x.c,s:sT},{v:nm(x.c),s:sTB},{v:it.sp,s:{b:1}},{v:it.why,s:sTw},{v:it.mt?`${nm(it.mt.c)} (${nf(it.mt.a,0)} phút)`:it.lv===2?'Trưởng ca kèm trực tiếp':'–',s:sTw}])));
-   B.add({name:'CÔNG VIỆC QLDV - TC',rows,cols:[30,18,34,12,70,45],merges:m,freeze:{r:5},filter:`A5:F${f1}`,head:5})}
+   B.add({name:'CÔNG VIỆC QLDV - TC',rows,cols:[30,18,34,12,70,45,20],merges:m,freeze:{r:5},filter:`A5:G${f1}`,head:5})}
+  // LỊCH LÀM VIỆC tuần đang xem
+  {const W=llvWeek();if(W){const rows=[],m=top(rows,'LỊCH LÀM VIỆC NHÂN VIÊN – '+W.lab.toUpperCase(),11);
+   rows.push(['Mã NV','Họ tên','Vị trí',...W.days.map(d=>d.th+' '+d.lab),'Số ca','OFF'].map(v=>({v,s:sH})));
+   const CAX={1:['DDEBF7','1F4E79'],2:['E2F0D9','375623'],3:['FFE9A8','7F6000'],4:['FCE4D6','843C0C'],5:['E4DFEC','3F3151'],6:['D9F2F2','1F5F5F'],7:['F8D7DA','A82C2C']};
+   W.rows.forEach(r=>rows.push([{v:r.c,s:sT},{v:r.n,s:sTB},{v:r.r,s:sT},...r.v.map(v=>v?{v:caTxt(v),s:{b:1,h:'center',bg:CAX[v][0],c:CAX[v][1]}}:{v:'–',s:sC}),{v:r.v.filter(v=>v>=1&&v<=6).length,s:{b:1,h:'center'}},{v:r.v.filter(v=>v===7).length,s:{b:1,h:'center'}}]));
+   rows.push([null,{v:'Số người đi làm',s:sKho},{v:'',s:sKho},...W.days.map((d,j)=>({v:W.rows.filter(r=>r.v[j]>=1&&r.v[j]<=6).length,s:Object.assign({h:'center'},sKho)}))],
+             [null,{v:'Số người OFF',s:sKho},{v:'',s:sKho},...W.days.map((d,j)=>({v:W.rows.filter(r=>r.v[j]===7).length,s:Object.assign({h:'center'},sKho)}))]);
+   rows.push([],[{v:'Giờ ca: '+[1,2,3,4,5,6].map(i=>'Ca '+i+(W.gio[i-1]?' '+W.gio[i-1]:'')).join(' · ')+(W.has?'':' · Tuần này chưa có lịch (QLDV nhập ở sheet LỊCH LÀM VIỆC của file theo dõi).'),s:{i:1,c:'5B6B78',bd:0}}]);
+   B.add({name:'LỊCH LÀM VIỆC',rows,cols:[10,24,18,10,10,10,10,10,10,10,8,8],merges:m,freeze:{r:5,c:3},head:5})}}
   // 7. DANH SÁCH TẠO NÊN CON SỐ
   {const rows=[],m=top(rows,'DANH SÁCH ĐƠN / PHIẾU TẠO NÊN CON SỐ',8);rows.push(['Mã NV','Họ tên','Danh sách','Ngày','Mã đơn / phiếu','Nội dung','Giá trị','Kết quả'].map(v=>({v,s:sH})));
    D.nv.forEach(([c,t])=>LS.forEach(([x,tt])=>lsOf(c,x,P).forEach(y=>rows.push([{v:c,s:sT},{v:t,s:sT},{v:x+'. '+tt,s:sT},{v:xSerial(y[0]),s:{f:'dd/mm/yyyy',h:'center'}},{v:y[1]==null?'':String(y[1]),s:sT},{v:y[2]==null?'':String(y[2]),s:sT},y[3]==null?{v:'',s:sT}:{v:y[3],s:{f:y[3]%1?'#,##0.0':'#,##0'}},{v:y[4]==null?'':String(y[4]),s:sT}]))));
@@ -947,6 +1038,8 @@ function buildBook(){const P=period(),B=Book(),now=new Date(),pad=v=>String(v).p
    KP.forEach(p=>rows.push([{v:p.n,s:{b:1,w:1,v:'top'}},{v:K[p.k].t,s:sTw},{v:p.how.replace('{TC}',pc(T.SPV_TCTC)).replace('{DH}',nf(T.SPV_DHCHUAN)),s:sTw},{v:p.src,s:sTw}]));
    rows.push([],[{v:'Lần đổ data: '+(D.meta.stamp||'–'),s:sSub}],[{v:'File không có lương thưởng, chi phí nhân sự của từng người. Số liệu lấy từ file "Cẩm Lệ 33273 - THEO DÕI KPI CHẤT LƯỢNG VÀ DOANH THU".',s:sSub}]);
    B.add({name:'CÁCH TÍNH',rows,cols:[28,26,100,30],merges:m,freeze:{r:5},head:5})}
+  const ORD=['TỔNG QUAN','TỪNG NHÂN VIÊN','CHI TIẾT KPI','KẾT QUẢ ĐƠN','VƯỢT TRỘI NHÂN VIÊN','VƯỢT TRỘI QLDV - TC','CÔNG VIỆC QLDV - TC','LỊCH LÀM VIỆC','DANH SÁCH ĐƠN','CÁCH TÍNH'];
+  const oi=n=>{const i=ORD.indexOf(n);return i<0?99:i};B.sheets.sort((a,b)=>oi(a.name)-oi(b.name));
   return {B,P,name:`KPI Cẩm Lệ 33273 - ${perFile(P)}.xlsx`}}
 // lưu file: trong khung Claude dùng quyền tải file của trang, ngoài Claude tải thẳng
 const DLP=(self.claude&&typeof self.claude.use==='function')?Promise.resolve(self.claude.use('downloads')).catch(()=>null):null;
@@ -972,6 +1065,51 @@ function endPrint(){if(!PR)return;document.title=PR.title;if(PR.theme)root.datas
 addEventListener('beforeprint',prepPrint);addEventListener('afterprint',endPrint);
 $('#pdf').addEventListener('click',()=>{if(!D)return;if(DLP){toast('Khung xem trong Claude không cho in PDF – mở web chung rồi bấm Xuất PDF.',GH_URL);return}
   prepPrint();setTimeout(()=>{try{window.print()}catch(e){endPrint();toast('Trình duyệt không mở được hộp in.')}},60)});
+// ---- CÔNG VIỆC: tích hoàn thành (lưu trên máy người tích) · LỊCH LÀM VIỆC tuần (sheet LỊCH LÀM VIỆC của file theo dõi)
+const TK_KEY='kpicl_tick',p2=v=>String(v).padStart(2,'0');
+function tkLoad(){try{return JSON.parse(localStorage.getItem(TK_KEY)||'{}')||{}}catch(e){return {}}}
+function tkSave(o){try{const ks=Object.keys(o).sort();while(ks.length>90)delete o[ks.shift()];localStorage.setItem(TK_KEY,JSON.stringify(o))}catch(e){}}
+function isoWk(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return [t.getUTCFullYear(),Math.ceil(((t-y0)/864e5+1)/7)]}
+function tkPer(f){const d=new Date();if(f==='d')return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;if(f==='w'){const [y,w]=isoWk(d);return `${y}-W${p2(w)}`}return `${d.getFullYear()}-${p2(d.getMonth()+1)}`}
+const tkSlug=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const FQN={d:'hôm nay',w:'tuần này',m:'tháng này'};
+function tkApply(){const st=tkLoad();
+  document.querySelectorAll('#cv .fqg').forEach(g=>{const m=st[tkPer(g.dataset.f)]||{};
+    g.querySelectorAll('.tk[data-id]').forEach(el=>{const t=m[el.dataset.id],b=el.querySelector('.tkb');el.classList.toggle('done',!!t);b.setAttribute('aria-pressed',t?'true':'false');
+      b.innerHTML=t?`<span class="bx">✓</span>Đã hoàn thành <small>${esc(t)}</small>`:`<span class="bx"></span>Đánh dấu hoàn thành`})});
+  document.querySelectorAll('#cv .role').forEach(r=>{const e=r.querySelector('.tkp');if(!e)return;
+    e.innerHTML=['d','w','m'].map(f=>{const a=r.querySelectorAll(`.fqg[data-f="${f}"] .tk[data-id]`).length,dn=r.querySelectorAll(`.fqg[data-f="${f}"] .tk.done`).length;
+      return a?`<span class="${dn===a?'ok':''}">${dn===a?'✓ ':''}Đã tích ${FQN[f]} <b>${dn}/${a}</b></span>`:''}).join('')})}
+$('#cv').addEventListener('click',e=>{const b=e.target.closest('.tkb');if(!b)return;const el=b.closest('.tk'),g=b.closest('.fqg');if(!el||!g)return;
+  const key=tkPer(g.dataset.f),st=tkLoad(),id=el.dataset.id;st[key]=st[key]||{};
+  if(st[key][id])delete st[key][id];else{const d=new Date();st[key][id]=`${p2(d.getHours())}:${p2(d.getMinutes())} ${p2(d.getDate())}/${p2(d.getMonth()+1)}`}
+  tkSave(st);tkApply()});
+let llvOff=0,llvLab='';
+const TH7=['T2','T3','T4','T5','T6','T7','CN'];
+function llvMon(doy){const dw=new Date(Y,0,doy).getDay();return doy-((dw+6)%7)}
+function llvToday(){const t=new Date();return t.getFullYear()===Y?Math.round((new Date(Y,t.getMonth(),t.getDate())-new Date(Y,0,1))/864e5)+1:null}
+function llvBase(P){if(P.p==='tuan'||P.p==='ngay')return llvMon(P.a);const t=llvToday();return llvMon(t&&t<=CH+7?t:CH)}
+function llvWeek(){const P=period(),L=D.llv;if(!L)return null;if(P.lab!==llvLab){llvLab=P.lab;llvOff=0}
+  const nd=(L.v[(L.ns[0]||[])[0]]||'').length||365,m0=llvBase(P)+7*llvOff,td=llvToday();
+  const days=[...Array(7)].map((_,i)=>{const n=m0+i,d=new Date(Y,0,n);return {n,lab:`${p2(d.getDate())}/${p2(d.getMonth()+1)}`,th:TH7[i],now:n===td,ok:n>=1&&n<=nd}});
+  const nvc=D.nv.map(x=>x[0]),ord=[...L.ns.filter(x=>nvc.includes(x[0])).sort((a,b)=>nvc.indexOf(a[0])-nvc.indexOf(b[0])),...L.ns.filter(x=>!nvc.includes(x[0]))];
+  const rows=ord.map(([c,n,r])=>({c,n:n||nm(c),r,v:days.map(d=>d.ok?+((L.v[c]||'')[d.n-1]||0):0)}));
+  const d0=new Date(Y,0,m0),d6=new Date(Y,0,m0+6),[,wk]=isoWk(d0);
+  return {days,rows,gio:L.gio||[],has:rows.some(r=>r.v.some(x=>x>0)),nd,m0,lab:`Tuần ${wk} · ${p2(d0.getDate())}/${p2(d0.getMonth()+1)} – ${p2(d6.getDate())}/${p2(d6.getMonth()+1)}/${d6.getFullYear()}`}}
+const caTxt=v=>v===7?'OFF':v?'Ca '+v:'';
+function lich(){const W=llvWeek(),card=$('#llv-card');if(!W){card.hidden=true;return}card.hidden=false;
+  $('#llv-sub').textContent=W.lab;
+  $('#llv-leg').innerHTML=[1,2,3,4,5,6].map(i=>`<span class="ca ca${i}">Ca ${i}${W.gio[i-1]?` <small>${esc(W.gio[i-1])}</small>`:''}</span>`).join('')+'<span class="ca ca7">OFF <small>nghỉ</small></span>';
+  const chip=v=>v?`<span class="ca ca${v}">${caTxt(v)}</span>`:'<span class="ca0">–</span>';
+  const mgr=r=>!D.nv.some(x=>x[0]===r.c);
+  $('#llv').innerHTML=`<thead><tr><th>Nhân viên</th>${W.days.map(d=>`<th class="${d.now?'now':''}${d.th==='CN'?' cn':''}">${d.th}<small>${d.lab}</small></th>`).join('')}<th>Số ca</th><th>OFF</th></tr></thead><tbody>${
+    W.rows.map((r,i)=>`<tr class="${mgr(r)&&(i===0||!mgr(W.rows[i-1]))?'mg':''}" ${mgr(r)?'':`data-c="${esc(r.c)}"`}><td><div class="nm"><span class="av sm">${esc(ini(r.n))}</span><div><b>${esc(r.n)}</b><span>${esc(r.c)}${mgr(r)?' · '+esc(r.r):''}</span></div></div></td>${r.v.map((v,j)=>`<td class="${W.days[j].now?'now':''}">${chip(v)}</td>`).join('')}<td><b>${r.v.filter(v=>v>=1&&v<=6).length}</b></td><td><b>${r.v.filter(v=>v===7).length}</b></td></tr>`).join('')
+  }</tbody><tfoot><tr><td>Số người đi làm</td>${W.days.map((d,j)=>`<td class="${d.now?'now':''}">${W.rows.filter(r=>r.v[j]>=1&&r.v[j]<=6).length}</td>`).join('')}<td></td><td></td></tr><tr><td>Số người OFF</td>${W.days.map((d,j)=>`<td class="${d.now?'now':''}">${W.rows.filter(r=>r.v[j]===7).length}</td>`).join('')}<td></td><td></td></tr></tfoot>`;
+  $('#llv-note').textContent=W.has?'':'Tuần này chưa có lịch – QLDV chọn Ca 1 – Ca 6 hoặc OFF cho từng người ở sheet LỊCH LÀM VIỆC của file theo dõi, lần cập nhật web sau sẽ hiện ở đây.';
+  $('#llv-prev').disabled=W.m0-7+6<1;$('#llv-next').disabled=W.m0+7>W.nd}
+$('#llv-prev').addEventListener('click',()=>{llvOff--;lich()});
+$('#llv-next').addEventListener('click',()=>{llvOff++;lich()});
+$('#llv-now').addEventListener('click',()=>{const P=period(),t=llvToday();llvOff=t?Math.round((llvMon(t)-llvBase(P))/7):0;lich()});
 // ---- tiêu đề chi nhánh 1 dòng (tự co cỡ chữ) · bảng: dòng tiêu đề bám khi lướt (bảng vừa khung)
 function fitTitle(){const h=$('.ht h1');if(!h)return;h.classList.remove('wrap');let f=22;h.style.fontSize=f+'px';
   while(h.scrollWidth>h.clientWidth+1&&f>13){f-=.5;h.style.fontSize=f+'px'}
