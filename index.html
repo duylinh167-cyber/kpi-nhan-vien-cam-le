@@ -509,6 +509,31 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .perb{font-size:12.5px;padding:6px 12px;white-space:nowrap}
 .sec h2,.card h2{letter-spacing:.2px}
 </style>
+<style>
+/* ===== bảng tổng quan gọn: đủ nhân viên trong 1 khung hình (anh Thu yêu cầu 20/12/2026) ===== */
+.mx td{padding:2px 5px;line-height:1.15;font-size:12.5px}
+.mx td small{font-size:9.5px;line-height:1.05}
+.mx td:first-child{min-width:206px}
+.mx .nm{gap:7px}
+.mx .nm>div{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.mx .nm b{display:inline;font-size:12.5px}.mx .nm span{font-size:10.5px}
+.mx .av.sm{width:22px;height:22px;font-size:10px}.mx .av.sm svg{width:13px;height:13px}
+.mx .cnt b{font-size:12px}
+.mx thead tr.mxg th{height:22px;line-height:22px;font-size:10.5px}
+.mx thead tr.mxg th.hnv,.mx thead tr.mxg th.hok{font-size:11px}
+.mx thead tr.mxk th{font-size:10.5px;padding:4px 4px 4px;min-width:60px;line-height:1.15}
+.mx thead tr.mxk th small{font-size:9px;margin-top:2px}
+.nofx>table.mx thead tr.mxk th{top:calc(var(--barH,0px) + 22px)}
+</style>
+<style>
+/* màn 1280–1399: thanh chọn kỳ 1 hàng, bảng tổng quan vừa khung không cuộn ngang */
+@media(max-width:1399px){
+  .pbar{gap:8px 10px}.chipr button{min-width:34px;padding:0 6px;font-size:12.5px}.seg button{padding:0 10px}
+  .perb{font-size:12px;padding:6px 10px}
+  .mx td{padding:2px 3px;font-size:12px}.mx td:first-child{min-width:188px}
+  .mx thead tr.mxk th{min-width:52px;font-size:10px;padding:4px 3px}.mx thead tr.mxk th small{font-size:8.5px}
+}
+</style>
 <p id="pfoot"></p>
 </main>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -653,7 +678,7 @@ function matrix(){const P=period();let nv=D.nv.map(x=>x[0]);const kn=c=>kpis(c,P
   const gOf=k=>MXG.findIndex(g=>g[1].includes(k)),gs=(p,i)=>i===0||gOf(KP[i-1].k)!==gOf(p.k)?' gs':'';
   const cell=(o,p,i)=>`<td class="${o.s}${gs(p,i)}" title="${esc(p.n)}">${fv(o)}${o.dk!=null?`<small>${pc(o.dk)}</small>`:''}</td>`;
   const KHOI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><path d="M8 21v-7h8v7"/></svg>';
-  const row=(c,k,lab,cls)=>`<tr class="${cls}" data-c="${esc(c)}"><td><div class="nm"><span class="av sm">${c==='KHO'?KHOI:esc(ini(lab))}</span><div><b>${esc(lab)}</b><span>${c==='KHO'?'Kho 33273 · '+nv.length+' nhân viên':esc(c)}</span></div></div></td><td><span class="cnt"><b>${nOk(k)}/${nHas(k)}</b><i><em style="width:${nHas(k)?nOk(k)/nHas(k)*100:0}%"></em></i></span></td>${KP.map((p,i)=>cell(k[p.k],p,i)).join('')}</tr>`;
+  const row=(c,k,lab,cls)=>`<tr class="${cls}" data-c="${esc(c)}"><td><div class="nm"><span class="av sm">${c==='KHO'?KHOI:esc(ini(lab))}</span><div><b>${esc(lab)}</b><span>${c==='KHO'?nv.length+' NV':esc(c)}</span></div></div></td><td><span class="cnt"><b>${nOk(k)}/${nHas(k)}</b><i><em style="width:${nHas(k)?nOk(k)/nHas(k)*100:0}%"></em></i></span></td>${KP.map((p,i)=>cell(k[p.k],p,i)).join('')}</tr>`;
   const k0=nv.length?kn(nv[0]):kpis('KHO',P),grp=[];KP.forEach((p,i)=>{const g=gOf(p.k);if(!grp.length||grp[grp.length-1].g!==g)grp.push({g,n:1});else grp[grp.length-1].n++});
   $('#mx').innerHTML=`<thead><tr class="mxg"><th rowspan="2" class="hnv">Nhân viên</th><th rowspan="2" class="hok">KPI đạt</th>${grp.map(x=>`<th colspan="${x.n}" class="g${x.g} gs">${MXG[x.g][0]}</th>`).join('')}</tr><tr class="mxk">${KP.map((p,i)=>`<th class="g${gOf(p.k)}${gs(p,i)}"><span>${esc(p.n)}</span><small>KPI ${esc(k0[p.k].t)}</small></th>`).join('')}</tr></thead><tbody>${row('KHO',kpis('KHO',P),'Tổng kho Cẩm Lệ','kho')}${nv.map(c=>row(c,kn(c),nm(c),'')).join('')}</tbody>`;
   $('#mx-sub').textContent=P.lab+' · KPI ghi dưới tên cột là mức của 1 nhân viên · bấm vào tên để xem chi tiết từng người';
