@@ -120,15 +120,14 @@ main{max-width:1440px;margin:0 auto;padding:16px max(16px,2vw) 40px}
   </div>
   <nav class="tabs" role="tablist">
     <button class="tab" role="tab" data-t="tong-quan"><i>1</i>TỔNG QUAN</button>
-    <button class="tab" role="tab" data-t="xep-hang"><i>2</i>XẾP HẠNG</button>
-    <button class="tab" role="tab" data-t="the-nv"><i>3</i>THẺ NHÂN VIÊN</button>
-    <button class="tab" role="tab" data-t="chi-tiet"><i>4</i>CHI TIẾT NHÂN VIÊN</button>
-    <button class="tab" role="tab" data-t="ket-qua-don"><i>5</i>KẾT QUẢ ĐƠN</button>
-    <button class="tab" role="tab" data-t="doanh-thu-goi"><i>6</i>DOANH THU GÓI</button>
-    <button class="tab" role="tab" data-t="luu-video"><i>7</i>LƯU VIDEO</button>
-    <button class="tab" role="tab" data-t="vuot-troi"><i>8</i>VƯỢT TRỘI</button>
-    <button class="tab" role="tab" data-t="cong-viec"><i>9</i>CÔNG VIỆC QLDV & TC</button>
-    <button class="tab" role="tab" data-t="cach-tinh"><i>10</i>CÁCH TÍNH</button>
+    <button class="tab" role="tab" data-t="chi-tiet"><i>2</i>CHI TIẾT NHÂN VIÊN</button>
+    <button class="tab" role="tab" data-t="ket-qua-don"><i>3</i>KẾT QUẢ ĐƠN</button>
+    <button class="tab" role="tab" data-t="doanh-thu-goi"><i>4</i>DOANH THU GÓI</button>
+    <button class="tab" role="tab" data-t="luu-video"><i>5</i>LƯU VIDEO</button>
+    <button class="tab" role="tab" data-t="vuot-troi"><i>6</i>VƯỢT TRỘI</button>
+    <button class="tab" role="tab" data-t="cong-viec"><i>7</i>CÔNG VIỆC QLDV & TC</button>
+    <button class="tab" role="tab" data-t="trien-khai"><i>8</i>TRIỂN KHAI CÔNG VIỆC 2027</button>
+    <button class="tab" role="tab" data-t="cach-tinh"><i>9</i>CÁCH TÍNH</button>
   </nav>
   <div class="pbar">
     <label>XEM THEO</label>
@@ -174,7 +173,7 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .mx th{background:var(--th);color:#fff;font-size:11.5px;font-weight:800;padding:9px 6px;text-align:center;white-space:nowrap}
 .mx th:first-child{text-align:left;border-top-left-radius:12px;position:sticky;left:0;z-index:3}
 .mx th:last-child{border-top-right-radius:12px}
-.mx td{padding:4px 6px;line-height:1.25;text-align:center;border-bottom:1px solid var(--hair);font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mx td{padding:4px 4px;line-height:1.25;text-align:center;border-bottom:1px solid var(--hair);font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mx td:first-child{text-align:left;position:sticky;left:0;background:var(--card);z-index:2;min-width:178px}
 .mx tbody tr{cursor:pointer}
 .mx tbody tr:hover td:first-child{background:var(--skyl)}
@@ -238,7 +237,7 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .go{border:1px solid var(--hair);background:var(--card);border-radius:10px;min-height:40px;font-weight:700;color:var(--navy);cursor:pointer}
 .go:hover{background:var(--skyl)}
 </style>
-<section id="v-the-nv" hidden><div class="cards" id="cards"></div></section>
+
 
 <style>
 .dl{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}
@@ -280,6 +279,9 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .lt td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
 </style>
 <section id="v-chi-tiet" hidden>
+  <h2 class="stl">THẺ NHÂN VIÊN <small id="cards-sub">bấm "Chi tiết →" để xem từng người ở phần bên dưới</small></h2>
+  <div class="cards" id="cards"></div>
+  <h2 class="stl" id="ct-anchor">CHI TIẾT TỪNG NHÂN VIÊN <small>chọn tên ở cột trái</small></h2>
   <div class="dl">
     <aside class="card side"><input id="q" type="search" placeholder="Tìm mã, họ tên…" aria-label="Tìm nhân viên"><ul class="nl" id="nl"></ul></aside>
     <div>
@@ -306,10 +308,7 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .rk .bt em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--acc)}
 .rk b{font-variant-numeric:tabular-nums;text-align:right}
 </style>
-<section id="v-xep-hang" hidden>
-  <div class="card"><h2>XẾP HẠNG NHÂN VIÊN THEO TỪNG CHỈ SỐ <small>vạch cam = mức KPI</small></h2>
-    <div class="kp" id="kp"></div><div class="rk" id="rk"></div></div>
-</section>
+
 
 <style>
 .cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
@@ -370,14 +369,17 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 @media(max-width:600px){.vt .todo{min-width:0}}
 </style>
 <section id="v-vuot-troi" hidden>
-  <div class="vth"><div><h2 id="vt-h">…</h2><p id="vt-p"></p></div><div class="big" id="vt-big"></div></div>
+  <nav class="kqnav" id="vt-nav" aria-label="Các phần trong mục Vượt Trội"><a href="#vt-s1" data-vt="1"><i>1</i>Vượt Trội nhân viên</a><a href="#vt-s2" data-vt="2"><i>2</i>QLDV & Trưởng ca</a><a href="#vt-s3" data-vt="3"><i>3</i>Xếp hạng theo từng chỉ số</a></nav>
+  <div class="vth" id="vt-s1"><div><h2 id="vt-h">…</h2><p id="vt-p"></p></div><div class="big" id="vt-big"></div></div>
   <div class="card sec"><h2>NHÂN VIÊN – 6 TIÊU CHÍ (10 ĐIỂM) <small id="vt-sub"></small></h2>
     <div class="scroll" style="margin-top:10px"><table class="vt" id="vt-nv"></table></div>
     <p class="foot" id="vt-note"></p></div>
-  <div class="card sec"><h2>QLDV & TRƯỞNG CA – 8 TIÊU CHÍ CHI NHÁNH (20 ĐIỂM) <small id="tn-sub"></small></h2>
+  <div class="card sec" id="vt-s2"><h2>QLDV & TRƯỞNG CA – 8 TIÊU CHÍ CHI NHÁNH (20 ĐIỂM) <small id="tn-sub"></small></h2>
     <div class="tng" id="tn-ng"></div>
     <div class="scroll" style="margin-top:10px"><table class="vt" id="vt-tn"></table></div>
     <p class="foot" id="tn-note"></p></div>
+  <div class="card sec" id="vt-s3"><h2>XẾP HẠNG NHÂN VIÊN THEO TỪNG CHỈ SỐ <small>chọn chỉ số · vạch cam = mức KPI · bấm tên để xem chi tiết</small></h2>
+    <div class="kp" id="kp"></div><div class="rk" id="rk"></div></div>
 </section>
 
 <style>
@@ -494,11 +496,50 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .foot{font-size:12.5px;color:var(--mut);margin-top:12px}
 @media(max-width:600px){table.stack{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:700}.stack td:empty{display:none}}
 </style>
+<style>
+.stl{font-size:16px;font-weight:800;color:var(--navy);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 2px 12px;letter-spacing:.2px}
+.stl small{font-size:13px;font-weight:500;color:var(--mut)}
+#ct-anchor{margin-top:22px;scroll-margin-top:200px}
+#vt-s1,#vt-s2,#vt-s3{scroll-margin-top:200px}
+.tkh{background:linear-gradient(110deg,#0F3049,#174264 55%,#2E9FD6);color:#fff;border-radius:18px;padding:18px 22px;margin-bottom:14px}
+.tkh h2{font-size:clamp(19px,2.3vw,26px);font-weight:800;letter-spacing:-.3px;color:#fff;line-height:1.2}
+.tkh p{margin-top:6px;font-size:14px;opacity:.95;font-weight:700;color:#FFD54A}
+.tkh span{display:block;margin-top:4px;font-size:13px;opacity:.85}
+.tkt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tkt button{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--hair);background:var(--card);color:var(--navy);border-radius:999px;padding:7px 16px 7px 7px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.tkt button i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--sunk);color:var(--navy);font-size:13px}
+.tkt button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}.tkt button[aria-selected=true] i{background:#FFD54A;color:#0B3D91}
+.tkt button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.tkd{background:light-dark(#FFF8E1,#3A3215);border:1px solid light-dark(#F5D27A,#6B5A20);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+.tkd h3{font-size:13.5px;font-weight:800;color:light-dark(#8A5A00,#FFD54A);letter-spacing:.3px;margin-bottom:6px}
+.tkd ol{margin:0;padding-left:22px;display:grid;gap:4px;font-size:14px;line-height:1.45}
+table.tkx{width:100%;border-collapse:separate;border-spacing:0}
+.tkx th{background:var(--th);color:#fff;font-size:12.5px;font-weight:800;padding:10px 10px;text-align:left;letter-spacing:.3px}
+.tkx th:first-child{border-top-left-radius:12px}.tkx th:last-child{border-top-right-radius:12px}
+.tkx td{padding:10px;border-bottom:1px solid var(--hair);vertical-align:top;font-size:14px;line-height:1.45}
+.tkx td.no{font-weight:800;color:var(--navy);text-align:center;width:44px}
+.tkx td.tc{font-weight:800;color:var(--navy);min-width:130px}
+.tkx td.mt{font-weight:700;color:light-dark(#1F5FAD,#8FC6EA);background:light-dark(#F3F8FD,#14283B);min-width:180px}
+.tkx td .ln{display:block}.tkx td .ln+.ln{margin-top:4px}
+.tkx tr.nh td{background:light-dark(#DDEAF6,#1B3550);color:var(--navy);font-weight:800;font-size:13.5px;letter-spacing:.4px;padding:8px 10px}
+.tkx.yt td:first-child{font-weight:800;color:#fff;background:#174264;min-width:110px}
+.tkx.yt td:nth-child(2){font-weight:700;color:var(--navy)}
+@media(max-width:700px){.tkx thead{display:none}.tkx tr{display:grid;padding:8px 0;border-bottom:1px solid var(--hair)}.tkx td{border:0;padding:4px 6px}.tkx td.no{text-align:left;width:auto}
+  .tkx td[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:800;color:var(--mut);letter-spacing:.3px}.tkx tr.nh{border:0}}
+.mx thead tr.mxg th.g3{background:#8E6CD8}.mx thead tr.mxk th.g3{min-width:72px}.mx thead tr.mxk th.g3{box-shadow:inset 0 3px 0 #8E6CD8}
+</style>
+<section id="v-trien-khai" hidden>
+  <div class="tkh"><h2 id="tk-h">TRIỂN KHAI CÔNG VIỆC 2027</h2><p id="tk-p"></p><span id="tk-s"></span></div>
+  <div class="tkt" id="tk-tabs" role="tablist" aria-label="Các phần triển khai công việc 2027"></div>
+  <div class="card" id="tk-body"></div>
+</section>
+
 <section id="v-cach-tinh" hidden>
   <div class="card"><h2 style="margin-bottom:10px">CÁCH TÍNH TỪNG CHỈ SỐ</h2>
     <div class="scroll"><table class="def stack" id="def"><thead><tr><th>Chỉ số</th><th>Mục tiêu</th><th>Cách tính</th><th>Nguồn</th></tr></thead><tbody></tbody></table></div>
     <p class="foot">Kỳ xem: Ngày = 1 ngày · Tuần = tuần theo file kế hoạch (01–07, 08–14, 15–21, 22–cuối tháng) · Tháng · Lũy kế năm = từ 01/01 đến ngày chốt số. Target ngày = target tháng ÷ số ngày; lũy kế = cộng target các tháng, % dự kiến so với target × tiến độ từng tháng. Sao phục vụ lũy kế = bình quân sao các tháng (như sheet CẢ NĂM).</p>
     <p class="foot">Huấn luyện sản phẩm: nhân viên có lỗi tay nghề trên sản phẩm, hoặc thời gian xử lý trung bình của nhóm hàng cao hơn kho từ 25% trở lên (ít nhất 3 đơn hợp lệ, trên mức KPI phút) · người kèm = nhân viên xử lý nhóm hàng đó nhanh nhất (ít nhất 3 đơn, không có lỗi).</p>
+    <p class="foot">IMEI lặp lại 30 ngày (cột THEO DÕI ở bảng chỉ số, ô trong Chi tiết nhân viên, danh sách J): jobcard mới cùng IMEI tạo từ 1 giờ đến 30 ngày sau khi nhân viên báo "Bảo hành xong" – tính 1 lần cho nhân viên làm lần trước, ngày tính = ngày hoàn tất lần trước; jobcard lần sau ở kho nào cũng tính. Nguồn report 319 đơn 1025 (đổ theo ngày hẹn giao, mọi kho), bỏ IMEI trống / ngắn hơn 5 ký tự. Tỷ lệ = số lần lặp ÷ số đơn Bảo hành xong của nhân viên trong kỳ. Mục tiêu 0 lần, chỉ theo dõi – không tính vào ô KPI đạt. Lần trước hoàn tất gần ngày chốt số thì có thể chưa thấy lần lặp (khách chưa báo lại).</p>
     <p class="foot" id="stamp"></p>
     <p class="foot">Web không hiện lương thưởng, chi phí nhân sự của từng người. Số liệu lấy từ file "Cẩm Lệ 33273 - THEO DÕI KPI CHẤT LƯỢNG VÀ DOANH THU" (đổ tự động từ data hệ thống), tính đúng công thức của file.</p>
   </div>
@@ -563,7 +604,7 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .mx thead tr.mxg th{height:28px;padding:0 6px;font-size:11px;letter-spacing:.5px;line-height:28px}
 .mx thead tr.mxg th.g0{background:#1F5FAD}.mx thead tr.mxg th.g1{background:#2E9FD6}.mx thead tr.mxg th.g2{background:#E07B39}
 .mx thead tr.mxg th.hnv,.mx thead tr.mxg th.hok{vertical-align:middle;line-height:1.2;font-size:12px}
-.mx thead tr.mxk th{white-space:normal;vertical-align:bottom;min-width:66px;max-width:104px;padding:7px 5px 6px;line-height:1.2;font-size:11.5px;border-radius:0}
+.mx thead tr.mxk th{white-space:normal;vertical-align:bottom;min-width:62px;max-width:104px;padding:7px 4px 6px;line-height:1.2;font-size:11.5px;border-radius:0}
 .mx thead tr.mxk th small{display:block;font-weight:600;font-size:10px;opacity:.82;margin-top:3px}
 .mx thead tr.mxk th.g0{box-shadow:inset 0 3px 0 #1F5FAD}.mx thead tr.mxk th.g1{box-shadow:inset 0 3px 0 #2E9FD6}.mx thead tr.mxk th.g2{box-shadow:inset 0 3px 0 #E07B39}
 .mx th.gs{border-left:2px solid rgba(255,255,255,.55)}
@@ -638,7 +679,7 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .mx .nm>div{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
 .mx .nm b{display:inline;font-size:12.5px}.mx .nm span{font-size:10.5px}
 .mx .av.sm{width:22px;height:22px;font-size:10px}.mx .av.sm svg{width:13px;height:13px}
-.mx .cnt b{font-size:12px}
+.mx .cnt b{font-size:12px}.mx .cnt{gap:4px}.mx .cnt i{width:30px}
 .mx thead tr.mxg th{height:22px;line-height:22px;font-size:10.5px}
 .mx thead tr.mxg th.hnv,.mx thead tr.mxg th.hok{font-size:11px}
 .mx thead tr.mxk th{font-size:10.5px;padding:4px 4px 4px;min-width:60px;line-height:1.15}
@@ -808,9 +849,9 @@ function matrix(){const P=period();let nv=D.nv.map(x=>x[0]);const kn=c=>kpis(c,P
   const gOf=k=>MXG.findIndex(g=>g[1].includes(k)),gs=(p,i)=>i===0||gOf(KP[i-1].k)!==gOf(p.k)?' gs':'';
   const cell=(o,p,i)=>`<td class="${o.s}${gs(p,i)}" title="${esc(p.n)}">${fv(o)}${o.dk!=null?`<small>${pc(o.dk)}</small>`:''}</td>`;
   const KHOI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><path d="M8 21v-7h8v7"/></svg>';
-  const row=(c,k,lab,cls)=>`<tr class="${cls}" data-c="${esc(c)}"><td><div class="nm"><span class="av sm">${c==='KHO'?KHOI:esc(ini(lab))}</span><div><b>${esc(lab)}</b><span>${c==='KHO'?nv.length+' NV':esc(c)}</span></div></div></td><td><span class="cnt"><b>${nOk(k)}/${nHas(k)}</b><i><em style="width:${nHas(k)?nOk(k)/nHas(k)*100:0}%"></em></i></span></td>${KP.map((p,i)=>cell(k[p.k],p,i)).join('')}</tr>`;
+  const row=(c,k,lab,cls)=>`<tr class="${cls}" data-c="${esc(c)}"><td><div class="nm"><span class="av sm">${c==='KHO'?KHOI:esc(ini(lab))}</span><div><b>${esc(lab)}</b><span>${c==='KHO'?nv.length+' NV':esc(c)}</span></div></div></td><td><span class="cnt"><b>${nOk(k)}/${nHas(k)}</b><i><em style="width:${nHas(k)?nOk(k)/nHas(k)*100:0}%"></em></i></span></td>${KP.map((p,i)=>cell(k[p.k],p,i)).join('')}${(o=>`<td class="${o.n?'do':'dat'} gs" title="IMEI lặp lại 30 ngày">${nf(o.n)}<small>${o.r==null?'–':pc(o.r,1)}</small></td>`)(imeiLap(c,P))}</tr>`;
   const k0=nv.length?kn(nv[0]):kpis('KHO',P),grp=[];KP.forEach((p,i)=>{const g=gOf(p.k);if(!grp.length||grp[grp.length-1].g!==g)grp.push({g,n:1});else grp[grp.length-1].n++});
-  $('#mx').innerHTML=`<thead><tr class="mxg"><th rowspan="2" class="hnv">Nhân viên</th><th rowspan="2" class="hok">KPI đạt</th>${grp.map(x=>`<th colspan="${x.n}" class="g${x.g} gs">${MXG[x.g][0]}</th>`).join('')}</tr><tr class="mxk">${KP.map((p,i)=>`<th class="g${gOf(p.k)}${gs(p,i)}"><span>${esc(p.n)}</span><small>KPI ${esc(k0[p.k].t)}</small></th>`).join('')}</tr></thead><tbody>${row('KHO',kpis('KHO',P),'Tổng kho Cẩm Lệ','kho')}${nv.map(c=>row(c,kn(c),nm(c),'')).join('')}</tbody>`;
+  $('#mx').innerHTML=`<thead><tr class="mxg"><th rowspan="2" class="hnv">Nhân viên</th><th rowspan="2" class="hok">KPI đạt</th>${grp.map(x=>`<th colspan="${x.n}" class="g${x.g} gs">${MXG[x.g][0]}</th>`).join('')}<th class="g3 gs">THEO DÕI</th></tr><tr class="mxk">${KP.map((p,i)=>`<th class="g${gOf(p.k)}${gs(p,i)}"><span>${esc(p.n)}</span><small>KPI ${esc(k0[p.k].t)}</small></th>`).join('')}<th class="g3 gs" title="Jobcard mới cùng IMEI tạo từ 1 giờ đến 30 ngày sau khi NV báo Bảo hành xong – tính cho NV lần trước; không tính vào ô KPI đạt"><span>IMEI lặp lại 30 ngày</span><small>0 lần · % / đơn BHX</small></th></tr></thead><tbody>${row('KHO',kpis('KHO',P),'Tổng kho Cẩm Lệ','kho')}${nv.map(c=>row(c,kn(c),nm(c),'')).join('')}</tbody>`;
   $('#mx-sub').textContent=P.lab+' · KPI ghi dưới tên cột là mức của 1 nhân viên · bấm vào tên để xem chi tiết từng người';
   document.querySelectorAll('#sort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sortBy))}
 // đơn nhân viên đi theo loại (anh Thu 20/12/2026): TỔNG ĐƠN = tất cả đơn NV đi, không tính đơn SCDV tự tạo, gói tư vấn
@@ -824,7 +865,7 @@ const donBar=s=>{const T=s.SLBH||0,ds=DON_LOAI.map(([k,l,c,n])=>({l,c,n,v:s[k]||
   return `<div class="don"><div class="dh"><span>ĐƠN ĐÃ ĐI</span><b>${nf(T)}</b></div>
     <div class="bar">${T?ds.filter(x=>x.v).map(x=>`<i style="width:${x.v/T*100}%;background:${x.c}" title="${esc(x.l)}: ${nf(x.v)} đơn"></i>`).join(''):'<i style="width:100%;background:var(--hair)"></i>'}</div>
     <div class="lg">${ds.map(x=>`<span class="${x.v?'':'z'}" title="${esc(x.l)}: ${nf(x.v)} đơn"><em><i style="background:${x.c}"></i>${esc(x.n)}</em><b>${nf(x.v)}</b></span>`).join('')}</div></div>`};
-function cards(){const P=period();
+function cards(){const P=period();{const e=$('#cards-sub');if(e)e.textContent=P.lab+' · bấm "Chi tiết →" để xem từng người ở phần bên dưới'}
   $('#cards').innerHTML=D.nv.map(([c,t])=>{const k=kpis(c,P),key=CARD6.map(x=>x[0]),ok=nOk(k),has=nHas(k),r=has?ok/has:0,rs=!has?'na':r>=.8?'dat':r>=.5?'gan':'do';
     const bad=KP.filter(p=>!key.includes(p.k)&&['do','gan'].includes(k[p.k].s)).sort((a,b)=>(k[a.k].s==='do'?0:1)-(k[b.k].s==='do'?0:1)),sh=bad.slice(0,2),vt=vtNV(c);
     return `<article class="nc" data-c="${esc(c)}">
@@ -834,14 +875,16 @@ function cards(){const P=period();
     ${donBar(k._s)}
     <div class="need">${bad.length?`<span class="lb">CHƯA ĐẠT THÊM ${bad.length} CHỈ SỐ</span>${sh.map(p=>{const o=k[p.k];return `<span class="pill ${o.s}">${esc(TEN_NGAN[p.k]||p.s)} ${PLAN_K.includes(p.k)&&o.dk!=null?pc(o.dk,0):fv(o)}</span>`}).join('')}${bad.length>2?`<span class="pill na" title="${esc(bad.slice(2).map(p=>TEN_NGAN[p.k]||p.s).join(', '))}">+${bad.length-2}</span>`:''}`:'<span class="pill dat">✓ Các chỉ số khác đều đạt</span>'}</div>
     <footer class="ft">${vt?`<span class="vtx">${vt.lk?`Vượt Trội lũy kế <b>${vt.d==null?'–':nf(vt.d)}đ</b>`:`Vượt Trội T${vt.m}: <b>${vt.d==null?'–':vt.d}/${D.vt.nv.full||6}</b>`} ${vtPill(vt)}</span>`:'<span></span>'}<button class="go" data-c="${esc(c)}">Chi tiết →</button></footer></article>`}).join('')}
-const LS=[['A','Đơn khách chưa đánh giá – gọi lại nhờ khách đánh giá'],['B','Đơn đổi giờ / trễ hẹn'],['C','Đơn chụp hình đến nhà sai (chụp lúc đã làm xong)'],['D','Phiếu than phiền / lỗi tay nghề'],['E','Jobcard quá cam kết thời gian'],['F','Đơn SCDV tự tạo'],['G','Gói BHMR / 1 Đổi 1 có mã nhân viên'],['H','Đơn bảo hành 1025 đổi mới / chuyển hãng / trả máy (không tính đơn hủy)'],['I','Đơn SCDV – kết quả từng đơn (kiểm tra, chỉnh sửa, thay LK, sửa bo, hủy)']];
+const LS=[['A','Đơn khách chưa đánh giá – gọi lại nhờ khách đánh giá'],['B','Đơn đổi giờ / trễ hẹn'],['C','Đơn chụp hình đến nhà sai (chụp lúc đã làm xong)'],['D','Phiếu than phiền / lỗi tay nghề'],['E','Jobcard quá cam kết thời gian'],['F','Đơn SCDV tự tạo'],['G','Gói BHMR / 1 Đổi 1 có mã nhân viên'],['H','Đơn bảo hành 1025 đổi mới / chuyển hãng / trả máy (không tính đơn hủy)'],['I','Đơn SCDV – kết quả từng đơn (kiểm tra, chỉnh sửa, thay LK, sửa bo, hủy)'],['J','IMEI lặp lại trong 30 ngày – máy NV báo Bảo hành xong, khách báo lỗi lại (giá trị = số ngày)']];
+// IMEI lặp lại 30 ngày (anh Thu 21/12/2026): đếm theo ngày hoàn tất lần trước, tính cho thợ lần trước; tỷ lệ trên số đơn Bảo hành xong
+const imeiLap=(c,P)=>{const cs=c==='KHO'?D.nv.map(x=>x[0]):[c];let n=0,b=0;cs.forEach(x=>{n+=lsOf(x,'J',P).length;b+=kqSum('bh',x,P)[0]});return {n,b,r:b?n/b:null}};
 const lsOf=(c,L,P)=>((D.ls[c]||{})[L]||[]).filter(r=>r[0]>=P.a&&r[0]<=P.b);
 function detail(){const P=period();if(!cur||!D.nv.some(x=>x[0]===cur))cur=D.nv[0][0];
   const q=($('#q').value||'').toLowerCase();
   $('#nl').innerHTML=D.nv.filter(([c,t])=>!q||c.includes(q)||t.toLowerCase().includes(q)).map(([c,t])=>{const k=kpis(c,P);return `<li><button data-c="${esc(c)}" aria-current="${c===cur}"><span class="av">${esc(ini(t))}</span><span><b>${esc(t)}</b><span>${esc(c)}</span></span><em>${nOk(k)}/${nHas(k)}</em></button></li>`}).join('');
   const k=kpis(cur,P),t=nm(cur),i=D.nv.findIndex(x=>x[0]===cur),pv=D.nv[(i-1+D.nv.length)%D.nv.length],nx=D.nv[(i+1)%D.nv.length];
   $('#ph').innerHTML=`<span class="av">${esc(ini(t))}</span><div><h2>${esc(t)}</h2><p>${esc(cur)} · Nhân viên BH tại nhà · ${esc(P.lab)} · đạt ${nOk(k)}/${nHas(k)} KPI · ${nf(k._s.SLBH)} đơn (tổng full)${(v=>v?' · '+esc(vtLab(v))+(v.k==='vt'?' · VƯỢT TRỘI':''):'')(vtNV(cur))}</p></div><nav><button data-c="${esc(pv[0])}">‹ ${esc(pv[1])}</button><button data-c="${esc(nx[0])}">${esc(nx[1])} ›</button></nav>`;
-  $('#tiles').innerHTML=KP.map(p=>{const o=k[p.k];return `<div class="ti s-${o.s}"><span class="l">${esc(p.n.toUpperCase())}</span><span class="v" style="color:${col(o.s)}">${fv(o)}</span><span class="t">KPI ${esc(o.t)}</span><span class="d">${esc(o.d)}</span><span><span class="pill ${o.s}">${ST[o.s]}</span></span></div>`}).join('');
+  $('#tiles').innerHTML=KP.map(p=>{const o=k[p.k];return `<div class="ti s-${o.s}"><span class="l">${esc(p.n.toUpperCase())}</span><span class="v" style="color:${col(o.s)}">${fv(o)}</span><span class="t">KPI ${esc(o.t)}</span><span class="d">${esc(o.d)}</span><span><span class="pill ${o.s}">${ST[o.s]}</span></span></div>`}).join('')+(o=>`<div class="ti s-${o.n?'do':'dat'}"><span class="l">IMEI LẶP LẠI 30 NGÀY</span><span class="v" style="color:${col(o.n?'do':'dat')}">${nf(o.n)}</span><span class="t">theo dõi: 0 lần · không tính vào KPI đạt</span><span class="d">${o.b?pc(o.r,1)+' trên '+nf(o.b)+' đơn bảo hành xong':'chưa có đơn bảo hành xong'} – danh sách J bên dưới</span><span><span class="pill ${o.n?'do':'dat'}">${o.n?'CÓ MÁY LẶP LẠI':'✓ KHÔNG LẶP'}</span></span></div>`)(imeiLap(cur,P));
   const G=['Bên trong','BH ủy quyền','Gói 1Đ1 + BHMR','Sửa chữa DV'],pa=k.dt.parts,tp=k.dt.tparts,tdx=P.p==='luyke'?(k.dt.tm?((k.dt.v/(k.dt.dk||1e-9))/k.dt.tm):0):P.td;
   $('#dt-sub').textContent=`thực hiện / target ${P.lab.toLowerCase()}`;
   $('#dtb').innerHTML=G.map((g,j)=>{const tt=tp[j]||0,w=tt?Math.min(100,pa[j]/tt*100):0,ex=tt*(tdx||0),st=!tt?'na':(pa[j]>=ex?'dat':(pa[j]>=ex*T.DT_DO?'gan':'do'));
@@ -852,7 +895,7 @@ function detail(){const P=period();if(!cur||!D.nv.some(x=>x[0]===cur))cur=D.nv[0
      `SCDV ${nf(s2.tong)} đơn`,`Kiểm tra ${nf(w[0])} · ${pp(s2.p(0))}`,`Chỉnh sửa ${nf(w[1])} · ${pp(s2.p(1))}`,`Thay LK ${nf(w[2])} · ${pp(s2.p(2))}`,`Sửa bo ${nf(w[3])} · ${pp(s2.p(3))}`,`Hủy ${nf(w[4])} · ${pp(s2.huy)}`]:['Chưa có số']).map(x=>`<span>${esc(x)}</span>`).join('')}
   $('#ch-t').firstChild.textContent=P.p==='luyke'?'THEO THÁNG ':'THEO NGÀY TRONG THÁNG '+P.m+' ';
   drawChart();
-  $('#lists').innerHTML='<h2>DANH SÁCH TẠO NÊN CON SỐ <small>'+esc(P.lab)+' · lấy từ sheet DATA CHI TIẾT của file theo dõi</small></h2>'+LS.map(([x,tt])=>{const r=lsOf(cur,x,P),bad='ABCDE'.includes(x),sh=r.slice(0,200);
+  $('#lists').innerHTML='<h2>DANH SÁCH TẠO NÊN CON SỐ <small>'+esc(P.lab)+' · lấy từ sheet DATA CHI TIẾT của file theo dõi</small></h2>'+LS.map(([x,tt])=>{const r=lsOf(cur,x,P),bad='ABCDEJ'.includes(x),sh=r.slice(0,200);
     return `<details ${r.length&&r.length<=15?'open':''}><summary>${x}. ${tt}<span class="pill ${r.length?(bad?'do':'dat'):'na'}">${r.length} dòng</span></summary>${r.length?`<div class="scroll"><table class="lt stack"><thead><tr><th>#</th><th>Ngày</th><th>Mã đơn / phiếu</th><th>Nội dung</th><th>Giá trị</th><th>Kết quả</th></tr></thead><tbody>${sh.map((y,n)=>`<tr><td>${n+1}</td><td>${ddmm(y[0])}</td><td>${esc(y[1])}</td><td>${esc(y[2])}</td><td>${y[3]==null?'':nf(y[3],y[3]%1?1:0)}</td><td>${esc(y[4])}</td></tr>`).join('')}</tbody></table></div>${r.length>200?`<p class="empty">… còn ${r.length-200} dòng – xem đủ ở sheet DATA CHI TIẾT</p>`:''}`:'<p class="empty">Không có dòng nào trong kỳ.</p>'}</details>`}).join('')}
 function drawChart(){const svg=$('#ch');if(!svg||!D||!cur)return;const P=period(),W=svg.clientWidth||600,H=220;let ser=[];
   if(P.p==='luyke'){for(let m=1;m<=12;m++){const mp=mPer(m),s=sumRaw(cur,mp.a,mp.b);ser.push({l:'T'+m,on:doyOf(m,1)<=CH,a:s.DON,b:s.S5+s.S4+s.S3+s.S2+s.S1,t:(s.BT+s.BHUQ+s.GOI+s.SCDV)/1e6})}}
@@ -1151,12 +1194,31 @@ function luuVideo(){const P=period(),V=D.video,all=vdRows(P);
       <td>${r[6]?`<a class="vbtn" href="${esc(r[6])}" target="_blank" rel="noopener">${ICF}Mở thư mục</a>`:V.goc?`<a class="vbtn" style="border-color:var(--bad);color:var(--bad)" href="${esc(V.goc)}" target="_blank" rel="noopener">${ICF}Tải video lên</a>`:'<span class="cnt0">chưa có thư mục</span>'}<span class="nvid ${has?'cntok':r[11]>0?'':'cnt0'}">${has?r[7]+' video'+(r[11]?' · '+r[11]+' hình':''):r[11]>0?r[11]+' hình · chưa có video':'chưa có video'}</span></td>${tx(r[8])}${tx(r[9])}${r[10]?`<td class="tx">${esc(r[10])}</td>`:'<td></td>'}</tr>`}).join('')}</tbody>`;
   $('#vd-note').textContent=(n?'':`Không có job đổi mới trong ${P.lab.toLowerCase()}. `)+'Job đổi mới tại nhà = jobcard có Nội dung hoàn tất "Đổi máy" trong report 4167 (máy đã hoàn tất), nhân viên thao tác vận đơn là thợ kho Cẩm Lệ, tính theo ngày hoàn tất; cộng thêm job đã có thư mục video mà 4167 không ghi Đổi máy (ghi chú). Loại đơn theo Loại YCVC của mã vận đơn (3268, 319): 1184 = gói 1 Đổi 1, 1094 = BHMR, 1025 = bảo hành tại nhà (kèm Loại JC: Đổi trả tại nhà / Bảo hành hãng). Job đổi mới chưa hoàn tất sẽ có khi hoàn tất. Video lấy từ thư mục "1 .ĐỔI MỚI SẢN PHẨM BẢO HÀNH TẠI NHÀ" trên Drive anh Linh – thư mục tên có mã jobcard; số video, hình Claude đếm mỗi lần cập nhật. Nguyên nhân lỗi = chữ sau mã jobcard ở tên thư mục, người cập nhật = người tải video lên; sửa được ở sheet LƯU VIDEO (cột vàng) trong file theo dõi.'}
 function defs(){const K=kpis('KHO',period());$('#def tbody').innerHTML=KP.map(p=>`<tr><td>${esc(p.n)}</td><td>${esc(K[p.k].t)}</td><td>${esc(p.how.replace('{TC}',pc(T.SPV_TCTC)).replace('{DH}',nf(T.SPV_DHCHUAN)))}</td><td>${esc(p.src)}</td></tr>`).join('');$('#stamp').textContent='Lần đổ data: '+(D.meta.stamp||'–').split(' · ⚠ THIẾU DATA:')[0]}
-function renderAll(){header();overview();cards();detail();rank();work();lich();vuotTroi();ketQua();doanhThuGoi();luuVideo();defs();requestAnimationFrame(()=>{fitTitle();barH();fitTables()});try{localStorage.setItem('kpicl_s',JSON.stringify(S))}catch(e){}}
+// ---- TRIỂN KHAI CÔNG VIỆC 2027 (anh Thu 21/12/2026): file 3 sheet trong DATA/14, mỗi sheet 1 phần, xếp 1 → 2 → 3 từ trái qua phải
+let TKI=0;
+const tkLines=t=>String(t||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<span class="ln">${esc(x)}</span>`).join('');
+function trienKhai(){const K=D.tk27;
+  if(!K||!K.parts||!K.parts.length){$('#tk-tabs').innerHTML='';$('#tk-p').textContent='';$('#tk-s').textContent='';$('#tk-body').innerHTML='<p class="empty">Chưa có file triển khai công việc 2027 – để file Excel vào thư mục DATA/14 - Triển khai công việc 2027 rồi cập nhật web.</p>';return}
+  if(TKI>=K.parts.length)TKI=0;const X=K.parts[TKI];
+  $('#tk-tabs').innerHTML=K.parts.map((x,i)=>`<button type="button" role="tab" data-i="${i}" aria-selected="${i===TKI}"><i>${x.so}</i>${esc(x.ten)}</button>`).join('');
+  $('#tk-h').textContent=X.tieu_de[0]||'TRIỂN KHAI CÔNG VIỆC 2027';$('#tk-p').textContent=X.tieu_de[1]||'';$('#tk-s').textContent=X.tieu_de.slice(2).join(' · ');
+  const nc=X.cols.length,iNo=X.cols.findIndex(c=>/^STT$/i.test(c)),iTc=X.cols.findIndex(c=>/TIÊU CHÍ/i.test(c)),iMt=X.cols.findIndex(c=>/MỤC TIÊU/i.test(c)),yt=iNo<0;
+  const td=(v,j)=>`<td class="${j===iNo?'no':j===iTc?'tc':j===iMt?'mt':''}" data-l="${esc(X.cols[j]||'')}">${tkLines(v)}</td>`;
+  $('#tk-body').innerHTML=X.khoi.map(k=>`<div class="tkd">${k.h?`<h3>${esc(k.h)}</h3>`:''}<ol>${k.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')+
+    (nc?`<div class="scroll"><table class="tkx${yt?' yt':''}"><thead><tr>${X.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${X.rows.map(r=>r.nhom!=null?`<tr class="nh"><td colspan="${nc}">${esc(r.nhom)}</td></tr>`:`<tr>${r.o.map(td).join('')}</tr>`).join('')}</tbody></table></div>`:'')+
+    `<p class="foot">Nguồn: file "${esc(K.file)}" (thư mục DATA/14 - Triển khai công việc 2027) · phần ${X.so}/${K.parts.length}. Sửa nội dung trong file Excel rồi cập nhật web là trang tự đổi theo.</p>`}
+function renderAll(){header();overview();cards();detail();rank();work();lich();vuotTroi();ketQua();doanhThuGoi();luuVideo();trienKhai();defs();requestAnimationFrame(()=>{fitTitle();barH();fitTables()});try{localStorage.setItem('kpicl_s',JSON.stringify(S))}catch(e){}}
+document.addEventListener('click',e=>{const a=e.target.closest('#vt-nav a');if(!a)return;e.preventDefault();const t=$('#vt-s'+a.dataset.vt);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+document.addEventListener('click',e=>{const b=e.target.closest('#tk-tabs button');if(!b)return;TKI=+b.dataset.i;trienKhai()});
 document.addEventListener('click',e=>{const a=e.target.closest('#kq-nav a');if(!a)return;e.preventDefault();const t=$('#kq-s'+a.dataset.kq);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
-const VIEWS=['tong-quan','xep-hang','the-nv','chi-tiet','ket-qua-don','doanh-thu-goi','luu-video','vuot-troi','cong-viec','cach-tinh'];
-function route(){let h=location.hash.slice(1);if(h.startsWith('nv-')){const c=h.slice(3);if(D&&D.nv.some(x=>x[0]===c)){cur=c;detail()}h='chi-tiet'}if(!VIEWS.includes(h))h='tong-quan';
+const VIEWS=['tong-quan','chi-tiet','ket-qua-don','doanh-thu-goi','luu-video','vuot-troi','cong-viec','trien-khai','cach-tinh'];
+// anh Thu 21/12/2026: Thẻ nhân viên nằm đầu mục Chi tiết nhân viên, Xếp hạng nằm trong mục Vượt Trội – link cũ tự chuyển
+const ALIAS={'the-nv':'chi-tiet','xep-hang':'vuot-troi'};
+function route(){let h=location.hash.slice(1);if(h.startsWith('nv-')){const c=h.slice(3);if(D&&D.nv.some(x=>x[0]===c)){cur=c;detail()}h='chi-tiet'}
+  const al=ALIAS[h];if(al){h=al;if(location.hash.slice(1)==='xep-hang')setTimeout(()=>{const t=$('#vt-s3');if(t)t.scrollIntoView({block:'start'})},60)}
+  if(!VIEWS.includes(h))h='tong-quan';
   VIEWS.forEach(v=>$('#v-'+v).hidden=v!==h);document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===h));{const tb=document.querySelector('.tab[aria-selected=true]'),bx=tb&&tb.parentElement;if(bx&&bx.scrollWidth>bx.clientWidth)bx.scrollLeft=Math.max(0,tb.offsetLeft-bx.clientWidth/2+tb.offsetWidth/2)}if(h==='chi-tiet')requestAnimationFrame(drawChart);requestAnimationFrame(fitTables)}
-const openNV=c=>{cur=c;location.hash='nv-'+c;detail();route();scrollTo(0,0)};
+const openNV=c=>{cur=c;location.hash='nv-'+c;detail();route();requestAnimationFrame(()=>{const a=$('#ct-anchor');if(a)a.scrollIntoView({block:'start'});else scrollTo(0,0)})};
 document.addEventListener('click',e=>{const t=e.target.closest('button,tr[data-c],.rk div[data-c],.who span[data-c]');if(!t||!D)return;
   if(t.classList.contains('tab')){location.hash=t.dataset.t;return}
   if(t.closest('#pk')){S.p=t.dataset.p;renderAll();return}
@@ -1230,7 +1292,7 @@ function Book(){
 const perFile=P=>{const x=dOf(P.b),pad=v=>String(v).padStart(2,'0');
   if(P.p==='ngay')return `Ngày ${pad(x.d)}-${pad(x.m)}-${Y}`;if(P.p==='tuan')return `Tuần ${P.w} tháng ${P.m}-${Y}`;if(P.p==='thang')return `Tháng ${P.m}-${Y}`;
   const c=dOf(CH);return `Lũy kế ${Y} đến ${pad(c.d)}-${pad(c.m)}`};
-const VNAME={'tong-quan':'Tổng quan','the-nv':'Thẻ nhân viên','chi-tiet':'Chi tiết nhân viên','xep-hang':'Xếp hạng','cong-viec':'Công việc QLDV và Trưởng ca','vuot-troi':'Vượt Trội','ket-qua-don':'Kết quả đơn BH và SCDV','doanh-thu-goi':'Doanh thu gói 1 Đổi 1 và BHMR','luu-video':'Lưu video job đổi mới','cach-tinh':'Cách tính'};
+const VNAME={'tong-quan':'Tổng quan','the-nv':'Thẻ nhân viên','chi-tiet':'Chi tiết nhân viên','xep-hang':'Xếp hạng','trien-khai':'Triển khai công việc 2027','cong-viec':'Công việc QLDV và Trưởng ca','vuot-troi':'Vượt Trội','ket-qua-don':'Kết quả đơn BH và SCDV','doanh-thu-goi':'Doanh thu gói 1 Đổi 1 và BHMR','luu-video':'Lưu video job đổi mới','cach-tinh':'Cách tính'};
 const XF={s2:'0.00',p1:'0.0%',p0:'0%',n1:'0.0',n2:'0.00',n0:'#,##0'};
 const XS={dat:['E3EDF9','1F5FAD'],gan:['FEF4E0','8A5A00'],do:['FBEAEA','A82C2C'],na:['F1F4F8','64748B']};
 const xSerial=n=>(Date.UTC(Y,0,n)-Date.UTC(1899,11,30))/864e5;
@@ -1250,12 +1312,13 @@ function buildBook(){const P=period(),B=Book(),now=new Date(),pad=v=>String(v).p
    rows.push([],[null,{v:'Nhân viên đạt đủ KPI',s:sTB},{v:`${full} / ${nv.length} nhân viên`,s:{b:1}}],[null,{v:'Kho đạt',s:sTB},{v:`${nOk(K)} / ${nHas(K)} chỉ số có số`,s:{b:1}}],[null,{v:'Tổng đơn trong kỳ (tổng full)',s:sTB},{v:K._s.SLBH,s:{b:1,f:'#,##0',h:'left'}}]);
    B.add({name:'TỔNG QUAN',rows,cols:[5,30,26,14,11,14,70,30],merges:m,freeze:{r:5},head:5,ht:{4:30}})}
   // 2. TỪNG NHÂN VIÊN
-  {const rows=[],plan=['sct','gtv','slb','sls','dt'],hd=['#','Mã NV','Họ tên','Số KPI đạt','Số KPI có số','TỔNG ĐƠN (full)',...DON_LOAI.map(x=>'Đơn '+x[1])];KP.forEach(p=>{hd.push(p.n);if(plan.includes(p.k))hd.push(p.s+' – % dự kiến')});
+  {const rows=[],plan=['sct','gtv','slb','sls','dt'],hd=['#','Mã NV','Họ tên','Số KPI đạt','Số KPI có số','TỔNG ĐƠN (full)',...DON_LOAI.map(x=>'Đơn '+x[1])];KP.forEach(p=>{hd.push(p.n);if(plan.includes(p.k))hd.push(p.s+' – % dự kiến')});hd.push('IMEI lặp lại 30 ngày','IMEI lặp / đơn BH xong');
    const m=top(rows,'KPI TỪNG NHÂN VIÊN – BẢNG MÀU ĐẠT / CHƯA ĐẠT',hd.length);rows.push(hd.map(v=>({v,s:sH})));
    const ord=nv.slice().sort((a,b)=>nOk(kn(b))-nOk(kn(a))||(kn(b).dt.v-kn(a).dt.v));
    const line=(c,lab,i,kho)=>{const k=kn(c),r=[{v:i,s:kho?sKho:sC},{v:kho?'33273':c,s:kho?sKho:sT},{v:lab,s:kho?sKho:sTB},{v:nOk(k),s:kho?Object.assign({f:'#,##0',h:'center'},sKho):{f:'#,##0',h:'center',b:1}},{v:nHas(k),s:kho?Object.assign({f:'#,##0',h:'center'},sKho):{f:'#,##0',h:'center'}}];
      [k._s.SLBH,...DON_LOAI.map(x=>k._s[x[0]]||0)].forEach((v,j)=>r.push({v,s:kho?Object.assign({f:'#,##0',h:'center'},sKho):{f:'#,##0',h:'center',b:j===0?1:0}}));
-     KP.forEach(p=>{r.push(kv(k[p.k]));if(plan.includes(p.k))r.push(dkv(k[p.k]))});return r};
+     KP.forEach(p=>{r.push(kv(k[p.k]));if(plan.includes(p.k))r.push(dkv(k[p.k]))});
+     const im=imeiLap(c,P);r.push({v:im.n,s:st(im.n?'do':'dat',{f:'#,##0'})},im.r==null?{v:'–',s:st('na')}:{v:im.r,s:st(im.n?'do':'dat',{f:'0.0%'})});return r};
    rows.push(line('KHO','Tổng kho Cẩm Lệ','',1));ord.forEach((c,i)=>rows.push(line(c,nm(c),i+1,0)));
    const last=rows.length;rows.push([],[{v:'Màu ô: xanh = Đạt · vàng = Sắp đạt · đỏ = Chưa đạt · xám = Chưa có số. % dự kiến = thực hiện so với target × tiến độ kỳ.',s:{i:1,c:'5B6B78',bd:0}}]);
    B.add({name:'TỪNG NHÂN VIÊN',rows,cols:[5,10,26,9,9,...hd.slice(5).map(()=>12)],merges:m,freeze:{r:5,c:3},filter:`A5:${colL(hd.length-1)}${last}`,head:5,ht:{4:58}})}
@@ -1368,13 +1431,25 @@ function buildBook(){const P=period(),B=Book(),now=new Date(),pad=v=>String(v).p
    D.nv.forEach(([c,t])=>LS.forEach(([x,tt])=>lsOf(c,x,P).forEach(y=>rows.push([{v:c,s:sT},{v:t,s:sT},{v:x+'. '+tt,s:sT},{v:xSerial(y[0]),s:{f:'dd/mm/yyyy',h:'center'}},{v:y[1]==null?'':String(y[1]),s:sT},{v:y[2]==null?'':String(y[2]),s:sT},y[3]==null?{v:'',s:sT}:{v:y[3],s:{f:y[3]%1?'#,##0.0':'#,##0'}},{v:y[4]==null?'':String(y[4]),s:sT}]))));
    if(rows.length===5)rows.push([{v:'Không có dòng nào trong kỳ.',s:sT}]);
    B.add({name:'DANH SÁCH ĐƠN',rows,cols:[10,24,40,11,18,60,11,30],merges:m,freeze:{r:5,c:2},filter:`A5:H${Math.max(6,rows.length)}`,head:5})}
+  // 7b. TRIỂN KHAI CÔNG VIỆC 2027 – mỗi phần 1 sheet, thứ tự 1 → 2 → 3
+  if(D.tk27&&D.tk27.parts)D.tk27.parts.forEach(X=>{const nc=Math.max(1,X.cols.length),rows=[],m=[];
+    rows.push([{v:X.tieu_de[0]||'TRIỂN KHAI CÔNG VIỆC 2027',s:sTit}]);m.push('A1:'+colL(nc-1)+'1');
+    X.tieu_de.slice(1).forEach(t=>{rows.push([{v:t,s:{b:1,c:'B45309',bd:0}}]);m.push(`A${rows.length}:${colL(nc-1)}${rows.length}`)});
+    rows.push([{v:`Kho Cẩm Lệ 33273 · BH tại nhà · nguồn file "${D.tk27.file}" · xuất từ web lúc ${stamp}`,s:sSub}]);m.push(`A${rows.length}:${colL(nc-1)}${rows.length}`);rows.push([]);
+    X.khoi.forEach(k=>{if(k.h){rows.push([{v:k.h,s:sSec}]);m.push(`A${rows.length}:${colL(nc-1)}${rows.length}`)}
+      k.items.forEach((x,i)=>{rows.push([{v:i+1,s:sC},{v:x,s:sTw}]);if(nc>2)m.push(`B${rows.length}:${colL(nc-1)}${rows.length}`)});rows.push([])});
+    const h0=rows.length+1;rows.push(X.cols.map(v=>({v,s:sH})));
+    X.rows.forEach(r=>{if(r.nhom!=null){rows.push([{v:r.nhom,s:sKho}]);m.push(`A${rows.length}:${colL(nc-1)}${rows.length}`)}
+      else rows.push(r.o.map((v,j)=>({v:/^\d+$/.test(v)?+v:v,s:j===0?{b:1,h:'center',v:'top'}:{w:1,v:'top',b:/TIÊU CHÍ|YẾU TỐ/i.test(X.cols[j]||'')?1:0}})))});
+    const W=X.cols.map(c=>/^STT$/i.test(c)?6:/TIÊU CHÍ|YẾU TỐ/i.test(c)?22:/MỤC TIÊU/i.test(c)?40:/Ý NGHĨA/i.test(c)?28:70);
+    B.add({name:`TK2027 ${X.so}. ${X.ten}`,rows,cols:W.length?W:[90],merges:m,freeze:{r:h0},head:h0})});
   // 8. CÁCH TÍNH
   {const rows=[],m=top(rows,'CÁCH TÍNH TỪNG CHỈ SỐ',4);rows.push(['Chỉ số','Mục tiêu (kho)','Cách tính','Nguồn'].map(v=>({v,s:sH})));
    KP.forEach(p=>rows.push([{v:p.n,s:{b:1,w:1,v:'top'}},{v:K[p.k].t,s:sTw},{v:p.how.replace('{TC}',pc(T.SPV_TCTC)).replace('{DH}',nf(T.SPV_DHCHUAN)),s:sTw},{v:p.src,s:sTw}]));
    rows.push([],[{v:'Lần đổ data: '+(D.meta.stamp||'–'),s:sSub}],[{v:'File không có lương thưởng, chi phí nhân sự của từng người. Số liệu lấy từ file "Cẩm Lệ 33273 - THEO DÕI KPI CHẤT LƯỢNG VÀ DOANH THU".',s:sSub}]);
    B.add({name:'CÁCH TÍNH',rows,cols:[28,26,100,30],merges:m,freeze:{r:5},head:5})}
   const ORD=['TỔNG QUAN','TỪNG NHÂN VIÊN','CHI TIẾT KPI','KẾT QUẢ ĐƠN','DOANH THU GÓI','LƯU VIDEO','VƯỢT TRỘI NHÂN VIÊN','VƯỢT TRỘI QLDV - TC','CÔNG VIỆC QLDV - TC','LỊCH LÀM VIỆC','DANH SÁCH ĐƠN','CÁCH TÍNH'];
-  const oi=n=>{const i=ORD.indexOf(n);return i<0?99:i};B.sheets.sort((a,b)=>oi(a.name)-oi(b.name));
+  const oi=n=>{const i=ORD.indexOf(n);return i>=0?i:/^TK2027 /.test(n)?ORD.indexOf('DANH SÁCH ĐƠN')+.5:99};B.sheets.sort((a,b)=>oi(a.name)-oi(b.name));
   return {B,P,name:`KPI Cẩm Lệ 33273 - ${perFile(P)}.xlsx`}}
 // lưu file: trong khung Claude dùng quyền tải file của trang, ngoài Claude tải thẳng
 const DLP=(self.claude&&typeof self.claude.use==='function')?Promise.resolve(self.claude.use('downloads')).catch(()=>null):null;
