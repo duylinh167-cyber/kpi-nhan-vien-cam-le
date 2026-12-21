@@ -467,6 +467,13 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .vd .cntok{color:var(--ok);font-weight:800}
 .vd tr.nov td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
 .vdnv{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.vdf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.vdf button{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--hair);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.vdf button i{font-style:normal;min-width:22px;padding:1px 7px;border-radius:99px;background:light-dark(#EEF3F8,#1E3A52);text-align:center}
+.vdf button.on{border-color:var(--c);background:var(--c);color:#fff}.vdf button.on i{background:rgba(255,255,255,.25);color:#fff}
+.vdf button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}.vdf button:disabled{opacity:.45;cursor:default}
+.vlo{display:inline-block;border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:800;color:#fff;white-space:nowrap}
+.vd td.lo small{display:block;margin-top:3px;font-size:11.5px;color:var(--mut);font-weight:600;white-space:nowrap}
 .vdnv span{border:1px solid var(--hair);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;background:var(--card)}
 .vdnv span b{color:var(--navy)}
 </style>
@@ -474,6 +481,7 @@ table{border-collapse:separate;border-spacing:0;width:100%}
   <p class="note" id="vd-owner" style="background:var(--okb);color:var(--ok)"></p>
   <div class="kqh" id="vd-cards"></div>
   <div class="card sec"><h2>JOB ĐỔI MỚI – LƯU VIDEO KIỂM TRA LỖI <small id="vd-sub"></small></h2>
+    <div class="vdf" id="vd-f" role="group" aria-label="Lọc theo loại đơn"></div>
     <div class="vd-top"><div class="vdnv" id="vd-nv"></div><span id="vd-goc"></span></div>
     <div class="scroll"><table class="vt kq vd" id="vd-tb"></table></div>
     <p class="foot" id="vd-note"></p></div>
@@ -1111,7 +1119,18 @@ function doanhThuGoi(){const P=period(),G=D.goi;
 // ---- LƯU VIDEO: job đổi mới (4167) + thư mục Drive từng job + nguyên nhân lỗi, người kiểm tra (sheet LƯU VIDEO)
 const ICF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
 function vdRows(P){const V=D.video;return V?V.rows.filter(r=>r[0]>=P.a&&r[0]<=P.b):[]}
-function luuVideo(){const P=period(),V=D.video,rs=vdRows(P);
+// loại đơn job đổi mới (anh Thu 21/12/2026): 1025 bảo hành tại nhà / 1 Đổi 1 (YCVC 1184) / BHMR (1094) – theo Loại YCVC của mã vận đơn
+const VDL={'1025':['BH tại nhà 1025','#174264'],'1D1':['1 Đổi 1','#E07B39'],'BHMR':['BHMR','#8E6CD8']};
+function vdLoai(s){s=String(s||'');const sub=s.includes(' · ')?s.split(' · ').slice(1).join(' · '):'';
+  if(/^1 Đổi 1/.test(s)||/1 đổi 1/i.test(s))return['1D1',/^\d+$/.test(sub)?'YCVC '+sub:'Gói 1 Đổi 1'];
+  if(/^BHMR/.test(s)||/trọn đời|mở rộng/i.test(s))return['BHMR',/^\d+$/.test(sub)?'YCVC '+sub:'Bảo hành mở rộng'];
+  return['1025',/^1025/.test(s)?sub:s]}
+let VDF='all';
+document.addEventListener('click',e=>{const b=e.target.closest('#vd-f button');if(!b)return;VDF=b.dataset.f;luuVideo()});
+function luuVideo(){const P=period(),V=D.video,all=vdRows(P);
+  {const c={all:all.length,'1025':0,'1D1':0,'BHMR':0};all.forEach(r=>c[vdLoai(r[4])[0]]++);if(VDF!=='all'&&!c[VDF])VDF='all';
+   $('#vd-f').innerHTML=!all.length?'':[['all','Tất cả','#0B3D91'],...Object.entries(VDL).map(([k,v])=>[k,v[0],v[1]])].map(([k,l,col_])=>`<button type="button" data-f="${k}" class="${VDF===k?'on':''}" style="--c:${col_}" aria-pressed="${VDF===k}"${c[k]?'':' disabled'}>${esc(l)} <i>${nf(c[k])}</i></button>`).join('')}
+  const rs=VDF==='all'?all:all.filter(r=>vdLoai(r[4])[0]===VDF);
   {const t=D.meta.ql.find(x=>/Trưởng ca/i.test(x[2]))||D.meta.ql[1],q=D.meta.ql.find(x=>/QLDV/i.test(x[2]))||D.meta.ql[0];
    $('#vd-owner').textContent=`Mỗi job đổi mới tại nhà phải có video kiểm tra lỗi – tải vào thư mục "1 .ĐỔI MỚI SẢN PHẨM BẢO HÀNH TẠI NHÀ" trên Drive anh Linh, mỗi job 1 thư mục đặt tên = mã jobcard + lỗi. Nguyên nhân lỗi và người cập nhật web tự lấy từ tên thư mục và người tải video; muốn sửa thì QLDV ${q?q[1]:''} / Trưởng ca ${t?t[1]:''} gõ ở sheet LƯU VIDEO trong file theo dõi.`}
   if(!V){$('#vd-cards').innerHTML='<p class="empty">File theo dõi chưa có sheet LƯU VIDEO – đổ data 4167 (máy đã hoàn tất) rồi cập nhật lại.</p>';$('#vd-tb').innerHTML='';$('#vd-nv').innerHTML='';$('#vd-goc').innerHTML='';$('#vd-note').textContent='';return}
@@ -1122,15 +1141,15 @@ function luuVideo(){const P=period(),V=D.video,rs=vdRows(P);
    +card('CHỈ CÓ HÌNH',nf(hi),'job có hình, chưa có video',!n?'na':hi?'gan':'dat')
    +card('CHƯA CÓ VIDEO',nf(n-co-hi),'job chưa tải gì',!n?'na':n-co-hi?'do':'dat')
    +card('CÓ NGUYÊN NHÂN LỖI',n?pc(nn/n):'–',`${nf(nn)} / ${nf(n)} job`,!n?'na':nn===n?'dat':nn?'gan':'do');
-  $('#vd-sub').textContent=P.lab+' · theo ngày hoàn tất jobcard';
+  $('#vd-sub').textContent=P.lab+' · theo ngày hoàn tất jobcard'+(VDF==='all'?'':' · '+VDL[VDF][0]);
   $('#vd-goc').innerHTML=V.goc?`<a class="vbtn big" href="${esc(V.goc)}" target="_blank" rel="noopener">${ICF}Mở thư mục 1 .ĐỔI MỚI SẢN PHẨM BẢO HÀNH TẠI NHÀ</a>`:'';
   const by={};rs.forEach(r=>{(by[r[3]]=by[r[3]]||[0,0])[0]++;if(r[7]>0)by[r[3]][1]++});
   $('#vd-nv').innerHTML=Object.entries(by).sort((a,b)=>b[1][0]-a[1][0]).map(([c,v])=>`<span>${esc(nm(c)||c)}: <b>${v[0]}</b> job · ${v[1]} có video</span>`).join('');
   const dd=x=>ddmm(x),tx=v=>v?`<td class="tx">${esc(v)}</td>`:'<td class="tx nil">chưa nhập</td>';
-  $('#vd-tb').innerHTML=!n?'':`<thead><tr><th>#</th><th>Ngày hoàn tất</th><th>Nhân viên</th><th>Mã jobcard · vận đơn</th><th>Loại</th><th>Sản phẩm</th><th>IMEI</th><th>Video</th><th>Nguyên nhân lỗi</th><th>Người cập nhật</th><th>Ghi chú</th></tr></thead><tbody>${rs.slice().sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1])).map((r,i)=>{const has=r[7]>0;
-    return `<tr class="${has?'':'nov'}"><td>${i+1}</td><td>${dd(r[0])}</td><td><b>${esc(nm(r[3])||r[3])}</b><small>${esc(r[3])}</small></td><td><b style="font-size:12px">${esc(r[1])}</b><span class="nvid">${esc(r[2])}</span></td><td>${esc(r[4]==='Bảo hành hãng'?'BH tại nhà':r[4]==='Đổi trả tại nhà'?'1 đổi 1':r[4])}</td><td class="sp">${esc(r[5])}</td><td class="imei">${r[12]?esc(r[12]):'<span class="cnt0">–</span>'}</td>
+  $('#vd-tb').innerHTML=!n?'':`<thead><tr><th>#</th><th>Ngày hoàn tất</th><th>Nhân viên</th><th>Mã jobcard · vận đơn</th><th>Loại đơn</th><th>Sản phẩm</th><th>IMEI</th><th>Video</th><th>Nguyên nhân lỗi</th><th>Người cập nhật</th><th>Ghi chú</th></tr></thead><tbody>${rs.slice().sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1])).map((r,i)=>{const has=r[7]>0;
+    return `<tr class="${has?'':'nov'}"><td>${i+1}</td><td>${dd(r[0])}</td><td><b>${esc(nm(r[3])||r[3])}</b><small>${esc(r[3])}</small></td><td><b style="font-size:12px">${esc(r[1])}</b><span class="nvid">${esc(r[2])}</span></td>${(()=>{const [k,sub]=vdLoai(r[4]);return `<td class="lo"><span class="vlo" style="background:${VDL[k][1]}">${esc(VDL[k][0])}</span>${sub?`<small>${esc(sub)}</small>`:''}</td>`})()}<td class="sp">${esc(r[5])}</td><td class="imei">${r[12]?esc(r[12]):'<span class="cnt0">–</span>'}</td>
       <td>${r[6]?`<a class="vbtn" href="${esc(r[6])}" target="_blank" rel="noopener">${ICF}Mở thư mục</a>`:V.goc?`<a class="vbtn" style="border-color:var(--bad);color:var(--bad)" href="${esc(V.goc)}" target="_blank" rel="noopener">${ICF}Tải video lên</a>`:'<span class="cnt0">chưa có thư mục</span>'}<span class="nvid ${has?'cntok':r[11]>0?'':'cnt0'}">${has?r[7]+' video'+(r[11]?' · '+r[11]+' hình':''):r[11]>0?r[11]+' hình · chưa có video':'chưa có video'}</span></td>${tx(r[8])}${tx(r[9])}${r[10]?`<td class="tx">${esc(r[10])}</td>`:'<td></td>'}</tr>`}).join('')}</tbody>`;
-  $('#vd-note').textContent=(n?'':`Không có job đổi mới trong ${P.lab.toLowerCase()}. `)+'Job đổi mới tại nhà = jobcard có Nội dung hoàn tất "Đổi máy" trong report 4167 (máy đã hoàn tất), nhân viên thao tác vận đơn là thợ kho Cẩm Lệ, tính theo ngày hoàn tất; cộng thêm job đã có thư mục video mà 4167 không ghi Đổi máy (ghi chú). Job đổi mới chưa hoàn tất sẽ có khi hoàn tất. Video lấy từ thư mục "1 .ĐỔI MỚI SẢN PHẨM BẢO HÀNH TẠI NHÀ" trên Drive anh Linh – thư mục tên có mã jobcard; số video, hình Claude đếm mỗi lần cập nhật. Nguyên nhân lỗi = chữ sau mã jobcard ở tên thư mục, người cập nhật = người tải video lên; sửa được ở sheet LƯU VIDEO (cột vàng) trong file theo dõi.'}
+  $('#vd-note').textContent=(n?'':`Không có job đổi mới trong ${P.lab.toLowerCase()}. `)+'Job đổi mới tại nhà = jobcard có Nội dung hoàn tất "Đổi máy" trong report 4167 (máy đã hoàn tất), nhân viên thao tác vận đơn là thợ kho Cẩm Lệ, tính theo ngày hoàn tất; cộng thêm job đã có thư mục video mà 4167 không ghi Đổi máy (ghi chú). Loại đơn theo Loại YCVC của mã vận đơn (3268, 319): 1184 = gói 1 Đổi 1, 1094 = BHMR, 1025 = bảo hành tại nhà (kèm Loại JC: Đổi trả tại nhà / Bảo hành hãng). Job đổi mới chưa hoàn tất sẽ có khi hoàn tất. Video lấy từ thư mục "1 .ĐỔI MỚI SẢN PHẨM BẢO HÀNH TẠI NHÀ" trên Drive anh Linh – thư mục tên có mã jobcard; số video, hình Claude đếm mỗi lần cập nhật. Nguyên nhân lỗi = chữ sau mã jobcard ở tên thư mục, người cập nhật = người tải video lên; sửa được ở sheet LƯU VIDEO (cột vàng) trong file theo dõi.'}
 function defs(){const K=kpis('KHO',period());$('#def tbody').innerHTML=KP.map(p=>`<tr><td>${esc(p.n)}</td><td>${esc(K[p.k].t)}</td><td>${esc(p.how.replace('{TC}',pc(T.SPV_TCTC)).replace('{DH}',nf(T.SPV_DHCHUAN)))}</td><td>${esc(p.src)}</td></tr>`).join('');$('#stamp').textContent='Lần đổ data: '+(D.meta.stamp||'–').split(' · ⚠ THIẾU DATA:')[0]}
 function renderAll(){header();overview();cards();detail();rank();work();lich();vuotTroi();ketQua();doanhThuGoi();luuVideo();defs();requestAnimationFrame(()=>{fitTitle();barH();fitTables()});try{localStorage.setItem('kpicl_s',JSON.stringify(S))}catch(e){}}
 document.addEventListener('click',e=>{const a=e.target.closest('#kq-nav a');if(!a)return;e.preventDefault();const t=$('#kq-s'+a.dataset.kq);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
@@ -1320,9 +1339,9 @@ function buildBook(){const P=period(),B=Book(),now=new Date(),pad=v=>String(v).p
    B.add({name:'DOANH THU GÓI',rows,cols:[5,9,36,11,16,16,11,16,18,26],merges:m,freeze:{c:3},head:5,ht:{6:30}})}
   // 5b. LƯU VIDEO job đổi mới
   if(D.video){const rs=vdRows(P).slice().sort((a,b)=>a[0]-b[0]),rows=[],m=top(rows,'LƯU VIDEO – JOB ĐỔI MỚI',12);
-   rows.push(['#','Ngày hoàn tất','Mã NV','Họ tên','Mã jobcard','Mã vận đơn','Loại','Sản phẩm','IMEI','Số video','Số hình','Nguyên nhân lỗi','Người cập nhật','Ghi chú','Thư mục video (Drive)'].map(v=>({v,s:sH})));
+   rows.push(['#','Ngày hoàn tất','Mã NV','Họ tên','Mã jobcard','Mã vận đơn','Loại đơn','Sản phẩm','IMEI','Số video','Số hình','Nguyên nhân lỗi','Người cập nhật','Ghi chú','Thư mục video (Drive)'].map(v=>({v,s:sH})));
    if(!rs.length)rows.push([{v:`Không có job đổi mới trong ${P.lab.toLowerCase()}.`,s:{b:1,c:'A82C2C',bd:0}}]);
-   rs.forEach((r,i)=>rows.push([{v:i+1,s:sC},{v:ddmm(r[0])+'/'+Y,s:sC},{v:r[3],s:sT},{v:nm(r[3]),s:sTB},{v:r[1],s:sT},{v:r[2],s:sT},{v:r[4],s:sT},{v:r[5],s:sTw},{v:r[12]||'',s:sT},
+   rs.forEach((r,i)=>rows.push([{v:i+1,s:sC},{v:ddmm(r[0])+'/'+Y,s:sC},{v:r[3],s:sT},{v:nm(r[3]),s:sTB},{v:r[1],s:sT},{v:r[2],s:sT},{v:(()=>{const [k,sub]=vdLoai(r[4]);return VDL[k][0]+(sub?' · '+sub:'')})(),s:sT},{v:r[5],s:sTw},{v:r[12]||'',s:sT},
      {v:r[7]==null?'–':r[7],s:r[7]>0?st('dat'):st('do')},{v:r[11]||0,s:sC},{v:r[8]||'',s:sTw},{v:r[9]||'',s:sT},{v:r[10]||'',s:sTw},{v:r[6]||'',s:sT}]));
    if(D.video.goc)rows.push([],[{v:'Thư mục gốc: '+D.video.goc,s:{i:1,c:'5B6B78',bd:0}}]);
    B.add({name:'LƯU VIDEO',rows,cols:[5,12,9,22,22,17,15,36,18,9,8,34,20,24,60],merges:m,freeze:{c:4},head:4,ht:{5:30}})}
