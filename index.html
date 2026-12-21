@@ -840,7 +840,7 @@ function detail(){const P=period();if(!cur||!D.nv.some(x=>x[0]===cur))cur=D.nv[0
     return `<div><span>${g}</span><span class="pb"><span style="width:${w}%;background:${col(st)}"></span></span><span><b>${nf(pa[j],1)}</b> / ${nf(tt,1)} tr</span></div>`}).join('');
   {const v=kqSum('bh',cur,P),b=bhStat(v),w=kqSum('sc',cur,P),s2=scStat(w),pp=x=>x==null?'–':pc(x,1);
    $('#dkq-sub').textContent=P.lab;
-   $('#dkq').innerHTML=(D.kq?[`BH có kết quả ${nf(b.t)} đơn`,`Bảo hành xong ${nf(v[0])} · ${pp(b.bhx)}`,`Đổi mới ${nf(v[1])} · ${pp(b.dm)}`,`Chuyển hãng ${nf(v[2])} · ${pp(b.ch)}`,`Trả máy ${nf(v[3])}`,
+   $('#dkq').innerHTML=(D.kq?[`BH có kết quả ${nf(b.t)} đơn`,`Bảo hành xong ${nf(v[0])} · ${pp(b.bhx)}`,`Đổi mới ${nf(v[1])} · ${pp(b.dm)}`,`Chuyển hãng ${nf(v[2])} · ${pp(b.ch)}`,`Trả máy ${nf(v[3])} · ${pp(b.tm)}`,
      `SCDV ${nf(s2.tong)} đơn`,`Kiểm tra ${nf(w[0])} · ${pp(s2.p(0))}`,`Chỉnh sửa ${nf(w[1])} · ${pp(s2.p(1))}`,`Thay LK ${nf(w[2])} · ${pp(s2.p(2))}`,`Sửa bo ${nf(w[3])} · ${pp(s2.p(3))}`,`Hủy ${nf(w[4])} · ${pp(s2.huy)}`]:['Chưa có số']).map(x=>`<span>${esc(x)}</span>`).join('')}
   $('#ch-t').firstChild.textContent=P.p==='luyke'?'THEO THÁNG ':'THEO NGÀY TRONG THÁNG '+P.m+' ';
   drawChart();
@@ -1000,8 +1000,8 @@ function vuotTroi(){const V=D.vt;if(!V){$('#vt-h').textContent='File theo dõi c
   $('#tn-note').textContent=`QLDV và Trưởng ca chấm chung theo số của chi nhánh Cẩm Lệ (luật file Vượt Trội: Trưởng ca lấy điểm cấp kho của QLDV cùng kho). KPI theo file DATA VƯỢT TRỘI T12/2026 – sao chi nhánh lấy KPI kho của file theo dõi (≥ ${nf(KP_.sao,1)}), tính theo cách tính phòng chất lượng. Hạng và danh hiệu Vượt Trội Trưởng nhóm xét chung các nhóm kho của vùng ở file Vượt Trội vùng; web chỉ chấm điểm chi nhánh. SCDV so target cả tháng như file Vượt Trội.`}
 // ---- KẾT QUẢ ĐƠN BH & SCDV (report 319 + 3268, từng vận đơn ở DATA CHI TIẾT)
 const kqSum=(src,c,P)=>{const n=src==='bh'?5:7,o=Array(n).fill(0),M=(D.kq||{})[src]||{};for(const cc of (c==='KHO'?Object.keys(M):[c])){const r=M[cc]||{};for(const k in r){const x=+k;if(x>=P.a&&x<=P.b)r[k].forEach((v,i)=>o[i]+=v)}}return o};
-function kqRows(P){const nv=D.nv.map(x=>x[0]);return ['KHO',...nv.sort((a,b)=>{const ta=kqSum('bh',a,P),tb=kqSum('bh',b,P);return (tb[0]+tb[1]+tb[2])-(ta[0]+ta[1]+ta[2])})]}
-function bhStat(v){const t=v[0]+v[1]+v[2];return {t,bhx:t?v[0]/t:null,dm:t?v[1]/t:null,ch:t?v[2]/t:null}}
+function kqRows(P){const nv=D.nv.map(x=>x[0]);return ['KHO',...nv.sort((a,b)=>{const ta=kqSum('bh',a,P),tb=kqSum('bh',b,P);return (tb[0]+tb[1]+tb[2]+tb[3])-(ta[0]+ta[1]+ta[2]+ta[3])})]}
+function bhStat(v){const t=v[0]+v[1]+v[2]+v[3];return {t,bhx:t?v[0]/t:null,dm:t?v[1]/t:null,ch:t?v[2]/t:null,tm:t?v[3]/t:null}}   // tổng có trả máy (anh Thu 21/12/2026)
 function scStat(v){const tong=v[0]+v[1]+v[2]+v[3]+v[4]+v[5],kh=tong-v[4];return {tong,kh,p:i=>kh?v[i]/kh:null,huy:tong?v[4]/tong:null}}
 // jobcard 1 Đổi 1 + BHMR (anh Thu 20/12/2026): ≤ 3 ngày ≥ 98% · 3–6 ngày ≤ 2% · > 6 ngày = 0; phân loại theo 4167 Nội dung hoàn tất
 const JC3=.98,JC36=.02,JCPL_S=['Thợ xử lý','Đổi mới','Chuyển hãng','Tận Tâm','Trả máy','Chưa có 4167'];
@@ -1037,14 +1037,14 @@ function ketQua(){const P=period();{const t=D.meta.ql.find(x=>/Trưởng ca/i.te
   const K=kqSum('bh','KHO',P),B=bhStat(K);
   $('#kq-bh-sub').textContent=P.lab+' · theo ngày hoàn tất · report 319';
   $('#kq-bh-cards').innerHTML=!D.kq?'<p class="empty">File theo dõi chưa có kết quả từng đơn.</p>':
-    card('TỔNG ĐƠN CÓ KẾT QUẢ',nf(B.t),'bảo hành xong + đổi mới + chuyển hãng',B.t?'na':'na',K[3]?`ngoài ra ${nf(K[3])} đơn trả máy`:'')
+    card('TỔNG ĐƠN CÓ KẾT QUẢ',nf(B.t),'bảo hành xong + đổi mới + chuyển hãng + trả máy','na','không tính đơn hủy')
    +card('BẢO HÀNH XONG',B.bhx==null?'–':pc(B.bhx,1),'KPI ≥ '+pc(T.BHX_DAT),st(B.bhx,B.bhx>=T.BHX_DAT),`${nf(K[0])} đơn`)
    +card('ĐỔI MỚI',B.dm==null?'–':pc(B.dm,1),'KPI ≤ '+pc(T.DM_MAX),st(B.dm,B.dm<=T.DM_MAX),`${nf(K[1])} đơn`)
    +card('CHUYỂN HÃNG',B.ch==null?'–':pc(B.ch,1),'KPI ≤ '+pc(T.CH_MAX),st(B.ch,B.ch<=T.CH_MAX),`${nf(K[2])} đơn${K[4]?` · ${nf(K[2]-K[4])} hãng xử lý, ${nf(K[4])} tại siêu thị`:''}`)
-   +card('TRẢ MÁY',nf(K[3]),'đơn – không tính vào tổng','na','');
-  $('#kq-bh').innerHTML=!B.t&&!K[3]?'':`<thead><tr><th>#</th><th>Nhân viên</th><th>Tổng đơn<br>có kết quả</th><th>Bảo hành xong<br>KPI ≥ ${pc(T.BHX_DAT)}</th><th>Đổi mới<br>KPI ≤ ${pc(T.DM_MAX)}</th><th>Chuyển hãng<br>KPI ≤ ${pc(T.CH_MAX)}</th><th class="sep">Trả máy<br>không tính tổng</th></tr></thead><tbody>${kqRows(P).map((c,i)=>{const v=kqSum('bh',c,P),b=bhStat(v);
-    return `<tr ${go(c)}><td>${c==='KHO'?'':i}</td><td><b>${esc(nm2(c))}</b><small>${c==='KHO'?'33273':esc(c)}</small></td><td class="n">${nf(b.t)}</td>${pctCell(v[0],b.bhx,b.t?st(b.bhx,b.bhx>=T.BHX_DAT):'na')}${pctCell(v[1],b.dm,b.t?st(b.dm,b.dm<=T.DM_MAX):'na')}<td class="${b.t?st(b.ch,b.ch<=T.CH_MAX):'na'} ch"><b>${nf(v[2])}</b><small>${b.ch==null?'–':pc(b.ch,1)}</small>${v[4]?`<small class="st">${nf(v[4])} tại siêu thị</small>`:''}</td><td class="sep">${nf(v[3])}</td></tr>`}).join('')}</tbody>`;
-  $('#kq-bh-note').textContent=B.t||K[3]?'Tỷ lệ = số đơn ÷ tổng đơn có kết quả (bảo hành xong + đổi máy mới + chuyển hãng xử lý + chuyển hãng tại siêu thị). Trả máy để riêng, không tính vào tổng. Đơn 1025 không có kết quả là đơn hủy – không đưa vào bảng, không cộng vào tổng (anh Thu chốt 21/12/2026). Nguồn: report 319 loại 1025, kho điều phối 33273, cột Bước xử lý. Bấm tên nhân viên để xem từng đơn.'
+   +card('TRẢ MÁY',B.tm==null?'–':pc(B.tm,1),'đã tính vào tổng','na',`${nf(K[3])} đơn`);
+  $('#kq-bh').innerHTML=!B.t?'':`<thead><tr><th>#</th><th>Nhân viên</th><th>Tổng đơn<br>có kết quả</th><th>Bảo hành xong<br>KPI ≥ ${pc(T.BHX_DAT)}</th><th>Đổi mới<br>KPI ≤ ${pc(T.DM_MAX)}</th><th>Chuyển hãng<br>KPI ≤ ${pc(T.CH_MAX)}</th><th>Trả máy</th></tr></thead><tbody>${kqRows(P).map((c,i)=>{const v=kqSum('bh',c,P),b=bhStat(v);
+    return `<tr ${go(c)}><td>${c==='KHO'?'':i}</td><td><b>${esc(nm2(c))}</b><small>${c==='KHO'?'33273':esc(c)}</small></td><td class="n">${nf(b.t)}</td>${pctCell(v[0],b.bhx,b.t?st(b.bhx,b.bhx>=T.BHX_DAT):'na')}${pctCell(v[1],b.dm,b.t?st(b.dm,b.dm<=T.DM_MAX):'na')}<td class="${b.t?st(b.ch,b.ch<=T.CH_MAX):'na'} ch"><b>${nf(v[2])}</b><small>${b.ch==null?'–':pc(b.ch,1)}</small>${v[4]?`<small class="st">${nf(v[4])} tại siêu thị</small>`:''}</td>${pctCell(v[3],b.tm)}</tr>`}).join('')}</tbody>`;
+  $('#kq-bh-note').textContent=B.t?'Tỷ lệ = số đơn ÷ tổng đơn có kết quả (bảo hành xong + đổi máy mới + chuyển hãng xử lý + chuyển hãng tại siêu thị + trả máy – anh Thu chốt 21/12/2026 tính cả trả máy). Đơn 1025 không có kết quả là đơn hủy – không đưa vào bảng, không cộng vào tổng (anh Thu chốt 21/12/2026). Nguồn: report 319 loại 1025, kho điều phối 33273, cột Bước xử lý. Bấm tên nhân viên để xem từng đơn.'
     :`Chưa có data kết quả bảo hành (report 319) cho ${P.lab.toLowerCase()} – đổ report 319 loại 1025 (để trống kho điều phối, tối đa 15 ngày/lần) vào DATA/12 rồi cập nhật lại.`;
   // ===== 2. SỬA CHỮA DỊCH VỤ (3268)
   const Sv=kqSum('sc','KHO',P),SC=scStat(Sv),kh=SC.kh;
@@ -1284,10 +1284,10 @@ function buildBook(){const P=period(),B=Book(),now=new Date(),pad=v=>String(v).p
   if(D.kq){const rows=[],m=top(rows,'KẾT QUẢ ĐƠN – 1. BẢO HÀNH TẠI NHÀ 1025 · 2. SỬA CHỮA DỊCH VỤ · 3. 1 ĐỔI 1 VÀ BHMR · 4. BẢO HÀNH ỦY QUYỀN',17),stx=(v,ok)=>v==null?'na':ok?'dat':'do',pv=(n,p,s)=>[{v:n,s:{f:'#,##0',h:'center'}},p==null?{v:'–',s:st('na')}:{v:p,s:s?st(s,{f:'0.0%'}):{f:'0.0%',h:'center'}}];
    const who=c=>c==='KHO'?[{v:'33273',s:sKho},{v:'Tổng kho Cẩm Lệ',s:sKho}]:[{v:c,s:sT},{v:nm(c),s:sTB}],who_=who;
    rows.push([{v:`1. BẢO HÀNH TẠI NHÀ 1025 (report 319) – KPI: bảo hành xong ≥ ${pc(T.BHX_DAT)} · đổi mới ≤ ${pc(T.DM_MAX)} · chuyển hãng ≤ ${pc(T.CH_MAX)}`,s:sSec}]);
-   rows.push(['#','Mã NV','Họ tên','Tổng có kết quả','Bảo hành xong','% BH xong','Đổi mới','% đổi mới','Chuyển hãng','% chuyển hãng','Trả máy (không tính tổng)','Trong đó CH tại siêu thị'].map(v=>({v,s:sH})));
+   rows.push(['#','Mã NV','Họ tên','Tổng có kết quả','Bảo hành xong','% BH xong','Đổi mới','% đổi mới','Chuyển hãng','% chuyển hãng','Trả máy','% trả máy','Trong đó CH tại siêu thị'].map(v=>({v,s:sH})));
    const KB=kqSum('bh','KHO',P);if(!(KB[0]+KB[1]+KB[2]+KB[3]))rows.push([{v:`Chưa có data kết quả bảo hành (report 319) cho ${P.lab.toLowerCase()} – đổ report 319 loại 1025 (để trống kho điều phối) vào thư mục DATA/12 rồi cập nhật lại.`,s:{b:1,c:'A82C2C',bd:0}}]);
-   else kqRows(P).forEach((c,i)=>{const v=kqSum('bh',c,P),b=bhStat(v);rows.push([{v:c==='KHO'?'':i,s:sC},...who(c),{v:b.t,s:{f:'#,##0',h:'center',b:1}},...pv(v[0],b.bhx,b.t?stx(b.bhx,b.bhx>=T.BHX_DAT):'na'),...pv(v[1],b.dm,b.t?stx(b.dm,b.dm<=T.DM_MAX):'na'),...pv(v[2],b.ch,b.t?stx(b.ch,b.ch<=T.CH_MAX):'na'),{v:v[3],s:{f:'#,##0',h:'center'}},{v:v[4],s:{f:'#,##0',h:'center'}}])});
-   rows.push([{v:'Tỷ lệ = số đơn ÷ tổng đơn có kết quả (bảo hành xong + đổi máy mới + chuyển hãng xử lý + chuyển hãng tại siêu thị); trả máy để riêng, không tính vào tổng. Đơn 1025 không có kết quả là đơn hủy – không đưa vào, không cộng vào tổng.',s:{i:1,c:'5B6B78',bd:0}}],[]);
+   else kqRows(P).forEach((c,i)=>{const v=kqSum('bh',c,P),b=bhStat(v);rows.push([{v:c==='KHO'?'':i,s:sC},...who(c),{v:b.t,s:{f:'#,##0',h:'center',b:1}},...pv(v[0],b.bhx,b.t?stx(b.bhx,b.bhx>=T.BHX_DAT):'na'),...pv(v[1],b.dm,b.t?stx(b.dm,b.dm<=T.DM_MAX):'na'),...pv(v[2],b.ch,b.t?stx(b.ch,b.ch<=T.CH_MAX):'na'),...pv(v[3],b.tm),{v:v[4],s:{f:'#,##0',h:'center'}}])});
+   rows.push([{v:'Tỷ lệ = số đơn ÷ tổng đơn có kết quả (bảo hành xong + đổi máy mới + chuyển hãng xử lý + chuyển hãng tại siêu thị + trả máy). Đơn 1025 không có kết quả là đơn hủy – không đưa vào, không cộng vào tổng.',s:{i:1,c:'5B6B78',bd:0}}],[]);
    rows.push([{v:'2. SỬA CHỮA DỊCH VỤ (3268) – mỗi vận đơn là 1 đơn',s:sSec}]);
    rows.push(['#','Mã NV','Họ tên','Tổng đơn','Kiểm tra – không thay LK (1126)','%','Chỉnh sửa (1194)','%','Thay LK (1195)','%','Sửa bo (1196 + 1197)','%','Hủy đơn','% hủy','Đang xử lý','%','Doanh thu (triệu)'].map(v=>({v,s:sH})));
    if(!scStat(kqSum('sc','KHO',P)).tong)rows.push([{v:`Chưa có đơn SCDV trong ${P.lab.toLowerCase()} (3268).`,s:{b:1,c:'A82C2C',bd:0}}]);
