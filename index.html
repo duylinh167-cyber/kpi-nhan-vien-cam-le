@@ -382,6 +382,15 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 
 <style>
 .kqh{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kqnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.kqnav a{display:inline-flex;align-items:center;gap:7px;padding:6px 14px 6px 6px;border-radius:99px;background:var(--card);border:1px solid var(--hair);font-weight:800;font-size:13px;color:var(--navy);text-decoration:none}
+.kqnav a:hover{background:var(--skyl)}
+.kqnav i,.kqt i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:800;flex:none}
+.kqs{margin-bottom:16px;scroll-margin-top:200px}
+.kqs h2.kqt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:17px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--hair)}
+.kqs h2.kqt small{font-size:12.5px}
+.kqs h3.kqd{font-size:13px;font-weight:800;color:var(--mut);letter-spacing:.3px;text-transform:uppercase;margin:16px 0 8px}
+.kq td.ch small.st{display:block;font-weight:600;color:var(--mut)}
 .kq td.n{font-weight:800;font-size:14px}
 .kq td small{font-weight:700}
 .kq tr.kho td{background:var(--sunk)}
@@ -391,18 +400,28 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 </style>
 <section id="v-ket-qua-don" hidden>
   <p class="note" id="kq-owner" style="background:var(--okb);color:var(--ok)"></p>
-  <div class="kqh" id="kq-cards"></div>
-  <div class="card sec"><h2>JOBCARD 1 ĐỔI 1 + BHMR – THỜI GIAN XỬ LÝ & PHÂN LOẠI <small id="kq-jc-sub"></small></h2>
-    <div class="kqh" id="kq-jc-cards" style="margin-top:10px"></div>
-    <div class="scroll" style="margin-top:12px"><table class="vt kq" id="kq-jc"></table></div>
+  <nav class="kqnav" id="kq-nav"><a href="#kq-s1" data-kq="1"><i>1</i>Bảo hành tại nhà 1025</a><a href="#kq-s2" data-kq="2"><i>2</i>Sửa chữa dịch vụ</a><a href="#kq-s3" data-kq="3"><i>3</i>Bảo hành 1 Đổi 1 và BHMR</a><a href="#kq-s4" data-kq="4"><i>4</i>Bảo hành ủy quyền</a></nav>
+  <div class="card sec kqs" id="kq-s1"><h2 class="kqt"><i>1</i>BẢO HÀNH TẠI NHÀ 1025 <small id="kq-bh-sub"></small></h2>
+    <div class="kqh" id="kq-bh-cards"></div>
+    <h3 class="kqd">Chi tiết từng nhân viên</h3>
+    <div class="scroll"><table class="vt kq" id="kq-bh"></table></div>
+    <p class="foot" id="kq-bh-note"></p></div>
+  <div class="card sec kqs" id="kq-s2"><h2 class="kqt"><i>2</i>SỬA CHỮA DỊCH VỤ <small id="kq-sc-sub"></small></h2>
+    <div class="kqh" id="kq-sc-cards"></div>
+    <h3 class="kqd">Chi tiết từng nhân viên</h3>
+    <div class="scroll"><table class="vt kq" id="kq-sc"></table></div>
+    <p class="foot" id="kq-sc-note"></p></div>
+  <div class="card sec kqs" id="kq-s3"><h2 class="kqt"><i>3</i>BẢO HÀNH 1 ĐỔI 1 VÀ BHMR <small id="kq-jc-sub"></small></h2>
+    <div class="kqh" id="kq-jc-cards"></div>
+    <h3 class="kqd">Chi tiết từng nhân viên</h3>
+    <div class="scroll"><table class="vt kq" id="kq-jc"></table></div>
     <details class="jcds" id="kq-jc-dsw"><summary id="kq-jc-dss">Từng jobcard</summary><div class="scroll"><table class="lt stack" id="kq-jc-ds"></table></div></details>
     <p class="foot" id="kq-jc-note"></p></div>
-  <div class="card sec"><h2>ĐƠN BẢO HÀNH 1025 – KẾT QUẢ XỬ LÝ <small id="kq-bh-sub"></small></h2>
-    <div class="scroll" style="margin-top:10px"><table class="vt kq" id="kq-bh"></table></div>
-    <p class="foot" id="kq-bh-note"></p></div>
-  <div class="card sec"><h2>ĐƠN SỬA CHỮA DỊCH VỤ (SCDV) – KẾT QUẢ <small id="kq-sc-sub"></small></h2>
-    <div class="scroll" style="margin-top:10px"><table class="vt kq" id="kq-sc"></table></div>
-    <p class="foot" id="kq-sc-note"></p></div>
+  <div class="card sec kqs" id="kq-s4"><h2 class="kqt"><i>4</i>BẢO HÀNH ỦY QUYỀN <small id="kq-uq-sub"></small></h2>
+    <div class="kqh" id="kq-uq-cards"></div>
+    <h3 class="kqd">Chi tiết từng nhân viên</h3>
+    <div class="scroll"><table class="vt kq" id="kq-uq"></table></div>
+    <p class="foot" id="kq-uq-note"></p></div>
 </section>
 
 <style>
@@ -807,7 +826,7 @@ function cards(){const P=period();
     ${donBar(k._s)}
     <div class="need">${bad.length?`<span class="lb">CHƯA ĐẠT THÊM ${bad.length} CHỈ SỐ</span>${sh.map(p=>{const o=k[p.k];return `<span class="pill ${o.s}">${esc(TEN_NGAN[p.k]||p.s)} ${PLAN_K.includes(p.k)&&o.dk!=null?pc(o.dk,0):fv(o)}</span>`}).join('')}${bad.length>2?`<span class="pill na" title="${esc(bad.slice(2).map(p=>TEN_NGAN[p.k]||p.s).join(', '))}">+${bad.length-2}</span>`:''}`:'<span class="pill dat">✓ Các chỉ số khác đều đạt</span>'}</div>
     <footer class="ft">${vt?`<span class="vtx">${vt.lk?`Vượt Trội lũy kế <b>${vt.d==null?'–':nf(vt.d)}đ</b>`:`Vượt Trội T${vt.m}: <b>${vt.d==null?'–':vt.d}/${D.vt.nv.full||6}</b>`} ${vtPill(vt)}</span>`:'<span></span>'}<button class="go" data-c="${esc(c)}">Chi tiết →</button></footer></article>`}).join('')}
-const LS=[['A','Đơn khách chưa đánh giá – gọi lại nhờ khách đánh giá'],['B','Đơn đổi giờ / trễ hẹn'],['C','Đơn chụp hình đến nhà sai (chụp lúc đã làm xong)'],['D','Phiếu than phiền / lỗi tay nghề'],['E','Jobcard quá cam kết thời gian'],['F','Đơn SCDV tự tạo'],['G','Gói BHMR / 1 Đổi 1 có mã nhân viên'],['H','Đơn bảo hành đổi mới / chuyển hãng / trả máy / chưa có kết quả'],['I','Đơn SCDV – kết quả từng đơn (kiểm tra, chỉnh sửa, thay LK, sửa bo, hủy)']];
+const LS=[['A','Đơn khách chưa đánh giá – gọi lại nhờ khách đánh giá'],['B','Đơn đổi giờ / trễ hẹn'],['C','Đơn chụp hình đến nhà sai (chụp lúc đã làm xong)'],['D','Phiếu than phiền / lỗi tay nghề'],['E','Jobcard quá cam kết thời gian'],['F','Đơn SCDV tự tạo'],['G','Gói BHMR / 1 Đổi 1 có mã nhân viên'],['H','Đơn bảo hành 1025 đổi mới / chuyển hãng / trả máy (không tính đơn hủy)'],['I','Đơn SCDV – kết quả từng đơn (kiểm tra, chỉnh sửa, thay LK, sửa bo, hủy)']];
 const lsOf=(c,L,P)=>((D.ls[c]||{})[L]||[]).filter(r=>r[0]>=P.a&&r[0]<=P.b);
 function detail(){const P=period();if(!cur||!D.nv.some(x=>x[0]===cur))cur=D.nv[0][0];
   const q=($('#q').value||'').toLowerCase();
@@ -1009,30 +1028,50 @@ function ketQuaJC(P){const st=(v,ok)=>v==null?'na':ok?'dat':'do',J=jcRows(P),S_=
   $('#kq-jc-dss').textContent=`Từng jobcard (${nf(ds.length)}) – sắp theo số ngày xử lý, lâu nhất trước`;
   $('#kq-jc-ds').innerHTML=ds.length?`<thead><tr><th>#</th><th>Ngày đóng</th><th>Nhân viên</th><th>Mã jobcard</th><th>Loại</th><th>Model</th><th>Số ngày</th><th>Mốc</th><th>Phân loại</th><th>Nội dung hoàn tất (4167)</th></tr></thead><tbody>${ds.map((r,i)=>{const mc=jcMoc(r[3]);return `<tr><td>${i+1}</td><td>${ddmm(r[0])}</td><td>${r[1]?esc(nm(r[1]))+'<small> '+esc(r[1])+'</small>':'Chưa gán thợ'}</td><td>${esc(r[5])}</td><td>${r[2]?'BHMR':'1 Đổi 1'}</td><td>${esc(r[6])}</td><td><b>${nf(r[3],2)}</b></td><td class="${mc===1?'m3':mc===2?'m6':''}">${['≤ 3 ngày','3 – 6 ngày','> 6 ngày'][mc]}</td><td>${esc(D.jcg.pl[r[4]]||'')}</td><td>${esc(r[7]||'–')}</td></tr>`}).join('')}</tbody>`:'';
   $('#kq-jc-note').textContent=(S_.n?'':`Không có jobcard 1 Đổi 1 / BHMR đóng trong ${P.lab.toLowerCase()}. `)+'KPI anh Thu chốt 20/12/2026: xong ≤ 3 ngày ≥ 98% · 3 – 6 ngày ≤ 2% · không để quá 6 ngày (áp cho cả 1 Đổi 1 và BHMR). Số ngày xử lý = ngày tạo → ngày đóng jobcard (BC Chất Lượng 1 Đổi 1 – BHMR, kho đại diện 33273). Phân loại theo 4167 cột Nội dung hoàn tất: Bảo Hành = thợ xử lý tại nhà (thay linh kiện hoặc sửa – data hiện chưa tách được 2 loại này), Đổi máy = đổi mới, Siêu thị tự chuyển hãng = chuyển hãng, Chuyển Tận Tâm xử lý, Trả máy. Nhân viên gán theo vận đơn 1184 / 1094 (3268) hoặc 4074; job chuyển hãng thường không gán thợ.'}
-function ketQua(){const P=period();{const t=D.meta.ql.find(x=>/Trưởng ca/i.test(x[2]))||D.meta.ql[1];$('#kq-owner').textContent=`Mục này là công việc của Trưởng ca tay nghề ${t?t[1]+' ('+t[0]+')':''} – rà từng đơn chuyển hãng, đổi mới, đơn SCDV đang xử lý / hủy; việc cụ thể hằng ngày, hằng tuần ở mục 9.`}
-  if(!D.kq){$('#kq-cards').innerHTML='<p class="empty">File theo dõi chưa có kết quả từng đơn.</p>';return}
-  ketQuaJC(P);
-  const K=kqSum('bh','KHO',P),B=bhStat(K),Sv=kqSum('sc','KHO',P),SC=scStat(Sv);
+function ketQua(){const P=period();{const t=D.meta.ql.find(x=>/Trưởng ca/i.test(x[2]))||D.meta.ql[1];$('#kq-owner').textContent=`Mục này là công việc của Trưởng ca tay nghề ${t?t[1]+' ('+t[0]+')':''} – rà từng đơn chuyển hãng, đổi mới, đơn SCDV đang xử lý / hủy, jobcard 1 Đổi 1 – BHMR quá 3 ngày; việc cụ thể hằng ngày, hằng tuần ở mục 9.`}
   const st=(v,ok)=>v==null?'na':ok?'dat':'do';
   const card=(l,v,t,s,sub)=>`<div class="k k-${s}"><span class="l">${l}</span><span class="v" style="color:${col(s)}">${v}</span><span class="t">${t}</span>${sub?`<span class="t">${sub}</span>`:''}</div>`;
-  $('#kq-cards').innerHTML=card('BẢO HÀNH XONG',B.bhx==null?'–':pc(B.bhx,1),'KPI ≥ '+pc(T.BHX_DAT),st(B.bhx,B.bhx>=T.BHX_DAT),`${nf(K[0])} / ${nf(B.t)} đơn có kết quả`)
-   +card('ĐỔI MỚI',B.dm==null?'–':pc(B.dm,1),'KPI ≤ '+pc(T.DM_MAX),st(B.dm,B.dm<=T.DM_MAX),`${nf(K[1])} đơn`)
-   +card('CHUYỂN HÃNG',B.ch==null?'–':pc(B.ch,1),'KPI ≤ '+pc(T.CH_MAX),st(B.ch,B.ch<=T.CH_MAX),`${nf(K[2])} đơn`)
-   +card('SCDV – THAY LK',SC.p(2)==null?'–':pc(SC.p(2),1),`${nf(Sv[2])} / ${nf(SC.kh)} đơn không hủy`,'na','')
-   +card('SCDV – SỬA BO',SC.p(3)==null?'–':pc(SC.p(3),1),`${nf(Sv[3])} đơn`,'na','')
-   +card('SCDV – HỦY ĐƠN',SC.huy==null?'–':pc(SC.huy,1),`${nf(Sv[4])} / ${nf(SC.tong)} đơn`,SC.huy==null?'na':SC.huy>0?'gan':'dat','');
-  const rows=kqRows(P),nm2=c=>c==='KHO'?'Tổng kho Cẩm Lệ':nm(c),go=c=>c==='KHO'?'class="kho"':`data-c="${esc(c)}"`;
+  const nm2=c=>c==='KHO'?'Tổng kho Cẩm Lệ':nm(c),go=c=>c==='KHO'?'class="kho"':`data-c="${esc(c)}"`;
   const pctCell=(n,p,s,extra='')=>`<td class="${s||''} ${extra}"><b>${nf(n)}</b><small>${p==null?'–':pc(p,1)}</small></td>`;
-  $('#kq-bh-sub').textContent=P.lab+' · theo ngày hoàn tất';
-  const coBH=B.t||K[3]||K[4];
-  $('#kq-bh').innerHTML=!coBH?'':`<thead><tr><th>#</th><th>Nhân viên</th><th>Tổng có kết quả</th><th>Bảo hành xong<br>≥ ${pc(T.BHX_DAT)}</th><th>Đổi mới<br>≤ ${pc(T.DM_MAX)}</th><th>Chuyển hãng<br>≤ ${pc(T.CH_MAX)}</th><th>Trả máy</th><th>Chưa có kết quả</th></tr></thead><tbody>${rows.map((c,i)=>{const v=kqSum('bh',c,P),b=bhStat(v);
-    return `<tr ${go(c)}><td>${c==='KHO'?'':i}</td><td><b>${esc(nm2(c))}</b><small>${c==='KHO'?'33273':esc(c)}</small></td><td class="n">${nf(b.t)}</td>${pctCell(v[0],b.bhx,b.t?st(b.bhx,b.bhx>=T.BHX_DAT):'na')}${pctCell(v[1],b.dm,b.t?st(b.dm,b.dm<=T.DM_MAX):'na')}${pctCell(v[2],b.ch,b.t?st(b.ch,b.ch<=T.CH_MAX):'na')}<td>${nf(v[3])}</td><td>${nf(v[4])}</td></tr>`}).join('')}</tbody>`;
-  $('#kq-bh-note').textContent=coBH?'Tỷ lệ = số đơn ÷ tổng đơn có kết quả (Bảo hành xong + Đổi máy mới + Chuyển hãng xử lý + Chuyển hãng tại siêu thị); Trả máy và đơn chưa có kết quả không tính vào tổng – giống báo cáo chi tiết BHSC Đà Nẵng. Nguồn: report 319 (loại 1025, kho 33273), cột Bước xử lý.'
-    :`Chưa có data kết quả bảo hành (report 319) cho ${P.lab.toLowerCase()}. Từ 01/12/2026 report 319 chuyển về Phòng Tối Ưu Vận Hành phân quyền lại – cần xin quyền kho 33273 qua 63638 - Thà, có quyền thì đổ report 319 loại 1025 kho 33273 vào thư mục DATA rồi cập nhật lại. Danh sách job đổi mới (lấy từ 4167 máy đã hoàn tất) xem ở mục 7 Lưu video.`;
-  $('#kq-sc-sub').textContent=P.lab+' · từng vận đơn SCDV';
+  // ===== 1. BẢO HÀNH TẠI NHÀ 1025 (report 319) – đơn không có kết quả = đơn hủy, không tính
+  const K=kqSum('bh','KHO',P),B=bhStat(K);
+  $('#kq-bh-sub').textContent=P.lab+' · theo ngày hoàn tất · report 319';
+  $('#kq-bh-cards').innerHTML=!D.kq?'<p class="empty">File theo dõi chưa có kết quả từng đơn.</p>':
+    card('TỔNG ĐƠN CÓ KẾT QUẢ',nf(B.t),'bảo hành xong + đổi mới + chuyển hãng',B.t?'na':'na',K[3]?`ngoài ra ${nf(K[3])} đơn trả máy`:'')
+   +card('BẢO HÀNH XONG',B.bhx==null?'–':pc(B.bhx,1),'KPI ≥ '+pc(T.BHX_DAT),st(B.bhx,B.bhx>=T.BHX_DAT),`${nf(K[0])} đơn`)
+   +card('ĐỔI MỚI',B.dm==null?'–':pc(B.dm,1),'KPI ≤ '+pc(T.DM_MAX),st(B.dm,B.dm<=T.DM_MAX),`${nf(K[1])} đơn`)
+   +card('CHUYỂN HÃNG',B.ch==null?'–':pc(B.ch,1),'KPI ≤ '+pc(T.CH_MAX),st(B.ch,B.ch<=T.CH_MAX),`${nf(K[2])} đơn${K[4]?` · ${nf(K[2]-K[4])} hãng xử lý, ${nf(K[4])} tại siêu thị`:''}`)
+   +card('TRẢ MÁY',nf(K[3]),'đơn – không tính vào tổng','na','');
+  $('#kq-bh').innerHTML=!B.t&&!K[3]?'':`<thead><tr><th>#</th><th>Nhân viên</th><th>Tổng đơn<br>có kết quả</th><th>Bảo hành xong<br>KPI ≥ ${pc(T.BHX_DAT)}</th><th>Đổi mới<br>KPI ≤ ${pc(T.DM_MAX)}</th><th>Chuyển hãng<br>KPI ≤ ${pc(T.CH_MAX)}</th><th class="sep">Trả máy<br>không tính tổng</th></tr></thead><tbody>${kqRows(P).map((c,i)=>{const v=kqSum('bh',c,P),b=bhStat(v);
+    return `<tr ${go(c)}><td>${c==='KHO'?'':i}</td><td><b>${esc(nm2(c))}</b><small>${c==='KHO'?'33273':esc(c)}</small></td><td class="n">${nf(b.t)}</td>${pctCell(v[0],b.bhx,b.t?st(b.bhx,b.bhx>=T.BHX_DAT):'na')}${pctCell(v[1],b.dm,b.t?st(b.dm,b.dm<=T.DM_MAX):'na')}<td class="${b.t?st(b.ch,b.ch<=T.CH_MAX):'na'} ch"><b>${nf(v[2])}</b><small>${b.ch==null?'–':pc(b.ch,1)}</small>${v[4]?`<small class="st">${nf(v[4])} tại siêu thị</small>`:''}</td><td class="sep">${nf(v[3])}</td></tr>`}).join('')}</tbody>`;
+  $('#kq-bh-note').textContent=B.t||K[3]?'Tỷ lệ = số đơn ÷ tổng đơn có kết quả (bảo hành xong + đổi máy mới + chuyển hãng xử lý + chuyển hãng tại siêu thị). Trả máy để riêng, không tính vào tổng. Đơn 1025 không có kết quả là đơn hủy – không đưa vào bảng, không cộng vào tổng (anh Thu chốt 21/12/2026). Nguồn: report 319 loại 1025, kho điều phối 33273, cột Bước xử lý. Bấm tên nhân viên để xem từng đơn.'
+    :`Chưa có data kết quả bảo hành (report 319) cho ${P.lab.toLowerCase()} – đổ report 319 loại 1025 (để trống kho điều phối, tối đa 15 ngày/lần) vào DATA/12 rồi cập nhật lại.`;
+  // ===== 2. SỬA CHỮA DỊCH VỤ (3268)
+  const Sv=kqSum('sc','KHO',P),SC=scStat(Sv),kh=SC.kh;
+  $('#kq-sc-sub').textContent=P.lab+' · từng vận đơn SCDV · 3268';
+  $('#kq-sc-cards').innerHTML=!D.kq?'':
+    card('TỔNG ĐƠN SCDV',nf(SC.tong),`${nf(kh)} đơn không hủy`,'na',`doanh thu ${nf(Sv[6]/1e6,1)} tr`)
+   +card('KIỂM TRA – KHÔNG THAY LK',SC.p(0)==null?'–':pc(SC.p(0),1),'1126 · càng thấp càng tốt','na',`${nf(Sv[0])} đơn`)
+   +card('CHỈNH SỬA',SC.p(1)==null?'–':pc(SC.p(1),1),'1194 · không thay linh kiện','na',`${nf(Sv[1])} đơn`)
+   +card('THAY LINH KIỆN',SC.p(2)==null?'–':pc(SC.p(2),1),'1195','na',`${nf(Sv[2])} đơn`)
+   +card('SỬA BO',SC.p(3)==null?'–':pc(SC.p(3),1),'1196 + 1197','na',`${nf(Sv[3])} đơn`)
+   +card('HỦY ĐƠN',SC.huy==null?'–':pc(SC.huy,1),`${nf(Sv[4])} / ${nf(SC.tong)} đơn`,SC.huy==null?'na':SC.huy>0?'gan':'dat',Sv[5]?`${nf(Sv[5])} đơn đang xử lý`:'');
   $('#kq-sc').innerHTML=!SC.tong?'':`<thead><tr><th>#</th><th>Nhân viên</th><th>Tổng đơn</th><th>Kiểm tra – không thay LK<br>1126</th><th>Chỉnh sửa<br>1194</th><th>Thay LK<br>1195</th><th>Sửa bo<br>1196 + 1197</th><th>Hủy đơn</th><th>Đang xử lý</th><th>Doanh thu</th></tr></thead><tbody>${['KHO',...D.nv.map(x=>x[0]).sort((a,b)=>scStat(kqSum('sc',b,P)).tong-scStat(kqSum('sc',a,P)).tong)].map((c,i)=>{const v=kqSum('sc',c,P),s=scStat(v);
     return `<tr ${go(c)}><td>${c==='KHO'?'':i}</td><td><b>${esc(nm2(c))}</b><small>${c==='KHO'?'33273':esc(c)}</small></td><td class="n">${nf(s.tong)}</td>${pctCell(v[0],s.p(0))}${pctCell(v[1],s.p(1))}${pctCell(v[2],s.p(2))}${pctCell(v[3],s.p(3))}${pctCell(v[4],s.huy,v[4]?'do':'')}${pctCell(v[5],s.p(5))}<td>${nf(v[6]/1e6,1)} tr</td></tr>`}).join('')}</tbody>`;
-  $('#kq-sc-note').textContent=(SC.tong?'':`Chưa có đơn SCDV trong ${P.lab.toLowerCase()} (3268). `)+'Mỗi vận đơn SCDV là 1 đơn (thợ của kho, kể cả đơn điều phối qua kho Tận Tâm, + đơn chưa gán thợ của kho). Kiểm tra – không thay LK = vận đơn 1126 hoàn tất · Chỉnh sửa = 1194 (không thay linh kiện) · Thay LK = 1195 · Sửa bo = 1196 + 1197. Tỷ lệ từng loại và đang xử lý = số đơn ÷ đơn không hủy; tỷ lệ hủy = đơn hủy ÷ tổng đơn. Doanh thu = tổng tiền đơn hoàn tất. Nguồn: 3268.'}
+  $('#kq-sc-note').textContent=(SC.tong?'':`Chưa có đơn SCDV trong ${P.lab.toLowerCase()} (3268). `)+'Mỗi vận đơn SCDV là 1 đơn (thợ của kho, kể cả đơn điều phối qua kho Tận Tâm, + đơn chưa gán thợ của kho). Kiểm tra – không thay LK = vận đơn 1126 hoàn tất · Chỉnh sửa = 1194 · Thay LK = 1195 · Sửa bo = 1196 + 1197. Tỷ lệ từng loại và đang xử lý = số đơn ÷ đơn không hủy; tỷ lệ hủy = đơn hủy ÷ tổng đơn. Doanh thu = tổng tiền đơn hoàn tất. Nguồn: 3268.';
+  // ===== 3. BẢO HÀNH 1 ĐỔI 1 VÀ BHMR
+  ketQuaJC(P);
+  // ===== 4. BẢO HÀNH ỦY QUYỀN (nhập tay: số đơn cột AG, doanh thu cột O của NHẬP LIỆU)
+  const U=c=>{const s=sumRaw(c,P.a,P.b);return {n:s.SLUQ||0,dt:s.BHUQ||0}},UK=D.nv.map(x=>x[0]).reduce((o,c)=>{const u=U(c);o.n+=u.n;o.dt+=u.dt;return o},{n:0,dt:0}),Ukh=U('KHAC');UK.n+=Ukh.n;UK.dt+=Ukh.dt;
+  const nvUQ=D.nv.filter(x=>U(x[0]).n||U(x[0]).dt).length;
+  $('#kq-uq-sub').textContent=P.lab+' · nhập tay';
+  $('#kq-uq-cards').innerHTML=card('ĐƠN BH ỦY QUYỀN',nf(UK.n),'đơn nhân viên đi','na','')
+   +card('DOANH THU BHUQ',nf(UK.dt/1e6,1)+'<small style="font-size:14px"> tr</small>','đã cộng vào doanh thu','na','')
+   +card('NHÂN VIÊN CÓ ĐƠN',`${nf(nvUQ)}/${nf(D.nv.length)}`,'nhân viên','na','');
+  $('#kq-uq').innerHTML=!(UK.n||UK.dt)?'':`<thead><tr><th>#</th><th>Nhân viên</th><th>Số đơn BHUQ</th><th>Doanh thu BHUQ</th></tr></thead><tbody>${['KHO',...D.nv.map(x=>x[0]).filter(c=>U(c).n||U(c).dt).sort((a,b)=>U(b).n-U(a).n)].map((c,i)=>{const u=c==='KHO'?UK:U(c);
+    return `<tr ${go(c)}><td>${c==='KHO'?'':i}</td><td><b>${esc(nm2(c))}</b><small>${c==='KHO'?'33273':esc(c)}</small></td><td class="n">${nf(u.n)}</td><td>${nf(u.dt/1e6,1)} tr</td></tr>`}).join('')}</tbody>`;
+  $('#kq-uq-note').textContent=(UK.n||UK.dt?'':`Chưa có đơn bảo hành ủy quyền trong ${P.lab.toLowerCase()}. `)+'Bảo hành ủy quyền (BH hãng ủy quyền cho Thợ ĐMX) chưa có report tự động cho kho Cẩm Lệ – QLDV / Trưởng ca nhập tay ở sheet NHẬP LIỆU của file theo dõi: số đơn cột AG (SL BH ỦY QUYỀN), doanh thu cột O, theo ngày và mã nhân viên. Số đơn BHUQ đã cộng vào sản lượng đơn BH tổng full.';
+}
 // ---- DOANH THU GÓI: 1 Đổi 1 (45%) + BHMR (100%) siêu thị bán, kho Cẩm Lệ giao – đã cộng vào tổng doanh thu chi nhánh (dòng KHAC, cột GOI)
 const stTen=t=>{t=String(t||'');return /^(ĐM|TGD)/.test(t)&&t.includes(' - ')?t.split(' - ').slice(1).join(' - '):t};
 function dgSum(a,b){const G=D.goi,o={};if(!G)return o;for(const r of G.rows){if(r[0]<a||r[0]>b)continue;const x=o[r[2]]=o[r[2]]||[0,0,0,0,0];
@@ -1094,6 +1133,7 @@ function luuVideo(){const P=period(),V=D.video,rs=vdRows(P);
   $('#vd-note').textContent=(n?'':`Không có job đổi mới trong ${P.lab.toLowerCase()}. `)+'Job đổi mới tại nhà = jobcard có Nội dung hoàn tất "Đổi máy" trong report 4167 (máy đã hoàn tất), nhân viên thao tác vận đơn là thợ kho Cẩm Lệ, tính theo ngày hoàn tất; cộng thêm job đã có thư mục video mà 4167 không ghi Đổi máy (ghi chú). Job đổi mới chưa hoàn tất sẽ có khi hoàn tất. Video lấy từ thư mục "1 .ĐỔI MỚI SẢN PHẨM BẢO HÀNH TẠI NHÀ" trên Drive anh Linh – thư mục tên có mã jobcard; số video, hình Claude đếm mỗi lần cập nhật. Nguyên nhân lỗi = chữ sau mã jobcard ở tên thư mục, người cập nhật = người tải video lên; sửa được ở sheet LƯU VIDEO (cột vàng) trong file theo dõi.'}
 function defs(){const K=kpis('KHO',period());$('#def tbody').innerHTML=KP.map(p=>`<tr><td>${esc(p.n)}</td><td>${esc(K[p.k].t)}</td><td>${esc(p.how.replace('{TC}',pc(T.SPV_TCTC)).replace('{DH}',nf(T.SPV_DHCHUAN)))}</td><td>${esc(p.src)}</td></tr>`).join('');$('#stamp').textContent='Lần đổ data: '+(D.meta.stamp||'–').split(' · ⚠ THIẾU DATA:')[0]}
 function renderAll(){header();overview();cards();detail();rank();work();lich();vuotTroi();ketQua();doanhThuGoi();luuVideo();defs();requestAnimationFrame(()=>{fitTitle();barH();fitTables()});try{localStorage.setItem('kpicl_s',JSON.stringify(S))}catch(e){}}
+document.addEventListener('click',e=>{const a=e.target.closest('#kq-nav a');if(!a)return;e.preventDefault();const t=$('#kq-s'+a.dataset.kq);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 const VIEWS=['tong-quan','xep-hang','the-nv','chi-tiet','ket-qua-don','doanh-thu-goi','luu-video','vuot-troi','cong-viec','cach-tinh'];
 function route(){let h=location.hash.slice(1);if(h.startsWith('nv-')){const c=h.slice(3);if(D&&D.nv.some(x=>x[0]===c)){cur=c;detail()}h='chi-tiet'}if(!VIEWS.includes(h))h='tong-quan';
   VIEWS.forEach(v=>$('#v-'+v).hidden=v!==h);document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===h));{const tb=document.querySelector('.tab[aria-selected=true]'),bx=tb&&tb.parentElement;if(bx&&bx.scrollWidth>bx.clientWidth)bx.scrollLeft=Math.max(0,tb.offsetLeft-bx.clientWidth/2+tb.offsetWidth/2)}if(h==='chi-tiet')requestAnimationFrame(drawChart);requestAnimationFrame(fitTables)}
@@ -1241,25 +1281,31 @@ function buildBook(){const P=period(),B=Book(),now=new Date(),pad=v=>String(v).p
    rows2.push([],[{v:'QLDV và Trưởng ca chấm chung theo số của chi nhánh Cẩm Lệ (luật file Vượt Trội). Sao chi nhánh tính theo cách tính phòng chất lượng.',s:{i:1,c:'5B6B78',bd:0}}]);
    B.add({name:'VƯỢT TRỘI QLDV - TC',rows:rows2,cols:c2,merges:m2,freeze:{r:5},head:5})}
   // 5. KẾT QUẢ ĐƠN BH & SCDV
-  if(D.kq){const rows=[],m=top(rows,'KẾT QUẢ ĐƠN BẢO HÀNH VÀ ĐƠN SCDV',17),stx=(v,ok)=>v==null?'na':ok?'dat':'do',pv=(n,p,s)=>[{v:n,s:{f:'#,##0',h:'center'}},p==null?{v:'–',s:st('na')}:{v:p,s:s?st(s,{f:'0.0%'}):{f:'0.0%',h:'center'}}];
+  if(D.kq){const rows=[],m=top(rows,'KẾT QUẢ ĐƠN – 1. BẢO HÀNH TẠI NHÀ 1025 · 2. SỬA CHỮA DỊCH VỤ · 3. 1 ĐỔI 1 VÀ BHMR · 4. BẢO HÀNH ỦY QUYỀN',17),stx=(v,ok)=>v==null?'na':ok?'dat':'do',pv=(n,p,s)=>[{v:n,s:{f:'#,##0',h:'center'}},p==null?{v:'–',s:st('na')}:{v:p,s:s?st(s,{f:'0.0%'}):{f:'0.0%',h:'center'}}];
    const who=c=>c==='KHO'?[{v:'33273',s:sKho},{v:'Tổng kho Cẩm Lệ',s:sKho}]:[{v:c,s:sT},{v:nm(c),s:sTB}],who_=who;
-   {const J=jcRows(P);rows.push([{v:`JOBCARD 1 ĐỔI 1 + BHMR – KPI: xong ≤ 3 ngày ≥ ${pc(JC3)} · 3 – 6 ngày ≤ ${pc(JC36)} · quá 6 ngày = 0`,s:sSec}]);
-    rows.push(['#','Mã NV','Họ tên','Jobcard đã đóng','≤ 3 ngày','% ≤ 3 ngày','3 – 6 ngày','% 3 – 6 ngày','> 6 ngày','Thợ xử lý (thay LK / sửa)','Đổi mới','Chuyển hãng','Chuyển Tận Tâm','Trả máy','Chưa có 4167'].map(v=>({v,s:sH})));
-    if(!J.length)rows.push([{v:`Không có jobcard 1 Đổi 1 / BHMR đóng trong ${P.lab.toLowerCase()}.`,s:{b:1,c:'A82C2C',bd:0}}]);
-    else{const who=[...new Set(J.map(r=>r[1]))];['KHO',...nv.filter(c=>who.includes(c)),...(who.includes('')?['KHAC']:[])].forEach((c,i)=>{const s2=jcStat(jcRows(P,c));
-      rows.push([{v:c==='KHO'||c==='KHAC'?'':i,s:sC},...(c==='KHAC'?[{v:'',s:sT},{v:'Chưa gán thợ',s:sTB}]:who_(c)),{v:s2.n,s:{f:'#,##0',h:'center',b:1}},...pv(s2.b[0],s2.p3,stx(s2.p3,s2.p3>=JC3-1e-12)),...pv(s2.b[1],s2.p6,stx(s2.p6,s2.p6<=JC36+1e-12)),{v:s2.b[2],s:st(s2.b[2]?'do':'dat',{f:'#,##0'})},...s2.pl.map(v=>({v,s:{f:'#,##0',h:'center'}}))])})}
-    rows.push([{v:'Số ngày = ngày tạo → ngày đóng jobcard (BC Chất Lượng 1 Đổi 1 – BHMR) · phân loại theo 4167 Nội dung hoàn tất (Bảo Hành = thợ xử lý: thay linh kiện hoặc sửa, data chưa tách) · danh sách từng jobcard ở sheet JOBCARD 1Đ1 - BHMR của file theo dõi.',s:{i:1,c:'5B6B78',bd:0}}],[])}
-   rows.push([{v:`ĐƠN BẢO HÀNH (report 319) – KPI: bảo hành xong ≥ ${pc(T.BHX_DAT)} · đổi mới ≤ ${pc(T.DM_MAX)} · chuyển hãng ≤ ${pc(T.CH_MAX)}`,s:sSec}]);
-   rows.push(['#','Mã NV','Họ tên','Tổng có kết quả','Bảo hành xong','% BH xong','Đổi mới','% đổi mới','Chuyển hãng','% chuyển hãng','Trả máy','Chưa có kết quả'].map(v=>({v,s:sH})));
-   const KB=kqSum('bh','KHO',P);if(!(KB[0]+KB[1]+KB[2]+KB[3]+KB[4]))rows.push([{v:`Chưa có data kết quả bảo hành (report 319) cho ${P.lab.toLowerCase()} – đổ report 319 loại 1025 kho 33273 vào thư mục DATA/12 rồi cập nhật lại.`,s:{b:1,c:'A82C2C',bd:0}}]);
+   rows.push([{v:`1. BẢO HÀNH TẠI NHÀ 1025 (report 319) – KPI: bảo hành xong ≥ ${pc(T.BHX_DAT)} · đổi mới ≤ ${pc(T.DM_MAX)} · chuyển hãng ≤ ${pc(T.CH_MAX)}`,s:sSec}]);
+   rows.push(['#','Mã NV','Họ tên','Tổng có kết quả','Bảo hành xong','% BH xong','Đổi mới','% đổi mới','Chuyển hãng','% chuyển hãng','Trả máy (không tính tổng)','Trong đó CH tại siêu thị'].map(v=>({v,s:sH})));
+   const KB=kqSum('bh','KHO',P);if(!(KB[0]+KB[1]+KB[2]+KB[3]))rows.push([{v:`Chưa có data kết quả bảo hành (report 319) cho ${P.lab.toLowerCase()} – đổ report 319 loại 1025 (để trống kho điều phối) vào thư mục DATA/12 rồi cập nhật lại.`,s:{b:1,c:'A82C2C',bd:0}}]);
    else kqRows(P).forEach((c,i)=>{const v=kqSum('bh',c,P),b=bhStat(v);rows.push([{v:c==='KHO'?'':i,s:sC},...who(c),{v:b.t,s:{f:'#,##0',h:'center',b:1}},...pv(v[0],b.bhx,b.t?stx(b.bhx,b.bhx>=T.BHX_DAT):'na'),...pv(v[1],b.dm,b.t?stx(b.dm,b.dm<=T.DM_MAX):'na'),...pv(v[2],b.ch,b.t?stx(b.ch,b.ch<=T.CH_MAX):'na'),{v:v[3],s:{f:'#,##0',h:'center'}},{v:v[4],s:{f:'#,##0',h:'center'}}])});
-   rows.push([{v:'Tỷ lệ = số đơn ÷ tổng đơn có kết quả (bảo hành xong + đổi máy mới + chuyển hãng); trả máy và đơn chưa có kết quả không tính vào tổng.',s:{i:1,c:'5B6B78',bd:0}}],[]);
-   rows.push([{v:'ĐƠN SCDV (3268) – mỗi vận đơn là 1 đơn',s:sSec}]);
+   rows.push([{v:'Tỷ lệ = số đơn ÷ tổng đơn có kết quả (bảo hành xong + đổi máy mới + chuyển hãng xử lý + chuyển hãng tại siêu thị); trả máy để riêng, không tính vào tổng. Đơn 1025 không có kết quả là đơn hủy – không đưa vào, không cộng vào tổng.',s:{i:1,c:'5B6B78',bd:0}}],[]);
+   rows.push([{v:'2. SỬA CHỮA DỊCH VỤ (3268) – mỗi vận đơn là 1 đơn',s:sSec}]);
    rows.push(['#','Mã NV','Họ tên','Tổng đơn','Kiểm tra – không thay LK (1126)','%','Chỉnh sửa (1194)','%','Thay LK (1195)','%','Sửa bo (1196 + 1197)','%','Hủy đơn','% hủy','Đang xử lý','%','Doanh thu (triệu)'].map(v=>({v,s:sH})));
    if(!scStat(kqSum('sc','KHO',P)).tong)rows.push([{v:`Chưa có đơn SCDV trong ${P.lab.toLowerCase()} (3268).`,s:{b:1,c:'A82C2C',bd:0}}]);
    else ['KHO',...nv.slice().sort((a,b)=>scStat(kqSum('sc',b,P)).tong-scStat(kqSum('sc',a,P)).tong)].forEach((c,i)=>{const v=kqSum('sc',c,P),s2=scStat(v);
      rows.push([{v:c==='KHO'?'':i,s:sC},...who(c),{v:s2.tong,s:{f:'#,##0',h:'center',b:1}},...pv(v[0],s2.p(0)),...pv(v[1],s2.p(1)),...pv(v[2],s2.p(2)),...pv(v[3],s2.p(3)),...pv(v[4],s2.huy,v[4]?'do':null),...pv(v[5],s2.p(5)),{v:v[6]/1e6,s:{f:'#,##0.0',h:'center'}}])});
    rows.push([{v:'Tỷ lệ từng loại và đang xử lý = số đơn ÷ đơn không hủy; tỷ lệ hủy = đơn hủy ÷ tổng đơn; doanh thu = tổng tiền đơn hoàn tất.',s:{i:1,c:'5B6B78',bd:0}}]);
+   rows.push([]);
+   {const J=jcRows(P);rows.push([{v:`3. BẢO HÀNH 1 ĐỔI 1 VÀ BHMR (jobcard) – KPI: xong ≤ 3 ngày ≥ ${pc(JC3)} · 3 – 6 ngày ≤ ${pc(JC36)} · quá 6 ngày = 0`,s:sSec}]);
+    rows.push(['#','Mã NV','Họ tên','Jobcard đã đóng','≤ 3 ngày','% ≤ 3 ngày','3 – 6 ngày','% 3 – 6 ngày','> 6 ngày','Thợ xử lý (thay LK / sửa)','Đổi mới','Chuyển hãng','Chuyển Tận Tâm','Trả máy','Chưa có 4167'].map(v=>({v,s:sH})));
+    if(!J.length)rows.push([{v:`Không có jobcard 1 Đổi 1 / BHMR đóng trong ${P.lab.toLowerCase()}.`,s:{b:1,c:'A82C2C',bd:0}}]);
+    else{const who=[...new Set(J.map(r=>r[1]))];['KHO',...nv.filter(c=>who.includes(c)),...(who.includes('')?['KHAC']:[])].forEach((c,i)=>{const s2=jcStat(jcRows(P,c));
+      rows.push([{v:c==='KHO'||c==='KHAC'?'':i,s:sC},...(c==='KHAC'?[{v:'',s:sT},{v:'Chưa gán thợ',s:sTB}]:who_(c)),{v:s2.n,s:{f:'#,##0',h:'center',b:1}},...pv(s2.b[0],s2.p3,stx(s2.p3,s2.p3>=JC3-1e-12)),...pv(s2.b[1],s2.p6,stx(s2.p6,s2.p6<=JC36+1e-12)),{v:s2.b[2],s:st(s2.b[2]?'do':'dat',{f:'#,##0'})},...s2.pl.map(v=>({v,s:{f:'#,##0',h:'center'}}))])})}
+    rows.push([{v:'Số ngày = ngày tạo → ngày đóng jobcard (BC Chất Lượng 1 Đổi 1 – BHMR) · phân loại theo 4167 Nội dung hoàn tất (Bảo Hành = thợ xử lý: thay linh kiện hoặc sửa, data chưa tách) · danh sách từng jobcard ở sheet JOBCARD 1Đ1 - BHMR của file theo dõi.',s:{i:1,c:'5B6B78',bd:0}}],[])}
+   {const U=c=>{const s2=sumRaw(c,P.a,P.b);return [s2.SLUQ||0,s2.BHUQ||0]},L=nv.filter(c=>U(c)[0]||U(c)[1]),tk=[...nv,'KHAC'].reduce((o,c)=>{const u=U(c);return [o[0]+u[0],o[1]+u[1]]},[0,0]);
+    rows.push([{v:'4. BẢO HÀNH ỦY QUYỀN (nhập tay ở NHẬP LIỆU: số đơn cột AG, doanh thu cột O)',s:sSec}]);
+    rows.push(['#','Mã NV','Họ tên','Số đơn BHUQ','Doanh thu BHUQ (triệu)'].map(v=>({v,s:sH})));
+    if(!tk[0]&&!tk[1])rows.push([{v:`Chưa có đơn bảo hành ủy quyền trong ${P.lab.toLowerCase()}.`,s:{b:1,c:'A82C2C',bd:0}}]);
+    else ['KHO',...L].forEach((c,i)=>{const u=c==='KHO'?tk:U(c);rows.push([{v:c==='KHO'?'':i,s:sC},...who(c),{v:u[0],s:{f:'#,##0',h:'center',b:1}},{v:u[1]/1e6,s:{f:'#,##0.0',h:'center'}}])})}
    B.add({name:'KẾT QUẢ ĐƠN',rows,cols:[5,10,26,11,13,9,11,9,11,9,13,9,10,9,11,9,13],merges:m,freeze:{c:3},head:4,ht:{5:30}})}
   // 5a. DOANH THU GÓI (1 Đổi 1 45% + BHMR 100%, siêu thị bán – kho Cẩm Lệ giao)
   if(D.goi&&(D.goi.rows.length||D.goi.ds.length)){const G=D.goi,A=dgSum(P.a,P.b),dsS=new Set(G.ds),rows=[],m=top(rows,'DOANH THU GÓI 1 ĐỔI 1 VÀ BHMR – SIÊU THỊ BÁN, KHO CẨM LỆ GIAO',10);
