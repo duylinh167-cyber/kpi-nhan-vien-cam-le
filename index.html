@@ -196,13 +196,13 @@ table{border-collapse:separate;border-spacing:0;width:100%}
   </div>
   <div class="card sec kqs tqd" id="tq-don"><h2 class="kqt">ĐƠN THEO LOẠI · KILOMET · ĐƠN TREO <small id="tqd-sub"></small></h2>
     <div class="kqh" id="tqd-cards"></div>
+    <div class="jcds" id="tqd-dsw"><h3 class="kqd" id="tqd-dss">Chi tiết đơn treo</h3>
+      <div class="seg tqf" id="tqd-f"></div>
+      <div class="scroll"><table class="lt stack" id="tqd-ds"></table></div></div>
     <h3 class="kqd">Từng nhân viên <small id="tqd-nv-sub"></small></h3>
     <div class="scroll"><table class="vt kq" id="tqd-nv"></table></div>
     <h3 class="kqd">Theo loại đơn</h3>
     <div class="scroll"><table class="vt kq" id="tqd-loai"></table></div>
-    <details class="jcds" id="tqd-dsw"><summary id="tqd-dss">Danh sách đơn treo</summary>
-      <div class="seg tqf" id="tqd-f"></div>
-      <div class="scroll"><table class="lt stack" id="tqd-ds"></table></div></details>
     <p class="foot" id="tqd-note"></p></div>
 </section>
 
@@ -418,6 +418,9 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .tqd .k .t b{color:var(--ink)}
 .tqf{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .tqf button{min-height:34px}
+#tqd-cards .k:nth-child(n+4){cursor:pointer}#tqd-cards .k:nth-child(n+4):hover{box-shadow:0 0 0 2px var(--sky,#2E9FD6)}
+.tqgo{font-style:normal;font-weight:700;font-size:11px;color:var(--sky,#2E9FD6);margin-left:4px;white-space:nowrap}
+#tqd-dsw{margin-top:14px}
 .jcds td.d7{background:#F8CBAD;font-weight:800}
 .jcds td.d3{background:#FFF2CC}
 </style>
@@ -570,7 +573,7 @@ table.tkx{width:100%;border-collapse:separate;border-spacing:0}
     <p class="foot">Kỳ xem: Ngày = 1 ngày · Tuần = tuần theo file kế hoạch (01–07, 08–14, 15–21, 22–cuối tháng) · Tháng · Lũy kế năm = từ 01/01 đến ngày chốt số. Target ngày = target tháng ÷ số ngày; lũy kế = cộng target các tháng, % dự kiến so với target × tiến độ từng tháng. Sao phục vụ lũy kế = bình quân sao các tháng (như sheet CẢ NĂM).</p>
     <p class="foot">Huấn luyện sản phẩm: nhân viên có lỗi tay nghề trên sản phẩm, hoặc thời gian xử lý trung bình của nhóm hàng cao hơn kho từ 25% trở lên (ít nhất 3 đơn hợp lệ, trên mức KPI phút) · người kèm = nhân viên xử lý nhóm hàng đó nhanh nhất (ít nhất 3 đơn, không có lỗi).</p>
     <p class="foot">IMEI lặp lại 30 ngày (cột THEO DÕI ở bảng chỉ số, ô trong Chi tiết nhân viên, danh sách J): jobcard mới cùng IMEI tạo từ 1 giờ đến 30 ngày sau khi nhân viên báo "Bảo hành xong" – tính 1 lần cho nhân viên làm lần trước, ngày tính = ngày hoàn tất lần trước; jobcard lần sau ở kho nào cũng tính. Nguồn report 319 đơn 1025 (đổ theo ngày hẹn giao, mọi kho), bỏ IMEI trống / ngắn hơn 5 ký tự. Tỷ lệ = số lần lặp ÷ số đơn Bảo hành xong của nhân viên trong kỳ. Mục tiêu 0 lần, chỉ theo dõi – không tính vào ô KPI đạt. Lần trước hoàn tất gần ngày chốt số thì có thể chưa thấy lần lặp (khách chưa báo lại).</p>
-    <p class="foot">Đơn theo loại · kilomet · đơn treo (Tổng Quan, anh Thu 22/12/2026): kilomet = cột "Km Đi Được" của TMS từng vận đơn giao thành công – đơn 1025 lấy ở report 319, SCDV / 1 Đổi 1 (1184) / BHMR (1094) lấy ở 3268; ngày tính = ngày hoàn tất; Km TB / đơn = tổng km ÷ số đơn có km (TMS hiện ít ghi km cho SCDV). 1 Đổi 1 và BHMR tách riêng: số đơn thợ đi (1184 / 1094) và jobcard đóng trong kỳ xong ≤ 3 ngày (KPI ≥ 98%). Đơn treo là ảnh chụp lúc xuất data, không đổi theo kỳ xem: (1) vận đơn TMS đã qua ngày hẹn mà chưa giao thành công, chưa hủy (319 + 3268 bản xuất gần nhất); (2) jobcard chưa hoàn tất của đơn thợ Cẩm Lệ đi (4182 máy tồn chưa hoàn tất, ghép theo mã vận đơn / mã jobcard; thêm jobcard 1 Đổi 1 – BHMR chưa đóng) – phân loại đổi trả tại nhà chờ đổi máy, SCDV đang sửa; KHÔNG tính vận đơn 1025 không có thông tin (Bước xử lý trống = đơn hủy) và job 1025 chuyển hãng (máy đang ở hãng) – anh Thu chốt 22/12/2026; số ngày treo = giờ xuất data − giờ hẹn giao / giờ tạo jobcard, quá 7 ngày tô đỏ.</p>
+    <p class="foot">Đơn theo loại · kilomet · đơn treo (Tổng Quan, anh Thu 22/12/2026): kilomet = cột "Km Đi Được" của TMS từng vận đơn giao thành công – đơn 1025 lấy ở report 319, SCDV / 1 Đổi 1 (1184) / BHMR (1094) lấy ở 3268; ngày tính = ngày hoàn tất; Km TB / đơn = tổng km ÷ số đơn có km (TMS hiện ít ghi km cho SCDV). 1 Đổi 1 và BHMR tách riêng: số đơn thợ đi (1184 / 1094) và jobcard đóng trong kỳ xong ≤ 3 ngày (KPI ≥ 98%). Đơn treo là ảnh chụp lúc xuất data, không đổi theo kỳ xem: (1) vận đơn TMS đã qua ngày hẹn mà chưa giao thành công, chưa hủy (319 + 3268 bản xuất gần nhất); (2) jobcard chưa hoàn tất của đơn thợ Cẩm Lệ đi (4182 máy tồn chưa hoàn tất, ghép theo mã vận đơn / mã jobcard; thêm jobcard 1 Đổi 1 – BHMR chưa đóng) – hiện còn SCDV đang sửa; KHÔNG tính vận đơn 1025 không có thông tin (Bước xử lý trống = đơn hủy), job 1025 chuyển hãng (máy đang ở hãng) và job đổi trả tại nhà – anh Thu chốt 22/12/2026; số ngày treo = giờ xuất data − giờ hẹn giao / giờ tạo jobcard, quá 7 ngày tô đỏ.</p>
     <p class="foot" id="stamp"></p>
     <p class="foot">Web không hiện lương thưởng, chi phí nhân sự của từng người. Số liệu lấy từ file "Cẩm Lệ 33273 - THEO DÕI KPI CHẤT LƯỢNG VÀ DOANH THU" (đổ tự động từ data hệ thống), tính đúng công thức của file.</p>
   </div>
@@ -891,8 +894,8 @@ function donTheoLoai(){const P=period(),T=D.treo,s=sumRaw('KHO',P.a,P.b),nv=D.nv
   $('#tqd-cards').innerHTML=card('KILOMET ĐƠN HÀNG',K.n?nf(K.km)+'<small style="font-size:14px"> km</small>':'–',K.n?`TB <b>${kmTB(K.km,K.n)} km</b> / đơn`:'chưa có số km','na',`${nf(K.n)} đơn có km · Km Đi Được TMS`)
    +card('ĐƠN 1 ĐỔI 1',nf(s.SL1D1),`jobcard xong ≤ 3 ngày <b>${j1.p3==null?'–':pc(j1.p3,1)}</b>`,jst(j1),`${nf(j1.b[0])} / ${nf(j1.n)} jobcard đóng · KPI ≥ ${pc(JC3)}`)
    +card('ĐƠN BHMR',nf(s.SLBM),`jobcard xong ≤ 3 ngày <b>${jb.p3==null?'–':pc(jb.p3,1)}</b>`,jst(jb),`${nf(jb.b[0])} / ${nf(jb.n)} jobcard đóng · KPI ≥ ${pc(JC3)}`)
-   +card('VẬN ĐƠN TREO',T?nf(C.vd):'–','quá ngày hẹn, chưa giao thành công',T?(C.vd?'do':'dat'):'na',T&&T.vd?'chốt '+T.vd.slice(0,11):'')
-   +card('JOBCARD TREO',T?nf(C.jc):'–',T?(treoPlTxt(C)||'không có jobcard treo'):'chưa có data 4182',T?(C.jc?(R.some(r=>r[0]&&(r[8]||0)>7)?'do':'gan'):'dat'):'na',T?`${nf(R.filter(r=>r[0]&&(r[8]||0)>7).length)} jobcard treo quá 7 ngày`:'');
+   +card('VẬN ĐƠN TREO <em class="tqgo">xem chi tiết ↓</em>',T?nf(C.vd):'–','quá ngày hẹn, chưa giao thành công',T?(C.vd?'do':'dat'):'na',T&&T.vd?'chốt '+T.vd.slice(0,11):'')
+   +card('JOBCARD TREO <em class="tqgo">xem chi tiết ↓</em>',T?nf(C.jc):'–',T?(treoPlTxt(C)||'không có jobcard treo'):'chưa có data 4182',T?(C.jc?(R.some(r=>r[0]&&(r[8]||0)>7)?'do':'gan'):'dat'):'na',T?`${nf(R.filter(r=>r[0]&&(r[8]||0)>7).length)} jobcard treo quá 7 ngày`:'');
   const kmC=(km,kn,sl)=>km==null?'<td class="sep z">–</td><td class="z">–</td>':`<td class="sep"><b>${kn?nf(km):'–'}</b><small>${nf(kn)} / ${nf(sl)} đơn có km</small></td><td><b>${kmTB(km,kn)}</b></td>`;
   const rowsL=TQL.map(([k,lab,sl,kk,kn,c])=>{const rr=R.filter(r=>r[2]===k),vd=rr.filter(r=>!r[0]).length,jc=rr.filter(r=>r[0]).length;let jcs='<td class="z">–</td>';
     if(k==='SCDV'){const n=s.SCJC,o=s.SCOK;jcs=`<td class="${n?(o/n>=JC3-1e-12?'dat':'do'):''}"><b>${nf(n)}</b><small>${n?pc(o/n,1)+' đúng cam kết':'–'}</small></td>`}
@@ -907,17 +910,18 @@ function donTheoLoai(){const P=period(),T=D.treo,s=sumRaw('KHO',P.a,P.b),nv=D.nv
   $('#tqd-nv').innerHTML=`<thead><tr><th>#</th><th>Nhân viên</th><th>Tổng đơn</th><th>BH 1025</th><th>SCDV</th><th>1 Đổi 1</th><th>BHMR</th><th class="sep">Km đi được</th><th>Km TB / đơn</th><th class="sep">Vận đơn treo</th><th>Jobcard treo</th><th>Treo &gt; 7 ngày</th></tr></thead><tbody>${['KHO',...ord,...(khac?['KHAC']:[])].map(line).join('')}</tbody>`;
   $('#tqd-nv-sub').textContent='bấm tên để xem chi tiết nhân viên';
   donTreoList();
-  $('#tqd-note').textContent='Kilomet = cột "Km Đi Được" TMS của từng vận đơn giao thành công (1025 từ report 319, SCDV / 1 Đổi 1 1184 / BHMR 1094 từ 3268), ngày tính = ngày hoàn tất; Km TB / đơn = km ÷ số đơn có km (đơn TMS không ghi km thì không tính vào trung bình – SCDV hiện TMS ít ghi km). Jobcard 1 Đổi 1 / BHMR tách riêng theo ngày đóng jobcard, KPI xong ≤ 3 ngày ≥ 98% như mục Kết quả đơn. Đơn treo không đổi theo kỳ xem: vận đơn TMS đã qua ngày hẹn mà chưa giao thành công, chưa hủy (319 + 3268 xuất gần nhất) và jobcard chưa hoàn tất của đơn thợ Cẩm Lệ đi (4182 máy tồn chưa hoàn tất, ghép theo mã vận đơn / mã jobcard, + jobcard 1 Đổi 1 – BHMR chưa đóng); không tính vận đơn 1025 không có thông tin (đơn hủy) và job 1025 chuyển hãng (máy đang ở hãng); số ngày treo tính từ giờ hẹn giao / giờ tạo jobcard đến giờ xuất data.'}
-const TQF_L=[['all','Tất cả'],['vd','Vận đơn TMS'],['ch','Chờ hãng'],['dt','Đổi trả tại nhà'],['sc','SCDV'],['g','1 Đổi 1 / BHMR'],['d7','Quá 7 ngày']];
-const tqFit=(r,f)=>f==='all'||(f==='d7'?(r[8]||0)>7:treoPl(r)===f);
+  $('#tqd-note').textContent='Kilomet = cột "Km Đi Được" TMS của từng vận đơn giao thành công (1025 từ report 319, SCDV / 1 Đổi 1 1184 / BHMR 1094 từ 3268), ngày tính = ngày hoàn tất; Km TB / đơn = km ÷ số đơn có km (đơn TMS không ghi km thì không tính vào trung bình – SCDV hiện TMS ít ghi km). Jobcard 1 Đổi 1 / BHMR tách riêng theo ngày đóng jobcard, KPI xong ≤ 3 ngày ≥ 98% như mục Kết quả đơn. Đơn treo không đổi theo kỳ xem: vận đơn TMS đã qua ngày hẹn mà chưa giao thành công, chưa hủy (319 + 3268 xuất gần nhất) và jobcard chưa hoàn tất của đơn thợ Cẩm Lệ đi (4182 máy tồn chưa hoàn tất, ghép theo mã vận đơn / mã jobcard, + jobcard 1 Đổi 1 – BHMR chưa đóng); không tính vận đơn 1025 không có thông tin (đơn hủy), job 1025 chuyển hãng (máy đang ở hãng) và job đổi trả tại nhà; số ngày treo tính từ giờ hẹn giao / giờ tạo jobcard đến giờ xuất data.'}
+const TQF_L=[['all','Tất cả'],['vd','Vận đơn TMS'],['jc','Jobcard'],['ch','Chờ hãng'],['dt','Đổi trả tại nhà'],['sc','SCDV'],['g','1 Đổi 1 / BHMR'],['d7','Quá 7 ngày']];
+const tqFit=(r,f)=>f==='all'||(f==='d7'?(r[8]||0)>7:f==='jc'?!!r[0]:treoPl(r)===f);
 function donTreoList(){const T=D.treo,R=treoRows();if(!T){$('#tqd-dsw').hidden=true;return}$('#tqd-dsw').hidden=false;
   if(!R.some(r=>tqFit(r,TQF)))TQF='all';
   $('#tqd-f').innerHTML=TQF_L.map(([k,l])=>{const n=R.filter(r=>tqFit(r,k)).length;return n||k==='all'?`<button data-f="${k}" aria-pressed="${TQF===k}">${l} ${nf(n)}</button>`:''}).join('');
   const rs=R.filter(r=>tqFit(r,TQF)),H=['#','Nhóm','Nhân viên','Loại đơn','Phân loại / trạng thái','Mã vận đơn','Mã jobcard','Kho đang giữ','Hẹn giao / tạo JC','Số ngày treo','Sản phẩm','Ghi chú'];
-  $('#tqd-dss').textContent=`Danh sách đơn treo (${nf(R.length)}: ${nf(R.filter(r=>!r[0]).length)} vận đơn + ${nf(R.filter(r=>r[0]).length)} jobcard) – vận đơn trước, lâu nhất trước`;
+  $('#tqd-dss').textContent=`Chi tiết đơn treo · ${nf(R.length)} đơn (${nf(R.filter(r=>!r[0]).length)} vận đơn + ${nf(R.filter(r=>r[0]).length)} jobcard) – vận đơn trước, lâu nhất trước`;
   const td=(j,v,cls)=>`<td data-l="${esc(H[j])}"${cls?` class="${cls}"`:''}>${v}</td>`;
   $('#tqd-ds').innerHTML=rs.length?`<thead><tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rs.map((r,i)=>`<tr>${td(0,i+1)}${td(1,r[0]?'Jobcard':'Vận đơn TMS')}${td(2,r[1]?esc(nm(r[1]))+'<small> '+esc(r[1])+'</small>':'Chưa gán thợ')}${td(3,esc(r[2]))}${td(4,esc(r[3]))}${td(5,esc(r[4]||'–'))}${td(6,esc(r[5]||'–'))}${td(7,esc(r[6]||'–'))}${td(8,esc(r[7]||'–'))}${td(9,`<b>${r[8]==null?'–':nf(r[8],1)}</b>`,(r[8]||0)>7?'d7':(r[8]||0)>3?'d3':'')}${td(10,esc(r[9]||'–'))}${td(11,esc(r[10]||''))}</tr>`).join('')}</tbody>`:'<tbody><tr><td>Không có đơn treo.</td></tr></tbody>'}
 document.addEventListener('click',e=>{const b=e.target.closest('#tqd-f button');if(!b)return;TQF=b.dataset.f;donTreoList()});
+document.addEventListener('click',e=>{const k=e.target.closest('#tqd-cards .k');if(!k)return;const i=[...k.parentNode.children].indexOf(k);if(i<3)return;TQF=i===3?'vd':'jc';donTreoList();const t=$('#tqd-dsw');if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(root).getPropertyValue('--barH'))||0)-10,behavior:'smooth'})});
 const MXG=[['CHẤT LƯỢNG',['sao','tc','dh','doi','hinh','tgxl','tn','tp','s5']],['CAM KẾT & PHÁT TRIỂN',['ck','sct','gtv']],['SẢN LƯỢNG & DOANH THU',['slb','sls','dt']]];
 function matrix(){const P=period();let nv=D.nv.map(x=>x[0]);const kn=c=>kpis(c,P);
   if(sortBy==='dat')nv.sort((a,b)=>nOk(kn(b))-nOk(kn(a))||(kn(b).dt.v-kn(a).dt.v));
