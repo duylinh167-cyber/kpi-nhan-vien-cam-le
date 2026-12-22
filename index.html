@@ -196,10 +196,10 @@ table{border-collapse:separate;border-spacing:0;width:100%}
   </div>
   <div class="card sec kqs tqd" id="tq-don"><h2 class="kqt">ĐƠN THEO LOẠI · KILOMET · ĐƠN TREO <small id="tqd-sub"></small></h2>
     <div class="kqh" id="tqd-cards"></div>
-    <h3 class="kqd">Theo loại đơn</h3>
-    <div class="scroll"><table class="vt kq" id="tqd-loai"></table></div>
     <h3 class="kqd">Từng nhân viên <small id="tqd-nv-sub"></small></h3>
     <div class="scroll"><table class="vt kq" id="tqd-nv"></table></div>
+    <h3 class="kqd">Theo loại đơn</h3>
+    <div class="scroll"><table class="vt kq" id="tqd-loai"></table></div>
     <details class="jcds" id="tqd-dsw"><summary id="tqd-dss">Danh sách đơn treo</summary>
       <div class="seg tqf" id="tqd-f"></div>
       <div class="scroll"><table class="lt stack" id="tqd-ds"></table></div></details>
@@ -1390,23 +1390,23 @@ function buildBook(){const P=period(),B=Book(),now=new Date(),pad=v=>String(v).p
   // 1b. ĐƠN THEO LOẠI · KILOMET · ĐƠN TREO (anh Thu 22/12/2026)
   {const rows=[],m=top(rows,'ĐƠN THEO LOẠI · KILOMET · ĐƠN TREO',12),s=sumRaw('KHO',P.a,P.b),R=treoRows(),sN={f:'#,##0',h:'center'},sK={f:'#,##0.0',h:'center'};
    const jcT=g=>jcStat(jcRows(P).filter(r=>r[2]===g));
-   rows.push([{v:'1. THEO LOẠI ĐƠN',s:sSec}]);rows.push(['#','Loại đơn','Đơn đã đi','Km đi được','Đơn có km','Km TB / đơn','Jobcard đóng trong kỳ','Tỷ lệ (SCDV đúng cam kết · 1Đ1 / BHMR xong ≤ 3 ngày)','Vận đơn treo','Jobcard treo'].map(v=>({v,s:sH})));
-   TQL.forEach(([k,lab,sl,kk,kn],i)=>{const rr=R.filter(r=>r[2]===k);let jn=null,jr=null;
-     if(k==='SCDV'){jn=s.SCJC;jr=s.SCJC?s.SCOK/s.SCJC:null}else if(k==='1 Đổi 1'||k==='BHMR'){const S_=jcT(k==='BHMR'?1:0);jn=S_.n;jr=S_.p3}
-     rows.push([{v:i+1,s:sC},{v:lab,s:sTB},{v:s[sl]||0,s:sN},kk?{v:Math.round(s[kk]*10)/10,s:sK}:{v:'–',s:sC},kn?{v:s[kn],s:sN}:{v:'–',s:sC},kn&&s[kn]?{v:s[kk]/s[kn],s:sK}:{v:'–',s:sC},jn==null?{v:'–',s:sC}:{v:jn,s:sN},jr==null?{v:'–',s:sC}:{v:jr,s:st(jr>=JC3-1e-12?'dat':'do',{f:'0.0%'})},{v:rr.filter(r=>!r[0]).length,s:sN},{v:rr.filter(r=>r[0]).length,s:sN}])});
-   const K=kmOf(s),C=treoCnt(R);rows.push([{v:'',s:sKho},{v:'TỔNG',s:sKho},{v:s.SLBH,s:Object.assign({},sKho,sN)},{v:Math.round(K.km*10)/10,s:Object.assign({},sKho,sK)},{v:K.n,s:Object.assign({},sKho,sN)},K.n?{v:K.km/K.n,s:Object.assign({},sKho,sK)}:{v:'–',s:sKho},{v:'',s:sKho},{v:'',s:sKho},{v:C.vd,s:Object.assign({},sKho,sN)},{v:C.jc,s:Object.assign({},sKho,sN)}]);
-   rows.push([],[{v:'2. TỪNG NHÂN VIÊN',s:sSec}]);const h2=rows.length;
+   rows.push([{v:'1. TỪNG NHÂN VIÊN',s:sSec}]);const h2=rows.length;
    rows.push(['#','Mã NV','Họ tên','Tổng đơn','BH 1025','SCDV','1 Đổi 1','BHMR','Km đi được','Km TB / đơn','Vận đơn treo','Jobcard treo','Jobcard chờ hãng','Jobcard đổi trả','Jobcard SCDV','Treo > 7 ngày'].map(v=>({v,s:sH})));
    const ord=D.nv.map(x=>x[0]).sort((a,b)=>sumRaw(b,P.a,P.b).SLBH-sumRaw(a,P.a,P.b).SLBH);
    ['KHO',...ord,...(R.some(r=>!r[1])?['KHAC']:[])].forEach((c,i)=>{const x=c==='KHAC'?null:(c==='KHO'?s:sumRaw(c,P.a,P.b)),k=x?kmOf(x):{km:0,n:0},cc=treoCnt(R.filter(r=>c==='KHO'||(c==='KHAC'?!r[1]:r[1]===c))),ss=c==='KHO'?sKho:sT,n_=v=>({v,s:Object.assign({},ss,sN)});
      rows.push([{v:c==='KHO'||c==='KHAC'?'':i,s:ss},{v:c==='KHO'?'33273':c==='KHAC'?'':c,s:ss},{v:c==='KHO'?'Tổng kho Cẩm Lệ':c==='KHAC'?'Chưa gán thợ':nm(c),s:c==='KHO'?sKho:sTB},
        ...(x?[n_(x.SLBH),n_(x.SL1025),n_(x.SLSC),n_(x.SL1D1),n_(x.SLBM),{v:Math.round(k.km*10)/10,s:Object.assign({},ss,sK)},k.n?{v:k.km/k.n,s:Object.assign({},ss,sK)}:{v:'–',s:ss}]:Array(7).fill({v:'–',s:ss})),
        n_(cc.vd),n_(cc.jc),n_(cc.ch),n_(cc.dt),n_(cc.sc),{v:cc.d7,s:cc.d7?st('do',{f:'#,##0'}):Object.assign({},ss,sN)}])});
+   rows.push([],[{v:'2. THEO LOẠI ĐƠN',s:sSec}]);const h3=rows.length;rows.push(['#','Loại đơn','Đơn đã đi','Km đi được','Đơn có km','Km TB / đơn','Jobcard đóng trong kỳ','Tỷ lệ (SCDV đúng cam kết · 1Đ1 / BHMR xong ≤ 3 ngày)','Vận đơn treo','Jobcard treo'].map(v=>({v,s:sH})));
+   TQL.forEach(([k,lab,sl,kk,kn],i)=>{const rr=R.filter(r=>r[2]===k);let jn=null,jr=null;
+     if(k==='SCDV'){jn=s.SCJC;jr=s.SCJC?s.SCOK/s.SCJC:null}else if(k==='1 Đổi 1'||k==='BHMR'){const S_=jcT(k==='BHMR'?1:0);jn=S_.n;jr=S_.p3}
+     rows.push([{v:i+1,s:sC},{v:lab,s:sTB},{v:s[sl]||0,s:sN},kk?{v:Math.round(s[kk]*10)/10,s:sK}:{v:'–',s:sC},kn?{v:s[kn],s:sN}:{v:'–',s:sC},kn&&s[kn]?{v:s[kk]/s[kn],s:sK}:{v:'–',s:sC},jn==null?{v:'–',s:sC}:{v:jn,s:sN},jr==null?{v:'–',s:sC}:{v:jr,s:st(jr>=JC3-1e-12?'dat':'do',{f:'0.0%'})},{v:rr.filter(r=>!r[0]).length,s:sN},{v:rr.filter(r=>r[0]).length,s:sN}])});
+   const K=kmOf(s),C=treoCnt(R);rows.push([{v:'',s:sKho},{v:'TỔNG',s:sKho},{v:s.SLBH,s:Object.assign({},sKho,sN)},{v:Math.round(K.km*10)/10,s:Object.assign({},sKho,sK)},{v:K.n,s:Object.assign({},sKho,sN)},K.n?{v:K.km/K.n,s:Object.assign({},sKho,sK)}:{v:'–',s:sKho},{v:'',s:sKho},{v:'',s:sKho},{v:C.vd,s:Object.assign({},sKho,sN)},{v:C.jc,s:Object.assign({},sKho,sN)}]);
    rows.push([],[{v:'3. DANH SÁCH ĐƠN TREO – ảnh chụp lúc xuất data'+(D.treo?' ('+treoAsof()+')':' (chưa có data)'),s:sSec}]);
    rows.push(['#','Nhóm','Mã NV','Họ tên','Loại đơn','Phân loại / trạng thái','Mã vận đơn','Mã jobcard','Kho đang giữ','Hẹn giao / tạo JC','Số ngày treo','Sản phẩm','Ghi chú','Nguồn'].map(v=>({v,s:sH})));
    R.forEach((r,i)=>rows.push([{v:i+1,s:sC},{v:r[0]?'Jobcard':'Vận đơn TMS',s:sT},{v:r[1]||'',s:sT},{v:r[1]?nm(r[1]):'Chưa gán thợ',s:sT},{v:r[2],s:sT},{v:r[3],s:sT},{v:r[4]||'',s:sT},{v:r[5]||'',s:sT},{v:r[6]||'',s:sT},{v:r[7]||'',s:sT},r[8]==null?{v:'–',s:sC}:{v:r[8],s:(r[8]>7?st('do',{f:'0.0'}):{f:'0.0',h:'center'})},{v:r[9]||'',s:sT},{v:r[10]||'',s:sT},{v:r[11]||'',s:sT}]));
    rows.push([],[{v:'Km = "Km Đi Được" TMS từng vận đơn giao thành công (319 cho 1025, 3268 cho SCDV / 1184 / 1094), ngày = ngày hoàn tất; Km TB / đơn = km ÷ đơn có km. Đơn treo: vận đơn quá ngày hẹn chưa giao thành công + jobcard chưa hoàn tất (4182) của đơn thợ Cẩm Lệ đi.',s:{i:1,c:'5B6B78',bd:0}}]);
-   B.add({name:'ĐƠN - KM - ĐƠN TREO',rows,cols:[5,22,16,16,11,26,17,21,26,17,12,34,28,12,12,12],merges:m,freeze:{r:4},head:4,ht:{5:42,[h2]:30}})}
+   B.add({name:'ĐƠN - KM - ĐƠN TREO',rows,cols:[5,22,16,16,11,26,17,21,26,17,12,34,28,12,12,12],merges:m,freeze:{r:4},head:4,ht:{[h2]:30,[h3]:42}})}
   // 2. TỪNG NHÂN VIÊN
   {const rows=[],plan=['sct','gtv','slb','sls','dt'],hd=['#','Mã NV','Họ tên','Số KPI đạt','Số KPI có số','TỔNG ĐƠN (full)',...DON_LOAI.map(x=>'Đơn '+x[1])];KP.forEach(p=>{hd.push(p.n);if(plan.includes(p.k))hd.push(p.s+' – % dự kiến')});hd.push('IMEI lặp lại 30 ngày','IMEI lặp / đơn BH xong');
    const m=top(rows,'KPI TỪNG NHÂN VIÊN – BẢNG MÀU ĐẠT / CHƯA ĐẠT',hd.length);rows.push(hd.map(v=>({v,s:sH})));
