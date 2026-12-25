@@ -917,7 +917,7 @@ function donTreoList(){const T=D.treo,R=treoRows();if(!T){$('#tqd-dsw').hidden=t
   if(!R.some(r=>tqFit(r,TQF)))TQF='all';
   $('#tqd-f').innerHTML=TQF_L.map(([k,l])=>{const n=R.filter(r=>tqFit(r,k)).length;return n||k==='all'?`<button data-f="${k}" aria-pressed="${TQF===k}">${l} ${nf(n)}</button>`:''}).join('');
   const rs=R.filter(r=>tqFit(r,TQF)),H=['#','Nhóm','Nhân viên','Loại đơn','Phân loại / trạng thái','Mã vận đơn','Mã jobcard','Kho đang giữ','Hẹn giao / tạo JC','Số ngày treo','Sản phẩm','Ghi chú'];
-  $('#tqd-dss').textContent=`Chi tiết đơn treo · ${nf(R.length)} đơn (${nf(R.filter(r=>!r[0]).length)} vận đơn + ${nf(R.filter(r=>r[0]).length)} jobcard) – vận đơn trước, lâu nhất trước`;
+  $('#tqd-dss').textContent=`Chi tiết đơn treo · ${nf(R.length)} đơn (${nf(R.filter(r=>!r[0]).length)} vận đơn + ${nf(R.filter(r=>r[0]).length)} jobcard) – đơn treo dưới 2 ngày không tính · vận đơn trước, lâu nhất trước`;
   const td=(j,v,cls)=>`<td data-l="${esc(H[j])}"${cls?` class="${cls}"`:''}>${v}</td>`;
   $('#tqd-ds').innerHTML=rs.length?`<thead><tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rs.map((r,i)=>`<tr>${td(0,i+1)}${td(1,r[0]?'Jobcard':'Vận đơn TMS')}${td(2,r[1]?esc(nm(r[1]))+'<small> '+esc(r[1])+'</small>':'Chưa gán thợ')}${td(3,esc(r[2]))}${td(4,esc(r[3]))}${td(5,esc(r[4]||'–'))}${td(6,esc(r[5]||'–'))}${td(7,esc(r[6]||'–'))}${td(8,esc(r[7]||'–'))}${td(9,`<b>${r[8]==null?'–':nf(r[8],1)}</b>`,(r[8]||0)>7?'d7':(r[8]||0)>3?'d3':'')}${td(10,esc(r[9]||'–'))}${td(11,esc(r[10]||''))}</tr>`).join('')}</tbody>`:'<tbody><tr><td>Không có đơn treo.</td></tr></tbody>'}
 document.addEventListener('click',e=>{const b=e.target.closest('#tqd-f button');if(!b)return;TQF=b.dataset.f;donTreoList()});
