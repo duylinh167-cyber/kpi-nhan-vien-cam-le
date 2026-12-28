@@ -560,11 +560,45 @@ table.tkx{width:100%;border-collapse:separate;border-spacing:0}
 #cv .role{overflow:clip}
 #cv .role header{position:sticky;top:calc(var(--barH,0px) + 6px);z-index:5;border-radius:18px 18px 0 0;box-shadow:inset 0 -10px 22px rgba(8,46,76,.28),0 -8px 0 2px var(--plane),0 6px 16px rgba(11,61,145,.20)}
 .mx thead tr.mxg th.g3{background:#8E6CD8}.mx thead tr.mxk th.g3{min-width:72px}.mx thead tr.mxk th.g3{box-shadow:inset 0 3px 0 #8E6CD8}
+/* bộ slide PowerPoint công việc 2027 – slide trên, bảng Excel dưới (anh Thu 28/12/2026) */
+.tksl{padding:14px 16px 16px;margin-bottom:14px}
+.tksl-h{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-bottom:12px}
+.tksl-h h3{margin:0;font-size:15px;font-weight:800;color:var(--navy);letter-spacing:.4px}
+.tksl-h span{color:var(--mut);font-size:12.5px}
+.tksl-dl{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:#174264;color:#fff;font-weight:800;font-size:13px;text-decoration:none;box-shadow:0 3px 10px rgba(23,66,100,.25)}
+.tksl-dl:hover{background:#0B3D91}.tksl-dl svg{width:16px;height:16px}
+.tksl-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tksl-i{all:unset;box-sizing:border-box;cursor:zoom-in;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:light-dark(#fff,#13273A);border:1px solid var(--hair);box-shadow:0 4px 14px rgba(23,66,100,.14);transition:transform .15s ease,box-shadow .15s ease}
+.tksl-i:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(23,66,100,.22)}
+.tksl-i:focus-visible{outline:3px solid #2E9FD6;outline-offset:2px}
+.tksl-i img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#fff}
+.tksl-i span{display:flex;align-items:flex-start;gap:8px;padding:9px 11px;font-size:13px;font-weight:700;color:var(--navy);line-height:1.35}
+.tksl-i span i{flex:none;font-style:normal;width:22px;height:22px;border-radius:7px;background:#174264;color:#fff;display:grid;place-items:center;font-size:12px}
+@media(max-width:700px){.tksl-g{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.tksl-i{scroll-snap-align:start}.tksl-dl{margin-left:0}}
+#tk-lb{border:0;padding:12px;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:rgba(6,22,36,.94);color:#fff}
+#tk-lb[open]{display:flex;flex-direction:column;gap:8px}
+#tk-lb::backdrop{background:rgba(6,22,36,.6)}
+.lb-top{display:flex;align-items:center;gap:12px;padding:2px 4px}
+.lb-top b{font-size:15px;letter-spacing:.3px}.lb-top span{color:#9FC3DD;font-size:13px;white-space:nowrap}
+.lb-top .lb-hint{margin-left:auto}
+.lb-x{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.12)}
+.lb-x:hover{background:rgba(255,255,255,.25)}
+.lb-img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:8px}
+.lb-sc{flex:1;min-width:0;height:100%;overflow:auto;display:flex;align-items:center;justify-content:center}
+.lb-sc img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:8px;cursor:zoom-in;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lb-sc.z{display:block}.lb-sc.z img{max-width:none;max-height:none;width:1600px;cursor:zoom-out}
+.lb-nav{all:unset;cursor:pointer;flex:none;width:44px;height:64px;border-radius:12px;display:grid;place-items:center;font-size:34px;background:rgba(255,255,255,.12)}
+.lb-nav:hover{background:rgba(255,255,255,.25)}
+@media(max-width:700px){.lb-nav{width:34px;height:52px;font-size:28px}.lb-top .lb-hint{display:none}.lb-top b{font-size:13px}}
+@media print{#tk-lb{display:none}}
 </style>
 <section id="v-trien-khai" hidden>
+  <div class="card tksl" id="tk-sl" hidden></div>
   <div class="tkpin"><div class="tkh"><h2 id="tk-h">CÔNG VIỆC 2027</h2><p id="tk-p"></p><span id="tk-s"></span></div>
   <div class="tkt" id="tk-tabs" role="tablist" aria-label="Các phần công việc 2027"></div></div>
   <div class="card" id="tk-body"></div>
+  <dialog id="tk-lb" aria-label="Xem slide công việc 2027"><div class="lb-top"><b id="tk-lb-t"></b><span id="tk-lb-n"></span><span class="lb-hint">← → chuyển slide · bấm vào hình để phóng to</span><button type="button" class="lb-x" data-lb="x" aria-label="Đóng">×</button></div>
+    <div class="lb-img"><button type="button" class="lb-nav" data-lb="-1" aria-label="Slide trước">‹</button><div class="lb-sc" id="tk-lb-sc"><img id="tk-lb-i" alt=""></div><button type="button" class="lb-nav" data-lb="1" aria-label="Slide sau">›</button></div></dialog>
 </section>
 
 <section id="v-cach-tinh" hidden>
@@ -1278,8 +1312,25 @@ function defs(){const K=kpis('KHO',period());$('#def tbody').innerHTML=KP.map(p=
 // ---- TRIỂN KHAI CÔNG VIỆC 2027 (anh Thu 21/12/2026): file 3 sheet trong DATA/14, mỗi sheet 1 phần, xếp 1 → 2 → 3 từ trái qua phải
 let TKI=0;
 const tkLines=t=>String(t||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<span class="ln">${esc(x)}</span>`).join('');
-function trienKhai(){const K=D.tk27;
-  if(!K||!K.parts||!K.parts.length){$('#tk-tabs').innerHTML='';$('#tk-p').textContent='';$('#tk-s').textContent='';$('#tk-body').innerHTML='<p class="empty">Chưa có file công việc 2027 – để file Excel vào thư mục DATA/14 - Triển khai công việc 2027 rồi cập nhật web.</p>';return}
+// bộ slide PowerPoint (anh Thu 28/12/2026): ảnh từng slide + nút tải file, bấm slide xem lớn
+let TKS=0;
+function tkSlides(K){const el=$('#tk-sl'),sl=K&&K.slides;if(!sl||!sl.anh||!sl.anh.length){el.hidden=true;el.innerHTML='';el.dataset.k='';return}
+  el.hidden=false;const key=sl.file+'|'+sl.anh.length;if(el.dataset.k===key)return;el.dataset.k=key;
+  el.innerHTML=`<div class="tksl-h"><h3>BỘ SLIDE TRIỂN KHAI 2027</h3><span>${sl.anh.length} slide · bấm vào slide để xem lớn</span><a class="tksl-dl" href="${esc(sl.tai)}" download="${esc(sl.file||'CONG VIEC 2027.pptx')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Tải file PowerPoint</a></div>`+
+    `<div class="tksl-g">${sl.anh.map((a,i)=>`<button type="button" class="tksl-i" data-i="${i}" aria-label="Xem lớn slide ${i+1}"><img src="${esc(a)}" alt="Slide ${i+1}: ${esc(sl.ten[i]||'')}" loading="lazy" decoding="async"><span><i>${i+1}</i>${esc(sl.ten[i]||'')}</span></button>`).join('')}</div>`}
+function tkLb(i){const sl=D.tk27&&D.tk27.slides;if(!sl||!sl.anh.length)return;const n=sl.anh.length;TKS=((i%n)+n)%n;
+  $('#tk-lb-sc').classList.remove('z');$('#tk-lb-i').src=sl.anh[TKS];$('#tk-lb-i').alt='Slide '+(TKS+1)+': '+(sl.ten[TKS]||'');
+  $('#tk-lb-t').textContent=sl.ten[TKS]||'';$('#tk-lb-n').textContent=(TKS+1)+' / '+n;const d=$('#tk-lb');if(!d.open)d.showModal()}
+document.addEventListener('click',e=>{const t=e.target.closest('.tksl-i');if(t){tkLb(+t.dataset.i);return}
+  const d=$('#tk-lb');if(!d||!d.open)return;const b=e.target.closest('[data-lb]');
+  if(b){if(b.dataset.lb==='x')d.close();else tkLb(TKS+(+b.dataset.lb));return}
+  if(e.target.id==='tk-lb-i'){$('#tk-lb-sc').classList.toggle('z');return}
+  if(e.target===d||e.target.classList.contains('lb-sc')||e.target.classList.contains('lb-img'))d.close()});
+document.addEventListener('keydown',e=>{const d=$('#tk-lb');if(!d||!d.open)return;if(e.key==='ArrowRight'){e.preventDefault();tkLb(TKS+1)}else if(e.key==='ArrowLeft'){e.preventDefault();tkLb(TKS-1)}});
+{let x0=null;const d=$('#tk-lb');if(d){d.addEventListener('touchstart',e=>{x0=e.touches.length===1&&!$('#tk-lb-sc').classList.contains('z')?e.touches[0].clientX:null},{passive:true});
+  d.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)tkLb(TKS+(dx<0?1:-1))},{passive:true})}}
+function trienKhai(){const K=D.tk27;tkSlides(K);
+  if(!K||!K.parts||!K.parts.length){$('#tk-tabs').innerHTML='';$('#tk-p').textContent='';$('#tk-s').textContent='';$('#tk-body').innerHTML='<p class="empty">Chưa có phần chi tiết công việc 2027 – để file Excel vào thư mục DATA/14 - Triển khai công việc 2027 rồi cập nhật web.</p>';return}
   if(TKI>=K.parts.length)TKI=0;const X=K.parts[TKI];
   $('#tk-tabs').innerHTML=K.parts.map((x,i)=>`<button type="button" role="tab" data-i="${i}" aria-selected="${i===TKI}"><i>${x.so}</i>${esc(x.ten)}</button>`).join('');
   $('#tk-h').textContent=X.tieu_de[0]||'CÔNG VIỆC 2027';$('#tk-p').textContent=X.tieu_de[1]||'';$('#tk-s').textContent=X.tieu_de.slice(2).join(' · ');
@@ -1287,7 +1338,7 @@ function trienKhai(){const K=D.tk27;
   const td=(v,j)=>`<td class="${j===iNo?'no':j===iTc?'tc':j===iMt?'mt':''}" data-l="${esc(X.cols[j]||'')}">${tkLines(v)}</td>`;
   $('#tk-body').innerHTML=X.khoi.map(k=>`<div class="tkd">${k.h?`<h3>${esc(k.h)}</h3>`:''}<ol>${k.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')+
     (nc?`<div class="scroll"><table class="tkx${yt?' yt':''}"><thead><tr>${X.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${X.rows.map(r=>r.nhom!=null?`<tr class="nh"><td colspan="${nc}">${esc(r.nhom)}</td></tr>`:`<tr>${r.o.map(td).join('')}</tr>`).join('')}</tbody></table></div>`:'')+
-    `<p class="foot">Nguồn: file "${esc(K.file)}" (thư mục DATA/14 - Triển khai công việc 2027) · phần ${X.so}/${K.parts.length}. Sửa nội dung trong file Excel rồi cập nhật web là trang tự đổi theo.</p>`}
+    `<p class="foot">Nguồn: file "${esc(K.file)}" (thư mục DATA/14 - Triển khai công việc 2027) · phần ${X.so}/${K.parts.length}${K.slides?` · bộ slide: file "${esc(K.slides.file)}"`:''}. Sửa nội dung trong file Excel / PowerPoint rồi cập nhật web là trang tự đổi theo.</p>`}
 function renderAll(){header();overview();cards();detail();rank();work();lich();vuotTroi();ketQua();doanhThuGoi();luuVideo();trienKhai();defs();requestAnimationFrame(()=>{fitTitle();barH();fitTables()});try{localStorage.setItem('kpicl_s',JSON.stringify(S))}catch(e){}}
 document.addEventListener('click',e=>{const a=e.target.closest('#vt-nav a');if(!a)return;e.preventDefault();const t=$('#vt-s'+a.dataset.vt);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 document.addEventListener('click',e=>{const b=e.target.closest('#tk-tabs button');if(!b)return;TKI=+b.dataset.i;trienKhai();const pin=$('.tkpin');if(pin&&pin.getBoundingClientRect().top<=parseFloat(getComputedStyle(root).getPropertyValue('--barH')||0)+10)scrollTo({top:$('#v-trien-khai').getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(root).getPropertyValue('--barH'))||0)-8})});
