@@ -311,6 +311,10 @@ table.cntb{width:100%;border-collapse:separate;border-spacing:0}
 @media(max-width:860px){.nl{flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:4px}.nl li{flex:none;width:210px}}
 .ph{background:linear-gradient(110deg,#174264,#2E9FD6 72%,#F2994A);color:#fff;border-radius:18px;padding:18px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .ph .av{width:60px;height:60px;font-size:24px;background:#fff;color:#174264}
+/* ảnh nhân viên nền trắng thay chữ viết tắt (anh Thu 31/12/2026) */
+.av.img{padding:0;overflow:hidden;background:#fff!important;text-shadow:none;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(6,40,66,.28)!important}
+.av.img img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.32);transform-origin:50% 30%}
+.nc .hd .av.img{width:56px;height:56px}.ph .av.img{width:72px;height:72px}
 .ph h2{font-size:clamp(20px,2.4vw,26px);font-weight:800;letter-spacing:-.3px;color:#fff}
 .ph p{opacity:.92;font-size:13.5px}
 .ph nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
@@ -856,6 +860,7 @@ const col=s=>({dat:'var(--ok)',gan:'#F0A202',do:'#D03B3B',na:'var(--na)'}[s]);
 let D=null,T=null,Y=0,CH=0,KEY={},S={p:'thang',m:1,w:1,d:1},cur=null,sortBy='dat',rkKey='sao',CACHE={};
 const nOk=k=>KP.filter(p=>k[p.k]&&k[p.k].s==='dat').length, nHas=k=>KP.filter(p=>k[p.k]&&k[p.k].s!=='na').length;
 const nm=c=>(D.nv.find(x=>x[0]===c)||[c,''])[1], ini=t=>{const w=String(t).trim().split(/\s+/);return (w[w.length-1]||'?')[0]};
+const avH=(c,t)=>{const u=D&&D.anh&&D.anh[c];return u?`<span class="av img"><img src="${esc(u)}" alt="Ảnh ${esc(t)}" loading="lazy" decoding="async"></span>`:`<span class="av">${esc(ini(t))}</span>`};   // ảnh nhân viên (D.anh) – không có thì chữ viết tắt
 const dim=m=>new Date(Y,m,0).getDate();
 const doyOf=(m,d)=>Math.round((Date.UTC(Y,m-1,d)-Date.UTC(Y,0,0))/864e5);
 const dOf=n=>{const t=new Date(Date.UTC(Y,0,n));return {m:t.getUTCMonth()+1,d:t.getUTCDate()}};
@@ -1030,7 +1035,7 @@ function cards(){const P=period();{const e=$('#cards-sub');if(e)e.textContent=P.
   $('#cards').innerHTML=D.nv.map(([c,t])=>{const k=kpis(c,P),key=CARD6.map(x=>x[0]),ok=nOk(k),has=nHas(k),r=has?ok/has:0,rs=!has?'na':r>=.8?'dat':r>=.5?'gan':'do';
     const bad=KP.filter(p=>!key.includes(p.k)&&['do','gan'].includes(k[p.k].s)).sort((a,b)=>(k[a.k].s==='do'?0:1)-(k[b.k].s==='do'?0:1)),sh=bad.slice(0,2),vt=vtNV(c);
     return `<article class="nc" data-c="${esc(c)}">
-    <header class="hd"><span class="av">${esc(ini(t))}</span><div class="who"><b>${esc(t)}</b><span>${esc(c)} · BH tại nhà</span></div>
+    <header class="hd">${avH(c,t)}<div class="who"><b>${esc(t)}</b><span>${esc(c)} · BH tại nhà</span></div>
       <div class="rg s-${rs}" style="--p:${Math.round(r*100)}" title="Đạt ${ok}/${has} chỉ số KPI"><span><b>${ok}</b>/${has}</span></div></header>
     <div class="k6"><div class="kh"><span>CHỈ SỐ</span><span>KỲ NÀY</span><span>KPI</span></div>${CARD6.map(([x,l,u])=>{const o=k[x];return `<div class="s-${o.s}"><span class="l">${esc(l)}</span><b style="color:${col(o.s)}">${fv(o)}${o.v==null?'':`<small>${u}</small>`}</b><span class="t">${esc(kpiNgan(x,o))}</span></div>`}).join('')}</div>
     ${donBar(k._s)}
@@ -1042,9 +1047,9 @@ const imeiLap=(c,P)=>{const cs=c==='KHO'?D.nv.map(x=>x[0]):[c];let n=0,b=0;cs.fo
 const lsOf=(c,L,P)=>((D.ls[c]||{})[L]||[]).filter(r=>r[0]>=P.a&&r[0]<=P.b);
 function detail(){const P=period();if(!cur||!D.nv.some(x=>x[0]===cur))cur=D.nv[0][0];
   const q=($('#q').value||'').toLowerCase();
-  $('#nl').innerHTML=D.nv.filter(([c,t])=>!q||c.includes(q)||t.toLowerCase().includes(q)).map(([c,t])=>{const k=kpis(c,P);return `<li><button data-c="${esc(c)}" aria-current="${c===cur}"><span class="av">${esc(ini(t))}</span><span><b>${esc(t)}</b><span>${esc(c)}</span></span><em>${nOk(k)}/${nHas(k)}</em></button></li>`}).join('');
+  $('#nl').innerHTML=D.nv.filter(([c,t])=>!q||c.includes(q)||t.toLowerCase().includes(q)).map(([c,t])=>{const k=kpis(c,P);return `<li><button data-c="${esc(c)}" aria-current="${c===cur}">${avH(c,t)}<span><b>${esc(t)}</b><span>${esc(c)}</span></span><em>${nOk(k)}/${nHas(k)}</em></button></li>`}).join('');
   const k=kpis(cur,P),t=nm(cur),i=D.nv.findIndex(x=>x[0]===cur),pv=D.nv[(i-1+D.nv.length)%D.nv.length],nx=D.nv[(i+1)%D.nv.length];
-  $('#ph').innerHTML=`<span class="av">${esc(ini(t))}</span><div><h2>${esc(t)}</h2><p>${esc(cur)} · Nhân viên BH tại nhà · ${esc(P.lab)} · đạt ${nOk(k)}/${nHas(k)} KPI · ${nf(k._s.SLBH)} đơn (tổng full)${(v=>v?' · '+esc(vtLab(v))+(v.k==='vt'?' · VƯỢT TRỘI':''):'')(vtNV(cur))}</p></div><nav><button data-c="${esc(pv[0])}">‹ ${esc(pv[1])}</button><button data-c="${esc(nx[0])}">${esc(nx[1])} ›</button></nav>`;
+  $('#ph').innerHTML=`${avH(cur,t)}<div><h2>${esc(t)}</h2><p>${esc(cur)} · Nhân viên BH tại nhà · ${esc(P.lab)} · đạt ${nOk(k)}/${nHas(k)} KPI · ${nf(k._s.SLBH)} đơn (tổng full)${(v=>v?' · '+esc(vtLab(v))+(v.k==='vt'?' · VƯỢT TRỘI':''):'')(vtNV(cur))}</p></div><nav><button data-c="${esc(pv[0])}">‹ ${esc(pv[1])}</button><button data-c="${esc(nx[0])}">${esc(nx[1])} ›</button></nav>`;
   $('#tiles').innerHTML=KP.map(p=>{const o=k[p.k];return `<div class="ti s-${o.s}"><span class="l">${esc(p.n.toUpperCase())}</span><span class="v" style="color:${col(o.s)}">${fv(o)}</span><span class="t">KPI ${esc(o.t)}</span><span class="d">${esc(o.d)}</span><span><span class="pill ${o.s}">${ST[o.s]}</span></span></div>`}).join('')+(o=>`<div class="ti s-${o.n?'do':'dat'}"><span class="l">IMEI LẶP LẠI 30 NGÀY</span><span class="v" style="color:${col(o.n?'do':'dat')}">${nf(o.n)}</span><span class="t">theo dõi: 0 lần · không tính vào KPI đạt</span><span class="d">${o.b?pc(o.r,1)+' trên '+nf(o.b)+' đơn bảo hành xong':'chưa có đơn bảo hành xong'} – danh sách J bên dưới</span><span><span class="pill ${o.n?'do':'dat'}">${o.n?'CÓ MÁY LẶP LẠI':'✓ KHÔNG LẶP'}</span></span></div>`)(imeiLap(cur,P));
   const G=['Bên trong','BH ủy quyền','Gói 1Đ1 + BHMR','Sửa chữa DV'],pa=k.dt.parts,tp=k.dt.tparts,tdx=P.p==='luyke'?(k.dt.tm?((k.dt.v/(k.dt.dk||1e-9))/k.dt.tm):0):P.td;
   $('#dt-sub').textContent=`thực hiện / target ${P.lab.toLowerCase()}`;
