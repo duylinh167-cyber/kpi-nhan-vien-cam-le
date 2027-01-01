@@ -818,8 +818,11 @@ table.tkx{width:100%;border-collapse:separate;border-spacing:0}
 #mx td{padding:1px 4px;line-height:1.1}
 #mx td small{display:inline;margin-left:3px;font-size:11px;line-height:1;opacity:.75}
 #mx .av.sm{width:20px;height:20px}
+/* ảnh nhân viên trong bảng chỉ số (anh Thu 02/01/2027) */
+.av.img.sm,.mx .av.img.sm,#mx .av.img.sm{width:32px;height:32px}
 #mx thead tr.mxk th{padding:3px 3px;line-height:1.14}
 #mx thead tr.mxk th small{margin-top:1px}
+#mx.x18 td{padding:1px 2px}#mx.x18 td small{display:block;margin:0;font-size:9.5px}#mx.x18 thead tr.mxk th{min-width:46px;max-width:78px;padding:3px 2px}
 </style>
 <p id="pfoot"></p>
 </main>
@@ -843,12 +846,15 @@ const KP=[
  {k:'tc',n:'Tỷ lệ tiếp cận',s:'Tiếp cận',up:1,how:'Khách đã đánh giá ÷ notifi đã gửi (đơn bảo hành xong)',src:'File tiếp cận Đà Nẵng'},
  {k:'dh',n:'Đúng hẹn',s:'Đúng hẹn',up:1,how:'1 − đơn trễ (khách không xác nhận đổi giờ) ÷ tổng đơn',src:'4074 lịch sử hẹn giao'},
  {k:'doi',n:'Đổi giờ hẹn',s:'Đổi giờ',up:0,how:'Đơn thợ đổi giờ (THỢ ĐMX ĐỔI / CẢ 2 ĐỔI) ÷ tổng đơn · có đơn khách không xác nhận = chưa đạt',src:'4074'},
- {k:'hinh',n:'Chụp hình đến nhà sai',s:'Chụp sai',up:0,how:'Đơn BH tại nhà 1025 có giờ chụp hình "đến nhà" sát giờ hoàn tất (dưới ngưỡng phút) ÷ đơn 1025 · QLDV duyệt đơn ngắn đúng thực tế thì không tính',src:'4074'},
+ {k:'hinh',n:'Chụp hình đến nhà sai',s:'Chụp sai',up:0,how:'Đơn BH tại nhà 1025 có giờ chụp hình "đến nhà" sát giờ hoàn tất (dưới ngưỡng phút; từ tháng 1/2027 tính cả đơn trên 90 phút) ÷ đơn 1025 · QLDV duyệt đơn ngắn đúng thực tế thì không tính',src:'4074'},
  {k:'tgxl',n:'Thời gian xử lý TB',s:'TG xử lý',up:0,how:'Trung bình phút từ chụp hình đến nhà → hoàn tất, đơn 1025 hợp lệ (bỏ đơn chụp sai và đơn quá 240 phút)',src:'4074'},
+ {k:'tgsc',n:'Thời gian đơn gói, SCDV',s:'TG gói/SC',up:0,moi:1,how:'Trung bình phút từ chụp hình đến nhà → hoàn tất của đơn SCDV, 1 Đổi 1 (1184), BHMR (1094); bỏ đơn quá 240 phút',src:'4074'},
  {k:'tn',n:'Tay nghề',s:'Tay nghề',up:1,how:'1 − (phiếu khách phản ánh tay nghề + lỗi xử lý dứt điểm 1 lần) ÷ tổng đơn',src:'CSKH 394 · BC lỗi tay nghề'},
  {k:'tp',n:'Không than phiền',s:'Than phiền',up:0,how:'Số phiếu góp ý / than phiền gán cho nhân viên',src:'CSKH 394'},
  {k:'s5',n:'Chuẩn 5S',s:'5S',up:1,how:'Điểm kiểm tra 5S tháng do QLDV nhập (lũy kế = bình quân các tháng) · tháng đã có số mà QLDV chưa chấm thì tính 10 điểm (chốt 19/12/2026)',src:'Sheet NHẬP THÁNG'},
  {k:'ck',n:'Cam kết xử lý gói + SCDV',s:'Cam kết',up:1,how:'Jobcard 1 Đổi 1, BHMR, SCDV xong đúng hạn ÷ jobcard xong',src:'BC chất lượng 1 Đổi 1 – BHMR · 3268'},
+ {k:'tlk',n:'Thay linh kiện SCDV',s:'Thay LK',up:1,moi:1,how:'Jobcard SCDV có vận đơn thay linh kiện 1195 hoàn tất ÷ jobcard SCDV đã có vận đơn hoàn tất · tính cho nhân viên đi đơn kiểm tra 1126',src:'3268'},
+ {k:'kps',n:'SCDV không có vận đơn thứ 2',s:'Không đơn 2',up:0,moi:1,how:'Jobcard SCDV kiểm tra 1126 xong mà không có đơn 1194, 1195, 1196, 1197 nào (không kể đơn hủy) ÷ jobcard SCDV đã có vận đơn hoàn tất',src:'3268'},
  {k:'sct',n:'Tạo đơn SCDV',s:'SCDV tạo',up:1,how:'Jobcard SCDV 1126 có Người tạo = mã nhân viên · KPI 15 đơn / tháng',src:'3268'},
  {k:'gtv',n:'Tư vấn gói BHMR + 1 Đổi 1',s:'Gói TV',up:1,how:'Gói có mã nhân viên ở người tạo / NV bán + gói QLDV ghi nhận · KPI 15 gói / tháng',src:'2034 · 4255'},
  {k:'slb',n:'Sản lượng đơn bảo hành (tổng full)',s:'Đơn BH',up:1,how:'Tổng FULL các đơn nhân viên đi (anh Thu chốt 20/12/2026) = đơn BH tại nhà 1025 + đơn SCDV + đơn 1 Đổi 1 (1184) + đơn BHMR (1094) + đơn BH ủy quyền (nhập tay) – không tính đơn SCDV nhân viên tự tạo và gói tư vấn – so với target của từng người (file kế hoạch)',src:'4074 · 3268 · NHẬP LIỆU · MỤC TIÊU'},
@@ -860,7 +866,7 @@ const col=s=>({dat:'var(--ok)',gan:'#F0A202',do:'#D03B3B',na:'var(--na)'}[s]);
 let D=null,T=null,Y=0,CH=0,KEY={},S={p:'thang',m:1,w:1,d:1},cur=null,sortBy='dat',rkKey='sao',CACHE={};
 const nOk=k=>KP.filter(p=>k[p.k]&&k[p.k].s==='dat').length, nHas=k=>KP.filter(p=>k[p.k]&&k[p.k].s!=='na').length;
 const nm=c=>(D.nv.find(x=>x[0]===c)||[c,''])[1], ini=t=>{const w=String(t).trim().split(/\s+/);return (w[w.length-1]||'?')[0]};
-const avH=(c,t)=>{const u=D&&D.anh&&D.anh[c];return u?`<span class="av img"><img src="${esc(u)}" alt="Ảnh ${esc(t)}" loading="lazy" decoding="async"></span>`:`<span class="av">${esc(ini(t))}</span>`};   // ảnh nhân viên (D.anh) – không có thì chữ viết tắt
+const avH=(c,t,cl='')=>{const u=D&&D.anh&&D.anh[c];return u?`<span class="av img ${cl}"><img src="${esc(u)}" alt="Ảnh ${esc(t)}" loading="lazy" decoding="async"></span>`:`<span class="av ${cl}">${esc(ini(t))}</span>`};   // ảnh nhân viên (D.anh) – không có thì chữ viết tắt
 const dim=m=>new Date(Y,m,0).getDate();
 const doyOf=(m,d)=>Math.round((Date.UTC(Y,m-1,d)-Date.UTC(Y,0,0))/864e5);
 const dOf=n=>{const t=new Date(Date.UTC(Y,0,n));return {m:t.getUTCMonth()+1,d:t.getUTCDate()}};
@@ -868,7 +874,7 @@ const ddmm=n=>{const x=dOf(n);return String(x.d).padStart(2,'0')+'/'+String(x.m)
 const CODES=()=>Object.keys(D.raw);
 // ---- cộng số thô
 function sumRaw(c,a,b){const o={};D.meta.keys.forEach(k=>o[k]=0);for(const cc of (c==='KHO'?CODES():[c])){const r=D.raw[cc]||{};for(const k in r){const n=+k;if(n>=a&&n<=b){const v=r[k];D.meta.keys.forEach((kk,i)=>o[kk]+=v[i])}}}return o}
-function sumDD(c,a,b){const o=[0,0,0,0,0,0,0,0];for(const cc of (c==='KHO'?Object.keys(D.dd):[c])){const r=D.dd[cc]||{};for(const k in r){const n=+k;if(n>=a&&n<=b)r[k].forEach((v,i)=>o[i]+=v)}}return o}
+function sumDD(c,a,b){const o=[0,0,0,0,0,0,0,0,0,0];for(const cc of (c==='KHO'?Object.keys(D.dd):[c])){const r=D.dd[cc]||{};for(const k in r){const n=+k;if(n>=a&&n<=b)r[k].forEach((v,i)=>o[i]+=v)}}return o}
 // ---- kỳ
 function mPer(m){const a=doyOf(m,1),b=doyOf(m,dim(m));return {a,b,m,td:CH<a?0:(Math.min(CH,b)-a+1)/(b-a+1)}}
 function period(){const p=S.p,m=S.m;
@@ -903,9 +909,15 @@ function kpis(c,P){
   const td=z[0]?z[1]/z[0]:null;
   put('doi',td,td==null?'na':(z[2]>0||td>T.DOI_DO)?'do':td>T.DOI_DAT?'gan':'dat',`≤ ${pc(T.DOI_DAT,1)} số đơn`,`${nf(z[1])} đơn thợ đổi giờ · ${nf(z[2])} đơn khách không xác nhận`,'p1');
   const ts=z[3]?z[4]/z[3]:null;
-  put('hinh',ts,ts==null?'na':ts>T.HINH_DO?'do':ts>T.HINH_DAT?'gan':'dat',`sai ≤ ${pc(T.HINH_DAT)} đơn BH`,`${nf(z[4])} / ${nf(z[3])} đơn BH chụp hình đến nhà lúc đã làm xong (dưới ${nf(T.HINH_PHUT)} phút)`,'p0');
+  put('hinh',ts,ts==null?'na':ts>T.HINH_DO?'do':ts>T.HINH_DAT?'gan':'dat',T.HINH_DAT?`sai ≤ ${pc(T.HINH_DAT)} đơn BH`:'0 đơn sai',`${nf(z[4])} / ${nf(z[3])} đơn BH chụp hình sai (dưới ${nf(T.HINH_PHUT)} phút${T.HINH_TREN<9999?' hoặc trên '+nf(T.HINH_TREN)+' phút':', lúc đã làm xong'})`,T.HINH_DAT?'p0':'p1');
   const tg=z[5]?z[6]/z[5]:null;
-  put('tgxl',tg,tg==null?'na':tg>T.TGXL_DO?'do':tg>T.TGXL_DAT?'gan':'dat',`≤ ${nf(T.TGXL_DAT)} phút / đơn`,`Tính trên ${nf(z[5])} đơn hợp lệ · ${nf(z[7])} đơn quá ${nf(T.TGXL_MAX)} phút không tính`,'n1');
+  put('tgxl',tg,tg==null?'na':tg>T.TGXL_DO?'do':tg>T.TGXL_DAT?'gan':'dat',`≤ ${nf(T.TGXL_DAT)} phút / đơn`,T.HINH_TREN<9999?`Tính trên ${nf(z[5])} đơn bảo hành hợp lệ, bỏ ${nf(z[4])} đơn chụp sai`:`Tính trên ${nf(z[5])} đơn hợp lệ · ${nf(z[7])} đơn quá ${nf(T.TGXL_MAX)} phút không tính`,'n1');
+  // KPI thêm từ tháng 1/2027 (anh Thu 01/01/2027, file MỤC TIÊU CÔNG VIỆC QLDV 2027)
+  const g2=z[8]?z[9]/z[8]:null,j=[0,0,0],SJ=D.sj||{};for(const cc of (kho?Object.keys(SJ):[c])){const r=SJ[cc]||{};for(const x in r)if(+x>=P.a&&+x<=P.b)r[x].forEach((v,i)=>j[i]+=v)}
+  const l2=j[0]?j[1]/j[0]:null,p2=j[0]?j[2]/j[0]:null;k._j=j;
+  put('tgsc',T.TGSC_DAT?g2:null,!T.TGSC_DAT||g2==null?'na':g2<=T.TGSC_DAT?'dat':'do',`≤ ${nf(T.TGSC_DAT)} phút / đơn`,`Tính trên ${nf(z[8])} đơn gói, SCDV`,'n1');
+  put('tlk',T.TLK_DAT?l2:null,!T.TLK_DAT||l2==null?'na':l2>=T.TLK_DAT-1e-12?'dat':'do',`≥ ${pc(T.TLK_DAT)} jobcard`,`${nf(j[1])} / ${nf(j[0])} jobcard SCDV có thay linh kiện`,'p1');
+  put('kps',T.KPS_MAX?p2:null,!T.KPS_MAX||p2==null?'na':p2<=T.KPS_MAX+1e-12?'dat':'do',`≤ ${pc(T.KPS_MAX)} jobcard`,`${nf(j[2])} / ${nf(j[0])} jobcard SCDV kiểm tra xong, không có vận đơn thứ 2`,'p1');
   const loi=s.LOI+s.XLD,tn=s.DON?Math.max(0,1-loi/s.DON):null;
   put('tn',tn,tn==null?'na':tn>=T.TN_DAT?'dat':'do',pc(T.TN_DAT),`${nf(s.LOI)} phiếu khách phản ánh tay nghề + ${nf(s.XLD)} lỗi xử lý dứt điểm 1 lần`,'p1');
   put('tp',s.TP,s.TP<=T.TP_MAX?'dat':'do',nf(T.TP_MAX)+' phiếu',`${nf(s.TP)} phiếu góp ý / than phiền`,'n0');
@@ -1007,7 +1019,7 @@ function donTreoList(){const T=D.treo,R=treoRows();if(!T){$('#tqd-dsw').hidden=t
   $('#tqd-ds').innerHTML=rs.length?`<thead><tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rs.map((r,i)=>`<tr>${td(0,i+1)}${td(1,r[0]?'Jobcard':'Vận đơn TMS')}${td(2,r[1]?esc(nm(r[1]))+'<small> '+esc(r[1])+'</small>':'Chưa gán thợ')}${td(3,esc(r[2]))}${td(4,esc(r[3]))}${td(5,esc(r[4]||'–'))}${td(6,esc(r[5]||'–'))}${td(7,esc(r[6]||'–'))}${td(8,esc(r[7]||'–'))}${td(9,`<b>${r[8]==null?'–':nf(r[8],1)}</b>`,(r[8]||0)>7?'d7':(r[8]||0)>3?'d3':'')}${td(10,esc(r[9]||'–'))}${td(11,esc(r[10]||''))}</tr>`).join('')}</tbody>`:'<tbody><tr><td>Không có đơn treo.</td></tr></tbody>'}
 document.addEventListener('click',e=>{const b=e.target.closest('#tqd-f button');if(!b)return;TQF=b.dataset.f;donTreoList()});
 document.addEventListener('click',e=>{const k=e.target.closest('#tqd-cards .k');if(!k)return;const i=[...k.parentNode.children].indexOf(k);if(i<3)return;TQF=i===3?'vd':'jc';donTreoList();const t=$('#tqd-dsw');if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(root).getPropertyValue('--barH'))||0)-10,behavior:'smooth'})});
-const MXG=[['CHẤT LƯỢNG',['sao','tc','dh','doi','hinh','tgxl','tn','tp','s5']],['CAM KẾT & PHÁT TRIỂN',['ck','sct','gtv']],['SẢN LƯỢNG & DOANH THU',['slb','sls','dt']]];
+const MXG=[['CHẤT LƯỢNG',['sao','tc','dh','doi','hinh','tgxl','tgsc','tn','tp','s5']],['CAM KẾT & PHÁT TRIỂN',['ck','tlk','kps','sct','gtv']],['SẢN LƯỢNG & DOANH THU',['slb','sls','dt']]];
 function matrix(){const P=period();let nv=D.nv.map(x=>x[0]);const kn=c=>kpis(c,P);
   if(sortBy==='dat')nv.sort((a,b)=>nOk(kn(b))-nOk(kn(a))||(kn(b).dt.v-kn(a).dt.v));
   if(sortBy==='dt')nv.sort((a,b)=>(kn(b).dt.dk||0)-(kn(a).dt.dk||0));
@@ -1015,16 +1027,17 @@ function matrix(){const P=period();let nv=D.nv.map(x=>x[0]);const kn=c=>kpis(c,P
   const gOf=k=>MXG.findIndex(g=>g[1].includes(k)),gs=(p,i)=>i===0||gOf(KP[i-1].k)!==gOf(p.k)?' gs':'';
   const cell=(o,p,i)=>`<td class="${o.s}${gs(p,i)}" title="${esc(p.n)}">${fv(o)}${o.dk!=null?`<small>${pc(o.dk)}</small>`:''}</td>`;
   const KHOI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><path d="M8 21v-7h8v7"/></svg>';
-  const row=(c,k,lab,cls)=>`<tr class="${cls}" data-c="${esc(c)}"><td><div class="nm"><span class="av sm">${c==='KHO'?KHOI:esc(ini(lab))}</span><div><b>${esc(lab)}</b><span>${c==='KHO'?nv.length+' NV':esc(c)}</span></div></div></td><td><span class="cnt"><b>${nOk(k)}/${nHas(k)}</b><i><em style="width:${nHas(k)?nOk(k)/nHas(k)*100:0}%"></em></i></span></td>${KP.map((p,i)=>cell(k[p.k],p,i)).join('')}${(o=>`<td class="${o.n?'do':'dat'} gs" title="IMEI lặp lại 30 ngày">${nf(o.n)}<small>${o.r==null?'–':pc(o.r,1)}</small></td>`)(imeiLap(c,P))}</tr>`;
+  const row=(c,k,lab,cls)=>`<tr class="${cls}" data-c="${esc(c)}"><td><div class="nm">${c==='KHO'?`<span class="av sm">${KHOI}</span>`:avH(c,lab,'sm')}<div><b>${esc(lab)}</b><span>${c==='KHO'?nv.length+' NV':esc(c)}</span></div></div></td><td><span class="cnt"><b>${nOk(k)}/${nHas(k)}</b><i><em style="width:${nHas(k)?nOk(k)/nHas(k)*100:0}%"></em></i></span></td>${KP.map((p,i)=>cell(k[p.k],p,i)).join('')}${(o=>`<td class="${o.n?'do':'dat'} gs" title="IMEI lặp lại 30 ngày">${nf(o.n)}<small>${o.r==null?'–':pc(o.r,1)}</small></td>`)(imeiLap(c,P))}</tr>`;
   const k0=nv.length?kn(nv[0]):kpis('KHO',P),grp=[];KP.forEach((p,i)=>{const g=gOf(p.k);if(!grp.length||grp[grp.length-1].g!==g)grp.push({g,n:1});else grp[grp.length-1].n++});
-  $('#mx').innerHTML=`<thead><tr class="mxg"><th rowspan="2" class="hnv">Nhân viên</th><th rowspan="2" class="hok">KPI đạt</th>${grp.map(x=>`<th colspan="${x.n}" class="g${x.g} gs">${MXG[x.g][0]}</th>`).join('')}<th class="g3 gs">THEO DÕI</th></tr><tr class="mxk">${KP.map((p,i)=>`<th class="g${gOf(p.k)}${gs(p,i)}"><span>${esc(p.n)}</span><small>KPI ${esc(k0[p.k].t)}</small></th>`).join('')}<th class="g3 gs" title="Jobcard mới cùng IMEI tạo từ 1 giờ đến 30 ngày sau khi NV báo Bảo hành xong – tính cho NV lần trước; không tính vào ô KPI đạt"><span>IMEI lặp lại 30 ngày</span><small>0 lần · % / đơn BHX</small></th></tr></thead><tbody>${row('KHO',kpis('KHO',P),'Tổng kho Cẩm Lệ','kho')}${nv.map(c=>row(c,kn(c),nm(c),'')).join('')}</tbody>`;
+  $('#mx').classList.toggle('x18',!!T.TLK_DAT);
+  $('#mx').innerHTML=`<thead><tr class="mxg"><th rowspan="2" class="hnv">Nhân viên</th><th rowspan="2" class="hok">KPI đạt</th>${grp.map(x=>`<th colspan="${x.n}" class="g${x.g} gs">${MXG[x.g][0]}</th>`).join('')}<th class="g3 gs">THEO DÕI</th></tr><tr class="mxk">${KP.map((p,i)=>`<th class="g${gOf(p.k)}${gs(p,i)}"><span>${esc(T.TLK_DAT?p.s:p.n)}</span><small>KPI ${esc(T.TLK_DAT?String(k0[p.k].t).replace(/ \(tối thiểu.*\)/,""):k0[p.k].t)}</small></th>`).join('')}<th class="g3 gs" title="Jobcard mới cùng IMEI tạo từ 1 giờ đến 30 ngày sau khi NV báo Bảo hành xong – tính cho NV lần trước; không tính vào ô KPI đạt"><span>IMEI lặp lại 30 ngày</span><small>0 lần · % / đơn BHX</small></th></tr></thead><tbody>${row('KHO',kpis('KHO',P),'Tổng kho Cẩm Lệ','kho')}${nv.map(c=>row(c,kn(c),nm(c),'')).join('')}</tbody>`;
   $('#mx-sub').textContent=P.lab+' · KPI ghi dưới tên cột là mức của 1 nhân viên · bấm vào tên để xem chi tiết từng người';
   document.querySelectorAll('#sort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sortBy))}
 // đơn nhân viên đi theo loại (anh Thu 20/12/2026): TỔNG ĐƠN = tất cả đơn NV đi, không tính đơn SCDV tự tạo, gói tư vấn
 const DON_LOAI=[['SL1025','BH 1025','#174264','BH'],['SLSC','SCDV','#2E9FD6','SCDV'],['SL1D1','1 Đổi 1','#F2994A','1Đ1'],['SLBM','BHMR','#8E6CD8','BHMR'],['SLUQ','BHUQ','#94A3B8','BHUQ']];
 // thẻ nhân viên gọn (anh Thu 21/12/2026): 6 chỉ số chính có đơn vị + mốc KPI, đơn đi theo loại bằng 1 thanh màu, tối đa 3 chỉ số cần cải thiện
 const CARD6=[['sao','Sao phục vụ',''],['tc','Tiếp cận',''],['hinh','Chụp sai',''],['tgxl','TG xử lý',' phút'],['ck','Cam kết JC',''],['dt','Doanh thu',' tr']];
-const TEN_NGAN={doi:'Đổi giờ',tn:'Tay nghề',tp:'Than phiền',dh:'Đúng hẹn',s5:'5S',sct:'SCDV tự tạo',gtv:'Gói tư vấn',slb:'Sản lượng BH',sls:'Đơn SCDV',dtg:'DT gói'};
+const TEN_NGAN={tgsc:'TG gói/SCDV',tlk:'Thay LK',kps:'Không đơn 2',doi:'Đổi giờ',tn:'Tay nghề',tp:'Than phiền',dh:'Đúng hẹn',s5:'5S',sct:'SCDV tự tạo',gtv:'Gói tư vấn',slb:'Sản lượng BH',sls:'Đơn SCDV',dtg:'DT gói'};
 const PLAN_K=['slb','sls','sct','gtv','dt','dtg'];
 const kpiNgan=(x,o)=>PLAN_K.includes(x)?(o.dk==null?'chưa có target':pc(o.dk,0)+' dự kiến'):String(o.t||'').replace(/\s*\(.*?\)/g,'').replace(/^sai /,'').replace(/ (số đơn|đơn BH|đúng hạn)$/,'').replace(' / đơn','');
 const donBar=s=>{const T=s.SLBH||0,ds=DON_LOAI.map(([k,l,c,n])=>({l,c,n,v:s[k]||0}));
@@ -1077,7 +1090,7 @@ function rank(){const P=period(),p=KP.find(x=>x.k===rkKey);
   $('#kp').innerHTML=KP.map(x=>`<button data-k="${x.k}" aria-pressed="${x.k===rkKey}">${esc(x.s)}</button>`).join('');
   const rows=D.nv.map(([c,t])=>({c,t,o:kpis(c,P)[rkKey]})).filter(r=>r.o.v!=null),val=r=>r.o.dk!=null?r.o.dk:r.o.v;
   rows.sort((a,b)=>p.up?val(b)-val(a):val(a)-val(b));
-  const ref={sao:T.SAO_NV_DAT,tc:T.TC_NV_DAT,dh:T.DH_DAT,doi:T.DOI_DAT,hinh:T.HINH_DAT,tgxl:T.TGXL_DAT,tn:T.TN_DAT,tp:T.TP_MAX,s5:T.NGUONG_5S,ck:T.CK_DAT}[rkKey]??1,mx=Math.max(ref,...rows.map(val))*1.08||1;
+  const ref={sao:T.SAO_NV_DAT,tc:T.TC_NV_DAT,dh:T.DH_DAT,doi:T.DOI_DAT,hinh:T.HINH_DAT,tgxl:T.TGXL_DAT,tgsc:T.TGSC_DAT,tlk:T.TLK_DAT,kps:T.KPS_MAX,tn:T.TN_DAT,tp:T.TP_MAX,s5:T.NGUONG_5S,ck:T.CK_DAT}[rkKey]??1,mx=Math.max(ref,...rows.map(val))*1.08||1;
   $('#rk').innerHTML=rows.length?rows.map((r,i)=>`<div data-c="${esc(r.c)}"><span class="no">${i+1}</span><span><b style="text-align:left;display:block">${esc(r.t)}</b></span><span class="bt"><span style="width:${Math.max(1.5,val(r)/mx*100)}%;background:${col(r.o.s)}"></span><em style="left:${ref/mx*100}%"></em></span><b>${r.o.dk!=null?pc(r.o.dk):fv(r.o)}</b></div>`).join(''):'<p class="empty">Chưa có số cho chỉ số này trong kỳ.</p>'}
 // ---- huấn luyện sản phẩm
 function training(P){const T0=Math.max(T.TGXL_DAT,0),by={},kho={};
@@ -1272,6 +1285,7 @@ function ketQua(){const P=period();{const t=D.meta.ql.find(x=>/Trưởng ca/i.te
    +card('CHỈNH SỬA',SC.p(1)==null?'–':pc(SC.p(1),1),'1194 · không thay linh kiện','na',`${nf(Sv[1])} đơn`)
    +card('THAY LINH KIỆN',SC.p(2)==null?'–':pc(SC.p(2),1),'1195','na',`${nf(Sv[2])} đơn`)
    +card('SỬA BO',SC.p(3)==null?'–':pc(SC.p(3),1),'1196 + 1197','na',`${nf(Sv[3])} đơn`)
+   +(T.TLK_DAT?(K2=>card('JOBCARD CÓ THAY LINH KIỆN',fv(K2.tlk),'KPI '+K2.tlk.t,K2.tlk.s,`${nf(K2._j[1])} / ${nf(K2._j[0])} jobcard`)+card('KHÔNG CÓ VẬN ĐƠN THỨ 2',fv(K2.kps),'KPI '+K2.kps.t,K2.kps.s,`${nf(K2._j[2])} / ${nf(K2._j[0])} jobcard`))(kpis('KHO',P)):'')
    +card('HỦY ĐƠN',SC.huy==null?'–':pc(SC.huy,1),`${nf(Sv[4])} / ${nf(SC.tong)} đơn`,SC.huy==null?'na':SC.huy>0?'gan':'dat',Sv[5]?`${nf(Sv[5])} đơn đang xử lý`:'');
   $('#kq-sc').innerHTML=!SC.tong?'':`<thead><tr><th>#</th><th>Nhân viên</th><th>Tổng đơn</th><th>Kiểm tra – không thay LK<br>1126</th><th>Chỉnh sửa<br>1194</th><th>Thay LK<br>1195</th><th>Sửa bo<br>1196 + 1197</th><th>Hủy đơn</th><th>Đang xử lý</th><th>Doanh thu</th></tr></thead><tbody>${['KHO',...D.nv.map(x=>x[0]).sort((a,b)=>scStat(kqSum('sc',b,P)).tong-scStat(kqSum('sc',a,P)).tong)].map((c,i)=>{const v=kqSum('sc',c,P),s=scStat(v);
     return `<tr ${go(c)}><td>${c==='KHO'?'':i}</td><td><b>${esc(nm2(c))}</b><small>${c==='KHO'?'33273':esc(c)}</small></td><td class="n">${nf(s.tong)}</td>${pctCell(v[0],s.p(0))}${pctCell(v[1],s.p(1))}${pctCell(v[2],s.p(2))}${pctCell(v[3],s.p(3))}${pctCell(v[4],s.huy,v[4]?'do':'')}${pctCell(v[5],s.p(5))}<td>${nf(v[6]/1e6,1)} tr</td></tr>`}).join('')}</tbody>`;
@@ -1433,6 +1447,7 @@ function cnData(P){const K=kpis('KHO',P),s=K._s,jcT=g=>jcStat(jcRows(P).filter(r
     const ks=/giao target/.test(t)?['BT','G1','BM','SCDV','BHUQ']:/bán gói/.test(t)?['G1','BM']:/sửa chữa/.test(t)?['SCDV']:null;
     if(!ks)return null;let th=0,tb=0,tv=0;ks.forEach(k=>{th+=cnThuc(k,Q.a,Q.b);tb+=tcnM('base',m,k)||0;tv+=tcnM('vt',m,k)||0});
     const e=Q.td,thm=nf(th/1e6,1)+' tr',x2=/bán gói/.test(t)?` · ${nf(q.GOIHT+q.GOITAY)} gói thợ tư vấn`:/sửa chữa/.test(t)?` · ${nf(q.SLSC)} đơn`:'';
+    if(!tb&&tv&&e){const dv=th/(tv*e);return {t:pc(dv,1)+' KPI vượt trội',c:dv>=1?'ok':'no',sub:thm+(e<1?' · DK cuối tháng':'')+x2}}   // T1/2027 chỉ so vượt trội
     if(!tb||!e)return {t:thm,c:'',sub:(tb?'':'chưa có target chi nhánh')+x2};
     const db=th/(tb*e),dv=tv?th/(tv*e):null;return {t:pc(db,1)+' KPI base',c:db>=1?'ok':'no',sub:(dv==null?'':'vượt trội '+pc(dv,1)+' · ')+thm+(e<1?' · DK cuối tháng':'')+x2}};
   let hd=null;if(X){const ix=re=>X.cols.findIndex(c=>re.test(c)),iNo=ix(/^STT$/i),iTc=ix(/TIÊU CHÍ/i),iMo=ix(/MÔ TẢ|VIỆC CỦA/i),iMt=ix(/MỤC TIÊU/i);let g=0;hd=[];
@@ -1443,7 +1458,8 @@ function navNum(){if(D&&D.meta.cong_khai){const b=document.querySelector('.tab[d
   document.querySelectorAll('nav.tabs .tab').forEach((b,i)=>{const x=b.querySelector('i');if(x)x.textContent=i+1})}
 const cnLk=P=>P.p==='thang'?'Lũy kế cuối tháng':P.p==='tuan'?'Dự kiến cuối tuần':P.p==='ngay'?'Dự kiến cả ngày':'Dự kiến cuối tháng';
 function chiNhanh(){const P=period(),C=cnData(P),s=C.K._s,dg=x=>x&&x.dk!=null;
-  const nCl=C.cl.filter(x=>x.st!=='na').length,okCl=C.cl.filter(x=>x.st==='dat').length,dtR=C.dt.filter(x=>cnHas(x.base)),okDt=dtR.filter(x=>dg(x.base)&&x.base.dk>=1).length;
+  const ph=C.base?'base':'vt',onlyV=!C.base&&C.dt.every(x=>!x.base);   // tháng chỉ so Vượt trội (T1/2027, anh Thu 02/01/2027)
+  const nCl=C.cl.filter(x=>x.st!=='na').length,okCl=C.cl.filter(x=>x.st==='dat').length,dtR=C.dt.filter(x=>cnHas(x[ph])),okDt=dtR.filter(x=>dg(x[ph])&&x[ph].dk>=1).length;
   const ql=(D.meta.ql||[]).map(x=>`${/trưởng ca/i.test(x[2]||'')?'Trưởng ca':'QLDV'}: ${x[1]} (${x[0]})`).join(' · ');
   $('#cn-h').textContent=`TỔNG QUAN CHI NHÁNH CẨM LỆ – ${P.lab.toUpperCase()}`;
   $('#cn-p').textContent=`Kho 33273 – Cẩm Lệ · Bảo hành tại nhà · số đến ${ddmm(CH)}/${Y}`+(P.td!=null&&P.p!=='luyke'?` · tiến độ ${nf(P.td*100,0)}%`:'');
@@ -1452,11 +1468,11 @@ function chiNhanh(){const P=period(),C=cnData(P),s=C.K._s,dg=x=>x&&x.dk!=null;
   const card=(l,v,t,st,sub)=>`<div class="k k-${st}"><span class="l">${l}</span><span class="v" style="color:${col(st)}">${v}</span><span class="t">${t}</span>${sub?`<span class="t">${sub}</span>`:''}</div>`;
   const B=C.base,V=C.vt,tr=v=>nf(v/1e6,1)+'<small style="font-size:14px"> tr</small>',sv=x=>dg(x)?(x.dk>=1?'dat':x.dk>=T.DT_DO?'gan':'do'):'na',thAll=C.dt.reduce((a,x)=>a+x.th,0);
   $('#cn-k').innerHTML=card('CHẤT LƯỢNG ĐẠT',nCl?`${okCl}/${nCl}`:'–','chỉ tiêu có số liệu trong kỳ',nCl?(okCl===nCl?'dat':'do'):'na',C.cl.filter(x=>x.st==='do'||x.st==='gan').map(x=>x.ten.replace(/^Chất lượng /,'').replace(/ \(.*\)/,'')).join(' · ')||'')
-   +card('DOANH THU THỰC ĐẠT',tr(thAll),`${nf(s.SLBH)} đơn (tổng full)`,'na',P.p==='luyke'&&B?`kỳ có target: ${tr(B.th).replace(/<[^>]+>/g,'')}`:'')
-   +card(cnLk(P).toUpperCase(),B&&B.lk!=null?tr(B.lk):'–','thực đạt ÷ tiến độ kỳ','na','')
-   +card('SO VỚI KPI BASE',dg(B)?pc(B.dk,1):'–',B?`target ${nf(B.t/1e6,1)} tr`:'chưa có target chi nhánh kỳ này',sv(B),'')
+   +card('DOANH THU THỰC ĐẠT',tr(thAll),`${nf(s.SLBH)} đơn (tổng full)`,'na',P.p==='luyke'&&(B||V)?`kỳ có target: ${tr((B||V).th).replace(/<[^>]+>/g,'')}`:'')
+   +card(cnLk(P).toUpperCase(),(B||V)&&(B||V).lk!=null?tr((B||V).lk):'–','thực đạt ÷ tiến độ kỳ','na','')
+   +(onlyV?card('TARGET VƯỢT TRỘI',V?tr(V.t):'–','kỳ này chỉ so KPI Vượt trội, không so Base','na',''):card('SO VỚI KPI BASE',dg(B)?pc(B.dk,1):'–',B?`target ${nf(B.t/1e6,1)} tr`:'chưa có target chi nhánh kỳ này',sv(B),''))
    +card('SO VỚI KPI VƯỢT TRỘI',dg(V)?pc(V.dk,1):'–',V?`target ${nf(V.t/1e6,1)} tr`:'chưa có target chi nhánh kỳ này',sv(V),'')
-   +card('HẠNG MỤC DOANH THU ĐẠT BASE',dtR.length?`${okDt}/${dtR.length}`:'–','tại nhà · 1 Đổi 1 · BHMR · SCDV · BHUQ',dtR.length?(okDt===dtR.length?'dat':'do'):'na','');
+   +card('HẠNG MỤC DOANH THU ĐẠT '+(ph==='base'?'BASE':'VƯỢT TRỘI'),dtR.length?`${okDt}/${dtR.length}`:'–','tại nhà · 1 Đổi 1 · BHMR · SCDV · BHUQ',dtR.length?(okDt===dtR.length?'dat':'do'):'na','');
   // 1. chất lượng
   $('#cn-s1-sub').textContent=P.lab+' · cách tính như mục Tổng quan NV (sao phục vụ theo phòng chất lượng)';
   $('#cn-cl').innerHTML=`<thead><tr><th style="text-align:left">Chỉ tiêu</th><th>KPI</th><th>Thực đạt</th><th>Đánh giá</th><th>Ngày cập nhật</th></tr></thead><tbody>`+C.cl.map(x=>
@@ -1468,10 +1484,10 @@ function chiNhanh(){const P=period(),C=cnData(P),s=C.K._s,dg=x=>x&&x.dk!=null;
   const tc=(o,ph)=>{const gv=ph==='vt'?' gv':'';return o?`<td class="n${gv}">${nf(o.t)}</td><td class="n${gv}">${nf(o.th)}</td><td class="n${gv}">${o.lk==null?'–':nf(o.lk)}</td><td class="dg${gv} ${dg(o)?(o.dk>=1?'ok':'no'):''}">${dg(o)?(o.dk>=1?'✔ ĐẠT':'✘ CHƯA ĐẠT'):'–'}<small>${dg(o)?pc(o.dk,1):''}</small></td>`:`<td colspan="4" class="${gv}">Chưa có target chi nhánh kỳ này</td>`};
   const kList=(B||V)?(B||V).ten.map(k=>({BT:'Tại nhà',G1:'1 Đổi 1',BM:'BHMR',SCDV:'SCDV',BHUQ:'BHUQ'}[k])).join(' + '):'';
   $('#cn-s2-sub').textContent=P.lab+(D.tcn?` · target ${P.p==='luyke'?'các tháng có target':'T'+P.m+'/'+Y} từ file "${D.tcn.file}"`:' · chưa có file target chi nhánh (DATA/15)');
-  $('#cn-dt').innerHTML=`<thead><tr><th rowspan="2" style="text-align:left">Hạng mục</th><th rowspan="2">Tổng đơn hàng</th><th colspan="4">KPI BASE</th><th colspan="4" class="gv">KPI VƯỢT TRỘI</th></tr>
-    <tr><th>Target</th><th>Thực đạt</th><th>${lk}</th><th>Đánh giá</th><th class="gv">Target</th><th class="gv">Thực đạt</th><th class="gv">${lk}</th><th class="gv">Đánh giá</th></tr></thead><tbody>`+
-    C.dt.map(x=>`<tr><td class="tl"><b>${esc(x.ten)}</b>${x.den?`<small>đến ${esc(x.den)}</small>`:'<small>nhập tay (NHẬP LIỆU)</small>'}</td><td><b>${nf(x.don)}</b></td>${cells(x,'base')}${cells(x,'vt')}</tr>`).join('')+
-    `<tr class="tot"><td class="tl">TỔNG TARGET DOANH THU<small>${esc(kList)}${C.dt.some(x=>x.base&&!cnHas(x.base))?' · '+C.dt.filter(x=>x.base&&!cnHas(x.base)).map(x=>x.k==='BHUQ'?'BHUQ':x.k).join(', ')+' chưa có KPI T'+P.m:''}</small></td><td>${nf(C.dt.reduce((a,x)=>a+x.don,0))}</td>${tc(B,'base')}${tc(V,'vt')}</tr></tbody>`;
+  $('#cn-dt').innerHTML=`<thead><tr><th rowspan="2" style="text-align:left">Hạng mục</th><th rowspan="2">Tổng đơn hàng</th>${onlyV?'':'<th colspan="4">KPI BASE</th>'}<th colspan="4" class="gv">KPI VƯỢT TRỘI</th></tr>
+    <tr>${onlyV?'':`<th>Target</th><th>Thực đạt</th><th>${lk}</th><th>Đánh giá</th>`}<th class="gv">Target</th><th class="gv">Thực đạt</th><th class="gv">${lk}</th><th class="gv">Đánh giá</th></tr></thead><tbody>`+
+    C.dt.map(x=>`<tr><td class="tl"><b>${esc(x.ten)}</b>${x.den?`<small>đến ${esc(x.den)}</small>`:'<small>nhập tay (NHẬP LIỆU)</small>'}</td><td><b>${nf(x.don)}</b></td>${onlyV?'':cells(x,'base')}${cells(x,'vt')}</tr>`).join('')+
+    `<tr class="tot"><td class="tl">TỔNG TARGET DOANH THU<small>${esc(kList)}${(onlyV?' · tháng này chỉ so KPI Vượt trội':'')+(C.dt.some(x=>x.base&&!cnHas(x.base))?' · '+C.dt.filter(x=>x.base&&!cnHas(x.base)).map(x=>x.k==='BHUQ'?'BHUQ':x.k).join(', ')+' chưa có KPI T'+P.m:'')}</small></td><td>${nf(C.dt.reduce((a,x)=>a+x.don,0))}</td>${onlyV?'':tc(B,'base')}${tc(V,'vt')}</tr></tbody>`;
   const th=D.meta.thieu||[];$('#cn-dt-note').hidden=!th.length;$('#cn-dt-note').textContent=th.length?'⚠ Data còn thiếu – số các ngày này chưa đủ, không ước tính: '+th.join(' · '):'';
   $('#cn-dt-foot').textContent='Thực đạt: bên trong (4260 + CRM), BH ủy quyền (nhập tay), gói 1 Đổi 1 (45% giá bán) và BHMR (100%) do siêu thị bán – kho Cẩm Lệ giao, sửa chữa dịch vụ (3268) – cùng nguồn với chỉ số Doanh thu của mục Tổng quan NV. Tổng đơn hàng = đơn nhân viên đi trong kỳ (BH 1025 · 1 Đổi 1 1184 · BHMR 1094 · SCDV · BHUQ). '+lk+' = thực đạt ÷ tiến độ kỳ; Đánh giá: dự kiến cuối kỳ ≥ target là ĐẠT. Target KPI BASE và KPI VƯỢT TRỘI lấy dòng Đà Nẵng – bảo hành tại nhà (kho Cẩm Lệ 33273) của file target vùng (để ở thư mục DATA/15 - Target chi nhánh).';
   // 3. hành động
@@ -1586,11 +1602,12 @@ function buildBook(){const P=period(),B=Book(),now=new Date(),pad=v=>String(v).p
    rows.push([{v:'1. CHẤT LƯỢNG',s:sSec}]);const h1=rows.length;rows.push(['#','Chỉ tiêu','KPI','Thực đạt','Diễn giải','Đánh giá','Ngày cập nhật'].map(v=>({v,s:sH})));
    C.cl.forEach((x,i)=>rows.push([{v:i+1,s:sC},{v:x.ten,s:sTB},{v:x.kpi,s:sC},x.v==null?{v:'–',s:st('na')}:{v:x.v,s:st(x.st,{f:x.f})},{v:x.sub||'',s:sTw},{v:x.st==='na'?(x.na||ST.na):ST[x.st],s:st(x.st)},{v:x.den?(/^\d/.test(x.den)?'đến '+x.den:x.den):'–',s:sC}]));
    rows.push([],[{v:'2. DOANH THU (đồng)'+(D.tcn?' – target từ file "'+D.tcn.file+'"':''),s:sSec}]);const h2=rows.length;
-   rows.push(['Hạng mục','Tổng đơn hàng','BASE – Target','BASE – Thực đạt','BASE – '+lk,'BASE – Đánh giá','VƯỢT TRỘI – Target','VƯỢT TRỘI – Thực đạt','VƯỢT TRỘI – '+lk,'VƯỢT TRỘI – Đánh giá'].map(v=>({v,s:sH})));
+   const oV=!C.base&&C.dt.every(x=>!x.base);
+   rows.push(['Hạng mục','Tổng đơn hàng',...(oV?[]:['BASE – Target','BASE – Thực đạt','BASE – '+lk,'BASE – Đánh giá']),'VƯỢT TRỘI – Target','VƯỢT TRỘI – Thực đạt','VƯỢT TRỘI – '+lk,'VƯỢT TRỘI – Đánh giá'].map(v=>({v,s:sH})));
    const pc4=(o,th)=>cnHas(o)?[{v:o.t,s:sN},{v:o.th,s:sN},o.lk==null?{v:'–',s:sC}:{v:o.lk,s:sN},dgc(o)]:[{v:o?'Chưa có KPI T'+P.m:'Chưa có target',s:st('do')},{v:th,s:sN},{v:'–',s:sC},{v:'Không đánh giá',s:st('na')}];
-   C.dt.forEach(x=>rows.push([{v:x.ten,s:sTB},{v:x.don,s:sN},...pc4(x.base,x.th),...pc4(x.vt,x.th)]));
+   C.dt.forEach(x=>rows.push([{v:x.ten,s:sTB},{v:x.don,s:sN},...(oV?[]:pc4(x.base,x.th)),...pc4(x.vt,x.th)]));
    const tt=o=>o?[{v:o.t,s:Object.assign({},sKho,sN)},{v:o.th,s:Object.assign({},sKho,sN)},o.lk==null?{v:'–',s:sKho}:{v:o.lk,s:Object.assign({},sKho,sN)},dgc(o)]:[{v:'Chưa có target',s:sKho},{v:'',s:sKho},{v:'',s:sKho},{v:'',s:sKho}];
-   rows.push([{v:'TỔNG TARGET DOANH THU',s:sKho},{v:C.dt.reduce((a,x)=>a+x.don,0),s:Object.assign({},sKho,sN)},...tt(C.base),...tt(C.vt)]);
+   rows.push([{v:'TỔNG TARGET DOANH THU',s:sKho},{v:C.dt.reduce((a,x)=>a+x.don,0),s:Object.assign({},sKho,sN)},...(oV?[]:tt(C.base)),...tt(C.vt)]);
    if(C.hd){rows.push([],[{v:`3. HÀNH ĐỘNG THEO HẠNG MỤC (T${C.mC}/${Y} & NĂM ${Y+1}) – nguồn Công việc 2027, phần QLDV / Trưởng ca`,s:sSec}]);
      rows.push(['STT','Hạng mục','Kết quả T'+(C.mP||'–'),'Thực đạt T'+C.mC,'Mục tiêu '+(Y+1),'Hành động','Phụ trách','Hạn'].map(v=>({v,s:sH})));
      const rt=r=>({v:r?r.t+(r.sub?' · '+r.sub:''):'–',s:sTw});
@@ -1824,7 +1841,7 @@ function lich(){const W=llvWeek(),card=$('#llv-card');if(!W){card.hidden=true;re
   const chip=v=>v?`<span class="ca ca${v}">${caTxt(v)}</span>`:'<span class="ca0">–</span>';
   const mgr=r=>!D.nv.some(x=>x[0]===r.c);
   $('#llv').innerHTML=`<thead><tr><th>Nhân viên</th>${W.days.map(d=>`<th class="${d.now?'now':''}${d.th==='CN'?' cn':''}">${d.th}<small>${d.lab}</small></th>`).join('')}<th>Số ca</th><th>OFF</th></tr></thead><tbody>${
-    W.rows.map((r,i)=>`<tr class="${mgr(r)&&(i===0||!mgr(W.rows[i-1]))?'mg':''}" ${mgr(r)?'':`data-c="${esc(r.c)}"`}><td><div class="nm"><span class="av sm">${esc(ini(r.n))}</span><div><b>${esc(r.n)}</b><span>${esc(r.c)}${mgr(r)?' · '+esc(r.r):''}</span></div></div></td>${r.v.map((v,j)=>`<td class="${W.days[j].now?'now':''}">${chip(v)}</td>`).join('')}<td><b>${r.v.filter(v=>v>=1&&v<=6).length}</b></td><td><b>${r.v.filter(v=>v===7).length}</b></td></tr>`).join('')
+    W.rows.map((r,i)=>`<tr class="${mgr(r)&&(i===0||!mgr(W.rows[i-1]))?'mg':''}" ${mgr(r)?'':`data-c="${esc(r.c)}"`}><td><div class="nm">${avH(r.c,r.n,'sm')}<div><b>${esc(r.n)}</b><span>${esc(r.c)}${mgr(r)?' · '+esc(r.r):''}</span></div></div></td>${r.v.map((v,j)=>`<td class="${W.days[j].now?'now':''}">${chip(v)}</td>`).join('')}<td><b>${r.v.filter(v=>v>=1&&v<=6).length}</b></td><td><b>${r.v.filter(v=>v===7).length}</b></td></tr>`).join('')
   }</tbody><tfoot><tr><td>Số người đi làm</td>${W.days.map((d,j)=>`<td class="${d.now?'now':''}">${W.rows.filter(r=>r.v[j]>=1&&r.v[j]<=6).length}</td>`).join('')}<td></td><td></td></tr><tr><td>Số người OFF</td>${W.days.map((d,j)=>`<td class="${d.now?'now':''}">${W.rows.filter(r=>r.v[j]===7).length}</td>`).join('')}<td></td><td></td></tr></tfoot>`;
   $('#llv-note').textContent=W.has?'':'Tuần này chưa có lịch – QLDV chọn Ca 1 – Ca 6 hoặc OFF cho từng người ở sheet LỊCH LÀM VIỆC của file theo dõi, lần cập nhật web sau sẽ hiện ở đây.';
   $('#llv-prev').disabled=W.m0-7+6<1;$('#llv-next').disabled=W.m0+7>W.nd}
@@ -1840,7 +1857,7 @@ function fitTables(){document.querySelectorAll('main .scroll').forEach(w=>{const
   w.classList.remove('nofx');if(w.offsetParent&&t.scrollWidth<=w.clientWidth+1)w.classList.add('nofx')})}
 const roH=new ResizeObserver(()=>{fitTitle();barH();fitTables()});roH.observe($('.bar'));roH.observe(document.body);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitTitle();barH()});
-const boot=d=>{D=d;T=d.meta.thr;Y=d.meta.nam;CH=d.meta.chot_doy;const c=dOf(CH);S={p:'thang',m:c.m,w:Math.min(4,Math.floor((c.d-1)/7)+1),d:c.d};
+const boot=d=>{D=d;T=d.meta.thr;if(!T.TLK_DAT)for(let i=KP.length;i--;)if(KP[i].moi)KP.splice(i,1);Y=d.meta.nam;CH=d.meta.chot_doy;const c=dOf(CH);S={p:'thang',m:c.m,w:Math.min(4,Math.floor((c.d-1)/7)+1),d:c.d};
   try{const s=JSON.parse(localStorage.getItem('kpicl_s')||'null');if(s&&['ngay','tuan','thang','luyke'].includes(s.p)&&doyOf(s.m,1)<=CH){S=Object.assign(S,s);if(doyOf(S.m,S.d)>CH)S.d=c.d}}catch(e){}
   cur=d.nv[0]&&d.nv[0][0];navNum();renderAll();route()};
 window.__kpi={kpis:(c,p)=>kpis(c,p),period:()=>period(),setS:o=>{Object.assign(S,o);renderAll()},training:p=>training(p),sao:(s,q)=>saoOf(s,q),rd:(x,n,p)=>rd(x,n,p),kq:(src,c)=>kqSum(src,c,period()),prep:()=>prepPrint(),endp:()=>endPrint(),book:()=>buildBook()};
